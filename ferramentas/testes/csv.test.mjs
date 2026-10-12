@@ -41,3 +41,17 @@ test('numero aceita vírgula decimal e devolve NaN para texto', () => {
   assert.equal(numero(' 42 '), 42);
   assert.ok(Number.isNaN(numero('abc')));
 });
+
+test('anexarCsv depois de o Excel salvar o arquivo (ponto e vírgula, BOM, CRLF) mantém as linhas legíveis', () => {
+  const arquivo = join(pasta, 'excel-anexo.csv');
+  writeFileSync(arquivo, `${String.fromCharCode(0xfeff)}ts;evento\r\n2026-10-20T10:00:00.000Z;inicio\r\n`, 'utf8');
+  anexarCsv(arquivo, ['ts', 'evento'], { ts: '2026-10-20T10:30:00.000Z', evento: 'entrega' });
+  assert.deepEqual(lerCsv(arquivo), [{ ts: '2026-10-20T10:00:00.000Z', evento: 'inicio' }, { ts: '2026-10-20T10:30:00.000Z', evento: 'entrega' }]);
+});
+
+test('anexarCsv não gruda a linha nova num arquivo sem quebra de linha no fim', () => {
+  const arquivo = join(pasta, 'sem-quebra.csv');
+  writeFileSync(arquivo, 'ts,evento\n2026-10-20T10:00:00.000Z,inicio', 'utf8');
+  anexarCsv(arquivo, ['ts', 'evento'], { ts: '2026-10-20T10:30:00.000Z', evento: 'entrega' });
+  assert.deepEqual(lerCsv(arquivo).map((l) => l.evento), ['inicio', 'entrega']);
+});

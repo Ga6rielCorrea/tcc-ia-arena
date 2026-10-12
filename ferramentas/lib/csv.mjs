@@ -7,8 +7,8 @@ function escapar(valor) {
   return /[",;\n\r]/.test(texto) ? `"${texto.replace(/"/g, '""')}"` : texto;
 }
 
-export function linhaCsv(valores) {
-  return valores.map(escapar).join(',');
+export function linhaCsv(valores, separador = ',') {
+  return valores.map(escapar).join(separador);
 }
 
 export function analisarCsv(texto, separador = ',') {
@@ -52,8 +52,7 @@ export function analisarCsv(texto, separador = ',') {
 export function lerCsv(arquivo) {
   if (!existsSync(arquivo)) return [];
   const texto = readFileSync(arquivo, 'utf8').replace(/^\uFEFF/, '');
-  const primeira = texto.split(/\r?\n/, 1)[0];
-  const separador = primeira.includes(';') && !primeira.includes(',') ? ';' : ',';
+  const separador = separadorDoTexto(texto);
   const [cabecalho, ...corpo] = analisarCsv(texto, separador);
   if (!cabecalho) return [];
   const colunas = cabecalho.map((c) => c.trim());
@@ -63,7 +62,9 @@ export function lerCsv(arquivo) {
 export function anexarCsv(arquivo, colunas, registro) {
   mkdirSync(dirname(arquivo), { recursive: true });
   if (!existsSync(arquivo)) writeFileSync(arquivo, `${linhaCsv(colunas)}\n`, 'utf8');
-  appendFileSync(arquivo, `${linhaCsv(colunas.map((c) => registro[c]))}\n`, 'utf8');
+  const atual = readFileSync(arquivo, 'utf8');
+  const quebra = atual === '' || atual.endsWith('\n') ? '' : '\n';
+  appendFileSync(arquivo, `${quebra}${linhaCsv(colunas.map((c) => registro[c]), separadorDoTexto(atual))}\n`, 'utf8');
 }
 
 export function gravarCsv(arquivo, colunas, registros) {
@@ -75,4 +76,10 @@ export function gravarCsv(arquivo, colunas, registros) {
 export function numero(valor) {
   const n = Number(String(valor ?? '').trim().replace(',', '.'));
   return String(valor ?? '').trim() === '' ? Number.NaN : n;
+}
+
+function separadorDoTexto(texto) {
+  const semMarca = texto.charCodeAt(0) === 0xfeff ? texto.slice(1) : texto;
+  const primeira = semMarca.split(/\r?\n/, 1)[0];
+  return primeira.includes(';') && !primeira.includes(',') ? ';' : ',';
 }
