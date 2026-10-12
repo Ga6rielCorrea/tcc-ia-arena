@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { caminhos } from './lib/caminhos.mjs';
 import { ehPrincipal, executarCli } from './lib/cli.mjs';
-import { registrarEventoIa } from './lib/commits.mjs';
+import { commitarPendencias, promptSemResposta, registrarEventoIa } from './lib/commits.mjs';
 import { lerEstado } from './lib/estado.mjs';
 
 export const MODELO = 'claude-opus-5-5';
@@ -36,6 +36,12 @@ export function exigirTarefaComIa(c) {
   return estado;
 }
 
+export function aoSairDoClaude(c, { ts = new Date().toISOString() } = {}) {
+  const estado = lerEstado(c.estado);
+  if (!estado || estado.condicao !== 'ia' || !promptSemResposta(c, estado)) return null;
+  return commitarPendencias(c, estado, 'fim da sessao', { ts });
+}
+
 if (ehPrincipal(import.meta.url)) executarCli(async () => {
   const c = caminhos();
   const estado = exigirTarefaComIa(c);
@@ -46,5 +52,6 @@ if (ehPrincipal(import.meta.url)) executarCli(async () => {
   console.log(`Abrindo o Claude Code (${MODELO}, esforço ${ESFORCO}). Ao terminar, feche com /exit.`);
   const filho = spawn('claude', argumentosDoClaude(c), { cwd: c.raiz, stdio: 'inherit', env: ambienteDoClaude() });
   const codigo = await new Promise((resolve) => filho.on('exit', resolve));
+  aoSairDoClaude(c);
   if (codigo) process.exitCode = codigo;
 });

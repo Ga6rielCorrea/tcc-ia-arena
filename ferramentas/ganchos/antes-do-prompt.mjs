@@ -10,6 +10,11 @@ import { executarGancho } from './comum.mjs';
 export function aoEnviarPrompt({ c = caminhos(), entrada = {}, ts = new Date().toISOString() } = {}) {
   const estado = lerEstado(c.estado);
   if (!estado || estado.condicao !== 'ia') return null;
+  const texto = String(entrada.prompt ?? '').trim();
+  if (texto.startsWith('/')) {
+    registrarEventoIa(c, estado, { ts, evento: 'comando', sessao: entrada.session_id ?? '', transcricao: entrada.transcript_path ?? '', detalhe: texto.split(/\s+/)[0] });
+    return null;
+  }
   const anteriores = eventosIaDaTarefa(c, estado);
   const n = anteriores.filter((e) => e.evento === 'prompt').length + 1;
   const ultimo = [...anteriores].reverse().find((e) => ['prompt', 'resposta', 'interrompida'].includes(e.evento));

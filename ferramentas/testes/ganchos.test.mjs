@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { aoEnviarPrompt } from '../ganchos/antes-do-prompt.mjs';
 import { aoTerminarResposta } from '../ganchos/fim-da-resposta.mjs';
+import { aoSairDoClaude } from '../ia.mjs';
 import { caminhos } from '../lib/caminhos.mjs';
 import { gravarCsv, lerCsv } from '../lib/csv.mjs';
 import { criarEtiqueta, git } from '../lib/git.mjs';
@@ -78,4 +79,31 @@ test('o gancho como processo não escreve na saída e sai com 0, mesmo com entra
   assert.equal(valido.status, 0);
   assert.equal(valido.stdout, '');
   assert.equal(lerCsv(c.eventosIa).filter((e) => e.evento === 'prompt').length, 2);
+});
+
+test('comando de barra (como /exit) não conta como prompt nem deixa pendência da IA', () => {
+  const c = prepararComIa();
+  writeFileSync(join(c.modulos, 'patrulheiro.js'), '// esboço manual\n');
+  assert.equal(aoEnviarPrompt({ c, entrada: entrada('/exit'), ts: '2026-10-20T10:01:00.000Z' }), null);
+  aoEnviarPrompt({ c, entrada: entrada('implemente o módulo'), ts: '2026-10-20T10:02:00.000Z' });
+  assert.equal(ultimoCommit(c), 'manual: antes do prompt 1 p1-patrulheiro|Teste');
+  assert.deepEqual(lerCsv(c.eventosIa).map((e) => `${e.evento}${e.n}`), ['comando', 'prompt1']);
+});
+
+test('sair do Claude Code com um prompt sem resposta commita o pendente como ia-interrompida', () => {
+  const c = prepararComIa();
+  aoEnviarPrompt({ c, entrada: entrada('faça'), ts: '2026-10-20T10:01:00.000Z' });
+  writeFileSync(join(c.modulos, 'patrulheiro.js'), 'export const metade = 1;\n');
+  assert.equal(aoSairDoClaude(c, { ts: '2026-10-20T10:03:00.000Z' }).origem, 'ia-interrompida');
+  assert.equal(ultimoCommit(c), 'ia-interrompida: fim da sessao p1-patrulheiro|claude-code');
+  assert.deepEqual(lerCsv(c.eventosIa).map((e) => `${e.evento}${e.n}`), ['prompt1', 'interrompida1']);
+});
+
+test('sair do Claude Code depois de uma resposta não commita nada', () => {
+  const c = prepararComIa();
+  aoEnviarPrompt({ c, entrada: entrada('faça'), ts: '2026-10-20T10:01:00.000Z' });
+  aoTerminarResposta({ c, entrada: entrada(), ts: '2026-10-20T10:02:00.000Z' });
+  writeFileSync(join(c.modulos, 'patrulheiro.js'), 'export const manual = 1;\n');
+  assert.equal(aoSairDoClaude(c, { ts: '2026-10-20T10:03:00.000Z' }), null);
+  assert.equal(ultimoCommit(c), 'sorteio|Teste');
 });
