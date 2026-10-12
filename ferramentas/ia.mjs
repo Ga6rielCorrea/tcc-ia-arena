@@ -42,6 +42,18 @@ export function aoSairDoClaude(c, { ts = new Date().toISOString() } = {}) {
   return commitarPendencias(c, estado, 'fim da sessao', { ts });
 }
 
+export function fixarReferencia(c, versao, relogio = () => new Date()) {
+  const anterior = existsSync(c.ambiente) ? JSON.parse(readFileSync(c.ambiente, 'utf8')).claude ?? null : null;
+  mkdirSync(dirname(c.ambiente), { recursive: true });
+  writeFileSync(c.ambiente, `${JSON.stringify({ claude: versao, registradoEm: relogio().toISOString() }, null, 2)}\n`, 'utf8');
+  return { anterior, registrada: versao };
+}
+
+export function configuracaoLocal(c) {
+  const arquivo = join(c.raiz, '.claude', 'settings.local.json');
+  return existsSync(arquivo) ? arquivo : null;
+}
+
 if (ehPrincipal(import.meta.url)) executarCli(async () => {
   const c = caminhos();
   const estado = exigirTarefaComIa(c);
@@ -49,6 +61,8 @@ if (ehPrincipal(import.meta.url)) executarCli(async () => {
   const { mudou, registrada } = conferirVersao(c, versao);
   registrarEventoIa(c, estado, { ts: new Date().toISOString(), evento: 'sessao', detalhe: versao });
   if (mudou) console.log(`ATENÇÃO: a versão do Claude Code mudou (${registrada} -> ${versao}). Registre um desvio em dados/desvios.md.`);
+  const local = configuracaoLocal(c);
+  if (local) console.log(`ATENÇÃO: existe ${local} (aprovações permanentes). Apague o arquivo e registre um desvio em dados/desvios.md.`);
   console.log(`Abrindo o Claude Code (${MODELO}, esforço ${ESFORCO}). Ao terminar, feche com /exit.`);
   const filho = spawn('claude', argumentosDoClaude(c), { cwd: c.raiz, stdio: 'inherit', env: ambienteDoClaude() });
   const codigo = await new Promise((resolve) => filho.on('exit', resolve));

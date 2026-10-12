@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { ambienteDoClaude, argumentosDoClaude, conferirVersao, MODELO, MODO_PERMISSAO } from './ia.mjs';
+import { ambienteDoClaude, argumentosDoClaude, configuracaoLocal, fixarReferencia, MODELO, MODO_PERMISSAO } from './ia.mjs';
 import { caminhos } from './lib/caminhos.mjs';
 import { ehPrincipal, executarCli } from './lib/cli.mjs';
 
@@ -34,6 +34,8 @@ export function conferirInicio(inicio) {
 
 if (ehPrincipal(import.meta.url)) executarCli(() => {
   const c = caminhos();
+  const local = configuracaoLocal(c);
+  if (local) throw new Error(`existe ${local} (aprovações permanentes do Claude Code); apague o arquivo antes de conferir`);
   const versao = spawnSync('claude', ['--version'], { encoding: 'utf8' }).stdout.trim();
   const args = ['-p', 'Responda apenas: ok', '--output-format', 'stream-json', '--verbose', ...argumentosDoClaude(c)];
   const r = spawnSync('claude', args, { cwd: c.raiz, encoding: 'utf8', env: ambienteDoClaude(), timeout: 180_000 });
@@ -50,6 +52,7 @@ if (ehPrincipal(import.meta.url)) executarCli(() => {
   console.log(`Campos da mensagem de início: ${Object.keys(inicio).join(', ')}`);
   const problemas = conferirInicio(inicio);
   if (problemas.length > 0) throw new Error(`a configuração NÃO está limpa:\n  - ${problemas.join('\n  - ')}`);
-  const { registrada } = conferirVersao(c, versao);
+  const { anterior, registrada } = fixarReferencia(c, versao);
+  if (anterior && anterior !== registrada) console.log(`A versão de referência mudou de ${anterior} para ${registrada}. Se o piloto já começou, registre um desvio em dados/desvios.md.`);
   console.log(`Configuração limpa conferida. Versão de referência do experimento: ${registrada}`);
 });
