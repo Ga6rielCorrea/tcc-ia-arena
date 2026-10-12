@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "DISABLE_AUTOUPDATER": "1",
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
+  },
+  "autoMemoryEnabled": false,
+  "disableClaudeAiConnectors": true,
+  "effortLevel": "high",
+  "claudeMdExcludes": ["~/.claude/CLAUDE.md"],
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": false,
+    "context7@claude-plugins-official": false,
+    "serena@claude-plugins-official": false,
+    "csharp-lsp@claude-plugins-official": false,
+    "zeus-toolkit@tms-unico-marketplace": false
+  },
+  "permissions": {
+    "deny": [
+      "Read(//c/Users/gabri/Documents/tcc-ia-jogos-avaliacao/**)",
+      "Read(//c/Users/gabri/Documents/tcc-ia-jogos-backup/**)",
+      "Read(./dados/**)",
+      "Read(./ferramentas/**)",
+      "Read(./.claude/**)",
+      "Read(./docs/protocolo-experimental.md)",
+      "Read(./docs/roteiro-do-experimento.md)",
+      "Read(./docs/superpowers/**)",
+      "Edit(./dados/**)",
+      "Edit(./ferramentas/**)",
+      "Edit(./.claude/**)",
+      "Edit(./docs/**)",
+      "Edit(./jogo/nucleo/**)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./package.json)",
+      "Bash(git checkout *)",
+      "Bash(git switch *)",
+      "Bash(git show *)",
+      "Bash(git log *)",
+      "Bash(git diff *)",
+      "Bash(git commit *)",
+      "Bash(git add *)",
+      "Bash(git reset *)",
+      "Bash(git restore *)",
+      "Bash(git stash *)",
+      "Bash(git merge *)",
+      "Bash(git rebase *)",
+      "Bash(git cherry-pick *)",
+      "Bash(git branch *)",
+      "Bash(git tag *)",
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(npm uninstall *)",
+      "Bash(npx *)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/ferramentas/ganchos/antes-do-prompt.mjs\"", "timeout": 30 }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/ferramentas/ganchos/fim-da-resposta.mjs\"", "timeout": 60 }] }
+    ]
+  }
+}
