@@ -1,6 +1,6 @@
-import { cpSync, existsSync, mkdirSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { medirModulo } from '../metricas.mjs';
+import { arquivosForaDoModulo, medirModulo } from '../metricas.mjs';
 import { buscarGemeo } from '../pares.mjs';
 import { copiarTranscricoes, registrarResumoIa, sessoesNoIntervalo } from '../transcricoes.mjs';
 import { commitarPendencias } from './commits.mjs';
@@ -149,8 +149,22 @@ export async function encerrarTarefa(c, { ts, perguntador, motivo = 'fim', medir
   } catch (erro) {
     registrarEvento(c, estado, 'erro-metricas', { ts, detalhe: erro.message });
   }
+  try {
+    const soltos = arquivosForaDoModulo(c, estado.gemeo);
+    if (soltos.length > 0) {
+      registrarEvento(c, estado, 'aviso-metricas', { ts, valor: soltos.length, detalhe: soltos.join(' ') });
+      saida.write(`ATENÇÃO: arquivos do módulo fora do padrão de nomes, não medidos: ${soltos.join(', ')}\n`);
+    }
+  } catch (erro) {
+    registrarEvento(c, estado, 'erro-metricas', { ts, detalhe: erro.message });
+  }
   if (estado.condicao === 'ia') {
     registrarResumoIa(c, estado, copiarTranscricoes(c, estado));
+    const falhas = errosDeGanchoDesde(c, estado.inicio);
+    if (falhas > 0) {
+      registrarEvento(c, estado, 'erro-ganchos', { ts, valor: falhas });
+      saida.write(`ATENÇÃO: ${falhas} erro(s) dos ganchos do Claude Code durante a tarefa (veja dados/ganchos-erros.log). Registre um desvio.\n`);
+    }
   } else {
     const sessoes = sessoesNoIntervalo(c, estado.inicio, ts);
     registrarEvento(c, estado, 'auditoria-sem-ia', { ts, valor: sessoes.length, detalhe: sessoes.join(' ') });
@@ -220,4 +234,13 @@ export function iniciarAlteracao(c, { par, gemeo, ts, ambiente = '' }) {
   gravarEstado(c.estado, estado);
   registrarEvento(c, estado, 'inicio', { ts, valor: dias.toFixed(1), detalhe: ambiente });
   return estado;
+}
+
+function errosDeGanchoDesde(c, inicioIso) {
+  if (!existsSync(c.errosGanchos)) return 0;
+  const inicio = Date.parse(inicioIso);
+  return readFileSync(c.errosGanchos, 'utf8').split(/\r?\n/).filter((linha) => {
+    const achado = /^(\d{4}-\d{2}-\d{2}T\S+) /.exec(linha);
+    return achado !== null && Date.parse(achado[1]) >= inicio;
+  }).length;
 }

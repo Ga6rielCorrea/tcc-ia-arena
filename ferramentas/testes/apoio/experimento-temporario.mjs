@@ -61,11 +61,12 @@ export function escreverModulo(c, gemeo, corpo = 'export function instalar() {}\
   writeFileSync(join(c.modulos, `${gemeo}.js`), corpo);
 }
 
-export async function executarTarefa(c, { gemeo, respostas, medir = async () => {}, inicio = '2026-10-20T10:00:00.000Z' }) {
+export async function executarTarefa(c, { gemeo, respostas, medir = async () => {}, inicio = '2026-10-20T10:00:00.000Z', antesDaEntrega = () => {} }) {
   const base = Date.parse(inicio);
   const em = (minutos) => new Date(base + minutos * 60_000).toISOString();
   iniciarTarefa(c, { par: 'p1', gemeo, ts: em(0) });
   escreverModulo(c, gemeo);
+  antesDaEntrega(c);
   entregar(c, { ts: em(40) });
   await avaliar({ c, perguntador: criarPerguntador([]), relogio: () => new Date(em(41)), saida: silencio });
   return encerrarTarefa(c, { ts: em(45), perguntador: criarPerguntador(respostas), medir, saida: silencio });

@@ -1,12 +1,12 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { caminhos } from './lib/caminhos.mjs';
 import { ehPrincipal, executarCli } from './lib/cli.mjs';
 import { anexarCsv, lerCsv } from './lib/csv.mjs';
-import { commitAtual } from './lib/git.mjs';
+import { arquivosAlterados, commitAtual, git } from './lib/git.mjs';
 
 export const COLUNAS_METRICAS = ['ts', 'par', 'gemeo', 'tipo', 'condicao', 'commit', 'arquivos', 'sloc', 'funcoes', 'cc_max', 'cc_media', 'avisos_eslint', 'duplicacao_pct'];
 export const MIN_TOKENS_DUPLICACAO = 30;
@@ -157,6 +157,12 @@ export async function medirModulo(c, tarefa, { ts = new Date().toISOString(), co
   };
   anexarCsv(c.metricas, COLUNAS_METRICAS, linha);
   return linha;
+}
+
+export function arquivosForaDoModulo(c, gemeo) {
+  const base = git(c.raiz, ['merge-base', 'main', 'HEAD']);
+  const medidos = new Set(arquivosDoModulo(c, gemeo).map((a) => relative(c.raiz, a).split(sep).join('/')));
+  return arquivosAlterados(c.raiz, base, 'HEAD').filter((f) => f.startsWith('jogo/modulos/') && f.endsWith('.js') && !f.endsWith('.test.js') && f !== 'jogo/modulos/lista.js' && !medidos.has(f) && existsSync(join(c.raiz, f)));
 }
 
 if (ehPrincipal(import.meta.url)) executarCli(async () => {

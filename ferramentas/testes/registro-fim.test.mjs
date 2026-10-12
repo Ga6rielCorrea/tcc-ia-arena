@@ -146,3 +146,22 @@ test('defeitos escapados ficam registrados com a origem', () => {
   assert.deepEqual(lerCsv(join(c.dados, 'defeitos.csv')), [{ ts: '2026-11-01T10:00:00.000Z', par: 'p1', gemeo: 'perseguidor', origem: 'integracao', descricao: 'some ao trocar de sala' }]);
   assert.throws(() => registrarDefeito(c, { par: 'p1', gemeo: 'perseguidor', origem: 'qualquer', descricao: 'x', ts: '2026-11-01T10:00:00.000Z' }), /origem/);
 });
+
+test('arquivo do módulo fora do padrão de nomes vira aviso no diário ao encerrar', async () => {
+  const c = experimento();
+  await executarTarefa(c, { gemeo: 'perseguidor', respostas: ['45'], antesDaEntrega: (cc) => writeFileSync(join(cc.modulos, 'perseguidor-rota.js'), 'export const rota = [];\n') });
+  const aviso = lerCsv(c.diario).find((e) => e.evento === 'aviso-metricas');
+  assert.equal(aviso?.detalhe, 'jogo/modulos/perseguidor-rota.js');
+});
+
+test('erro dos ganchos durante uma tarefa com IA fica registrado ao encerrar', async () => {
+  const c = experimento();
+  await executarTarefa(c, { gemeo: 'perseguidor', respostas: ['45'] });
+  iniciarTarefa(c, { par: 'p1', gemeo: 'patrulheiro', ts: '2026-10-21T10:00:00.000Z' });
+  writeFileSync(c.errosGanchos, '2026-10-20T09:00:00.000Z erro antigo\n2026-10-21T10:05:00.000Z Error: falhou\n    at linha da pilha\n');
+  escreverModulo(c, 'patrulheiro');
+  entregar(c, { ts: '2026-10-21T10:30:00.000Z' });
+  await avaliar({ c, perguntador: criarPerguntador([]), relogio: () => new Date('2026-10-21T10:31:00.000Z'), saida: silencio });
+  await encerrarTarefa(c, { ts: '2026-10-21T10:35:00.000Z', perguntador: criarPerguntador(['30', 'patrulheiro', '20']), medir: async () => {}, saida: silencio });
+  assert.equal(lerCsv(c.diario).find((e) => e.evento === 'erro-ganchos')?.valor, '1');
+});
