@@ -3,11 +3,19 @@
   "private": true,
   "type": "module",
   "description": "Arena 2D e instrumentacao do experimento do TCC sobre IA generativa no desenvolvimento de jogos",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test \"jogo/testes/**/*.test.js\" \"ferramentas/testes/**/*.test.mjs\"",
     "test:jogo": "node --test \"jogo/testes/**/*.test.js\"",
     "test:ferramentas": "node --test \"ferramentas/testes/**/*.test.mjs\"",
     "jogo": "node ferramentas/servidor.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.12.0",
+    "globals": "17.13.0",
+    "jscpd": "5.4.0"
   }
 }
