@@ -1,6 +1,6 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { caminhos } from '../lib/caminhos.mjs';
@@ -67,4 +67,23 @@ test('sessoesNoIntervalo acha sessões do Claude ativas durante a tarefa', () =>
   else process.env.TCC_TRANSCRICOES_CLAUDE = anterior;
   const achadas = sessoesNoIntervalo(c, new Date(agora - 3600e3).toISOString(), new Date(agora + 3600e3).toISOString());
   assert.deepEqual(achadas, ['dentro.jsonl']);
+});
+
+test('as transcrições dos subagentes da sessão também são copiadas e contadas', () => {
+  const raiz = pasta('tcc-tr-');
+  const projeto = pasta('tcc-claude-');
+  const origem = join(projeto, 'sessao-2.jsonl');
+  writeFileSync(origem, TRANSCRICAO);
+  mkdirSync(join(projeto, 'sessao-2', 'subagents'), { recursive: true });
+  writeFileSync(join(projeto, 'sessao-2', 'subagents', 'agent-x.jsonl'), linha({ type: 'assistant', message: { id: 's1', model: 'claude-haiku-5-5', usage: { input_tokens: 7, output_tokens: 4 } } }));
+  const c = caminhos(raiz);
+  const estado = { par: 'p1', gemeo: 'patrulheiro', tipo: 'tarefa', condicao: 'ia' };
+  registrarEventoIa(c, estado, { ts: '2026-10-20T10:01:00.000Z', evento: 'prompt', n: 1, transcricao: origem });
+  const copiados = copiarTranscricoes(c, estado);
+  assert.equal(copiados.length, 2);
+  const resumo = registrarResumoIa(c, estado, copiados);
+  assert.equal(resumo.sessoes, 1);
+  assert.equal(resumo.subagentes, 1);
+  assert.equal(resumo.tokens_saida, 29);
+  assert.equal(resumo.modelos, 'claude-haiku-5-5 claude-opus-5-5');
 });

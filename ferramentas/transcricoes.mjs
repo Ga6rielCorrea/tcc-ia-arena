@@ -1,9 +1,11 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { eventosIaDaTarefa } from './lib/commits.mjs';
 import { anexarCsv } from './lib/csv.mjs';
 
-export const COLUNAS_RESUMO_IA = ['par', 'gemeo', 'tipo', 'sessoes', 'prompts', 'respostas', 'interrompidas', 'tokens_entrada', 'tokens_saida', 'tokens_cache_criacao', 'tokens_cache_leitura', 'modelos'];
+export const COLUNAS_RESUMO_IA = ['par', 'gemeo', 'tipo', 'sessoes', 'prompts', 'respostas', 'interrompidas', 'tokens_entrada', 'tokens_saida', 'tokens_cache_criacao', 'tokens_cache_leitura', 'modelos', 'subagentes'];
+
+const ehDeSubagente = (arquivo) => basename(dirname(arquivo)) === 'subagents';
 
 export function resumirTranscricao(conteudo) {
   const porMensagem = new Map();
@@ -48,6 +50,15 @@ export function copiarTranscricoes(c, estado) {
     const alvo = join(destino, basename(origem));
     copyFileSync(origem, alvo);
     copiados.push(alvo);
+    const subagentes = join(dirname(origem), basename(origem, '.jsonl'), 'subagents');
+    if (!existsSync(subagentes)) continue;
+    const destinoSubagentes = join(destino, basename(origem, '.jsonl'), 'subagents');
+    mkdirSync(destinoSubagentes, { recursive: true });
+    for (const nome of readdirSync(subagentes).sort()) {
+      if (!statSync(join(subagentes, nome)).isFile()) continue;
+      copyFileSync(join(subagentes, nome), join(destinoSubagentes, nome));
+      if (nome.endsWith('.jsonl')) copiados.push(join(destinoSubagentes, nome));
+    }
   }
   return copiados;
 }
@@ -65,7 +76,7 @@ export function registrarResumoIa(c, estado, copiados) {
     par: estado.par,
     gemeo: estado.gemeo,
     tipo: estado.tipo,
-    sessoes: copiados.length,
+    sessoes: copiados.filter((a) => !ehDeSubagente(a)).length,
     prompts: eventos.filter((e) => e.evento === 'prompt').length,
     respostas: eventos.filter((e) => e.evento === 'resposta').length,
     interrompidas: eventos.filter((e) => e.evento === 'interrompida').length,
@@ -74,6 +85,7 @@ export function registrarResumoIa(c, estado, copiados) {
     tokens_cache_criacao: total.tokensCacheCriacao,
     tokens_cache_leitura: total.tokensCacheLeitura,
     modelos: [...modelos].sort().join(' '),
+    subagentes: copiados.filter(ehDeSubagente).length,
   };
   anexarCsv(c.resumoIa, COLUNAS_RESUMO_IA, linha);
   return linha;
