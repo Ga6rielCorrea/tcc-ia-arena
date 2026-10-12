@@ -1,8 +1,14 @@
+import { cpSync, existsSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { medirModulo } from '../metricas.mjs';
 import { buscarGemeo } from '../pares.mjs';
+import { copiarTranscricoes, registrarResumoIa, sessoesNoIntervalo } from '../transcricoes.mjs';
 import { commitarPendencias } from './commits.mjs';
 import { anexarCsv, lerCsv } from './csv.mjs';
-import { gravarEstado, lerEstado } from './estado.mjs';
-import { criarRamo, existeRef, temMudancas } from './git.mjs';
+import { apagarEstado, gravarEstado, lerEstado } from './estado.mjs';
+import { commitAtual, criarRamo, existeRef, temMudancas } from './git.mjs';
+import { perguntarNumero, perguntarOpcao } from './pergunta.mjs';
+import { tempoAtivo } from './tempo.mjs';
 
 export const COLUNAS_DIARIO = ['ts', 'par', 'gemeo', 'tipo', 'condicao', 'evento', 'valor', 'commit', 'detalhe'];
 export const LIMITE_TAREFA_MIN = 120;
@@ -103,4 +109,115 @@ export function situacao(c) {
     `Situação: ${estado.pausado ? 'pausada' : 'em andamento'}${estado.entregue ? ', entregue' : ''}`,
     `Rodadas de avaliação: ${estado.rodadas}`,
   ].join('\n');
+}
+
+export const COLUNAS_DEFEITOS = ['ts', 'par', 'gemeo', 'origem', 'descricao'];
+export const ORIGENS_DE_DEFEITO = ['integracao', 'alteracao', 'interacao', 'outro'];
+
+export function registrarDefeito(c, { par, gemeo, origem, descricao, ts }) {
+  buscarGemeo(par, gemeo);
+  if (!ORIGENS_DE_DEFEITO.includes(origem)) throw new Error(`origem inválida: ${origem} (use ${ORIGENS_DE_DEFEITO.join(', ')})`);
+  if (!descricao) throw new Error('descreva o defeito');
+  anexarCsv(join(c.dados, 'defeitos.csv'), COLUNAS_DEFEITOS, { ts, par, gemeo, origem, descricao });
+}
+
+export function fazerBackup(c, ts) {
+  if (!existsSync(c.dados)) return null;
+  mkdirSync(c.backup, { recursive: true });
+  const destino = join(c.backup, `dados-${ts.replace(/[:.]/g, '-')}`);
+  cpSync(c.dados, destino, { recursive: true });
+  return destino;
+}
+
+export async function encerrarTarefa(c, { ts, perguntador, motivo = 'fim', medir = medirModulo, saida = process.stdout }) {
+  const estado = exigirEstado(c);
+  if (estado.pausado) throw new Error('a tarefa está pausada; rode antes: node ferramentas/registro.mjs volta');
+  if (motivo === 'fim') {
+    if (!estado.entregue) throw new Error('registre a entrega antes: node ferramentas/registro.mjs entrega');
+    if (!estado.ultimaRodadaOk) throw new Error('a última rodada da bateria não passou inteira; corrija e rode: node ferramentas/avaliar.mjs');
+    if (temMudancas(c.raiz, 'jogo')) throw new Error('há mudanças depois da última avaliação; rode a avaliação de novo');
+  }
+  const { commit: pendente } = commitarPendencias(c, estado, motivo, { ts });
+  const commit = pendente ?? commitAtual(c.raiz);
+  registrarEvento(c, estado, motivo, { ts, commit });
+  if (estado.tipo === 'tarefa') {
+    const percebido = await perguntarNumero(perguntador, 'Quanto tempo você acha que esta tarefa levou, em minutos? ', { minimo: 1, saida });
+    registrarEvento(c, estado, 'percepcao-tempo', { ts, valor: percebido });
+  }
+  try {
+    await medir(c, estado, { ts, commit });
+  } catch (erro) {
+    registrarEvento(c, estado, 'erro-metricas', { ts, detalhe: erro.message });
+  }
+  if (estado.condicao === 'ia') {
+    registrarResumoIa(c, estado, copiarTranscricoes(c, estado));
+  } else {
+    const sessoes = sessoesNoIntervalo(c, estado.inicio, ts);
+    registrarEvento(c, estado, 'auditoria-sem-ia', { ts, valor: sessoes.length, detalhe: sessoes.join(' ') });
+  }
+  if (estado.tipo === 'tarefa') {
+    const { irmao } = buscarGemeo(estado.par, estado.gemeo);
+    if (tarefaConcluida(c, estado.par, irmao)) {
+      const maisRapido = await perguntarOpcao(perguntador, `Qual gêmeo você acha que foi mais rápido (${estado.gemeo} ou ${irmao})? `, [estado.gemeo, irmao], { saida });
+      const quanto = await perguntarNumero(perguntador, 'Quanto mais rápido, em %? ', { minimo: 0, saida });
+      registrarEvento(c, estado, 'percepcao-par', { ts, valor: quanto, detalhe: `mais_rapido=${maisRapido}` });
+    }
+  }
+  apagarEstado(c.estado);
+  fazerBackup(c, ts);
+  return estado;
+}
+
+export function limiteAtingido(c, estado, agoraIso) {
+  const { total } = tempoAtivo(eventosDaTarefa(c, estado.par, estado.gemeo, estado.tipo), agoraIso);
+  return total >= estado.limiteMin * 60;
+}
+
+export async function vigiar(c, { intervaloMs = 15_000, relogio = () => new Date(), avisar, esperar = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
+  const inicial = lerEstado(c.estado);
+  if (!inicial) return 'sem-tarefa';
+  for (;;) {
+    const estado = lerEstado(c.estado);
+    if (!estado || estado.par !== inicial.par || estado.gemeo !== inicial.gemeo || estado.tipo !== inicial.tipo) return 'encerrada';
+    if (limiteAtingido(c, estado, relogio().toISOString())) {
+      avisar(estado);
+      return 'limite';
+    }
+    await esperar(intervaloMs);
+  }
+}
+
+export function iniciarAlteracao(c, { par, gemeo, ts, ambiente = '' }) {
+  if (lerEstado(c.estado)) throw new Error('já existe uma tarefa em andamento');
+  const { irmao } = buscarGemeo(par, gemeo);
+  const sorteio = linhaDoSorteio(c, par);
+  if (!existeRef(c.raiz, `fim-${par}`)) throw new Error(`o par ${par} ainda não foi integrado (falta a etiqueta fim-${par})`);
+  if (tarefaConcluida(c, par, gemeo, 'alteracao')) throw new Error(`a alteração ${par} ${gemeo} já foi feita`);
+  if (sorteio.alteracao_primeiro !== gemeo && !tarefaConcluida(c, par, irmao, 'alteracao')) throw new Error(`pela ordem sorteada, as alterações do par ${par} começam por ${sorteio.alteracao_primeiro}`);
+  const fins = [gemeo, irmao].map((g) => eventosDaTarefa(c, par, g, 'tarefa').find((e) => e.evento === 'fim' || e.evento === 'limite'));
+  if (fins.some((f) => !f)) throw new Error('as duas tarefas do par precisam estar encerradas');
+  const fimDoPar = Math.max(...fins.map((f) => Date.parse(f.ts)));
+  const dias = (Date.parse(ts) - fimDoPar) / 86_400_000;
+  if (dias < INTERVALO_MINIMO_ALTERACAO_DIAS) throw new Error(`a alteração só pode começar ${INTERVALO_MINIMO_ALTERACAO_DIAS} dias depois do fim do par; faltam ${Math.ceil(INTERVALO_MINIMO_ALTERACAO_DIAS - dias)} dia(s)`);
+  if (temMudancas(c.raiz, 'jogo')) throw new Error('há mudanças não commitadas em jogo/; resolva antes de começar');
+  const ramo = `${par}-${gemeo}-alteracao`;
+  if (existeRef(c.raiz, ramo)) throw new Error(`o ramo ${ramo} já existe`);
+  criarRamo(c.raiz, ramo, 'main');
+  const estado = {
+    par,
+    gemeo,
+    tipo: 'alteracao',
+    condicao: 'sem-ia',
+    ramo,
+    limiteMin: LIMITE_ALTERACAO_MIN,
+    inicio: ts,
+    pausado: false,
+    entregue: false,
+    rodadas: 0,
+    ultimaRodadaOk: false,
+    ultimaRodadaCommit: '',
+  };
+  gravarEstado(c.estado, estado);
+  registrarEvento(c, estado, 'inicio', { ts, valor: dias.toFixed(1), detalhe: ambiente });
+  return estado;
 }
