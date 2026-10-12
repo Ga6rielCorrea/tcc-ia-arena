@@ -1,7 +1,10 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { git } from '../../lib/git.mjs';
+
+const ATRIBUTOS_DO_REPOSITORIO = fileURLToPath(new URL('../../../.gitattributes', import.meta.url));
 
 export function criarRepoTemporario() {
   const raiz = mkdtempSync(join(tmpdir(), 'tcc-repo-'));
@@ -16,6 +19,7 @@ export function criarRepoTemporario() {
   writeFileSync(join(raiz, 'jogo', 'modulos', 'lista.js'), "export const MODULOS = [\n  './modulos/exemplo.js',\n];\n");
   writeFileSync(join(raiz, 'dados', 'desvios.md'), '# Desvios\n');
   writeFileSync(join(raiz, '.gitignore'), 'dados/.tarefa-atual.json\n');
+  copyFileSync(ATRIBUTOS_DO_REPOSITORIO, join(raiz, '.gitattributes'));
   git(raiz, ['add', '-A']);
   git(raiz, ['commit', '-q', '-m', 'inicio']);
   return raiz;

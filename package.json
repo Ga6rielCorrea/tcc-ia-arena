@@ -2,15 +2,16 @@
   "name": "tcc-ia-jogos",
   "private": true,
   "type": "module",
-  "description": "Arena 2D e instrumentacao do experimento do TCC sobre IA generativa no desenvolvimento de jogos",
+  "description": "Arena 2D em HTML, CSS e JavaScript puro, sem motor de jogo",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test \"jogo/testes/**/*.test.js\" \"ferramentas/testes/**/*.test.mjs\"",
+    "test": "node --test \"jogo/testes/**/*.test.js\"",
     "test:jogo": "node --test \"jogo/testes/**/*.test.js\"",
     "test:ferramentas": "node --test \"ferramentas/testes/**/*.test.mjs\"",
-    "jogo": "node ferramentas/servidor.mjs"
+    "jogo": "node ferramentas/servidor.mjs",
+    "test:tudo": "node --test \"jogo/testes/**/*.test.js\" \"ferramentas/testes/**/*.test.mjs\""
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -1,19 +1,19 @@
 # Arena
 
-Jogo 2D de arena vista de cima, feito em HTML, CSS e JavaScript puro (módulos ES), sem motor de jogo e sem biblioteca externa. É o protótipo do TCC "Impacto da IA generativa na produtividade e na qualidade do desenvolvimento de jogos digitais" (Engenharia da Computação, UVA).
+Jogo 2D de arena vista de cima, feito em HTML, CSS e JavaScript puro (módulos ES), sem motor de jogo e sem biblioteca externa.
 
 ## Como rodar
 
 - Requisito: Node.js 22 ou mais novo.
 - `npm install` (só ferramentas de medição; o jogo não usa nenhuma dependência).
 - `npm run jogo` e abrir `http://localhost:8080/`. Para ver um módulo sozinho: `http://localhost:8080/?modulo=<nome>`.
-- Testes: `npm test` (tudo), `npm run test:jogo` (só o jogo).
+- Testes: `npm test` (jogo e módulos).
 
 Setas ou WASD andam; Enter ou Espaço confirmam; Esc volta.
 
 ## Como escrever um módulo
 
-Cada módulo fica em `jogo/modulos/<nome>.js` e exporta `instalar(jogo)`. A base em `jogo/nucleo/` não é alterada. O exemplo completo está em `jogo/modulos/exemplo.js`, com teste em `jogo/testes/exemplo.test.js`.
+Cada módulo fica em `jogo/modulos/<nome>.js` e exporta `instalar(jogo)`. A base em `jogo/nucleo/` não é alterada. O exemplo completo está em `jogo/modulos/exemplo.js`, com teste em `jogo/testes/exemplo.test.js`. Se o módulo precisar de mais de um arquivo, os extras ficam em `jogo/modulos/<nome>/`. A lista `jogo/modulos/lista.js` é atualizada na integração: não é preciso mexer nela.
 
 ### O jogo (`jogo/nucleo/jogo.js`)
 

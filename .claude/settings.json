@@ -8,6 +8,7 @@
   "disableClaudeAiConnectors": true,
   "effortLevel": "high",
   "claudeMdExcludes": ["~/.claude/CLAUDE.md"],
+  "includeGitInstructions": false,
   "enabledPlugins": {
     "superpowers@claude-plugins-official": false,
     "context7@claude-plugins-official": false,
@@ -25,6 +26,7 @@
       "Read(./docs/protocolo-experimental.md)",
       "Read(./docs/roteiro-do-experimento.md)",
       "Read(./docs/superpowers/**)",
+      "Read(./.superpowers/**)",
       "Edit(./dados/**)",
       "Edit(./ferramentas/**)",
       "Edit(./.claude/**)",

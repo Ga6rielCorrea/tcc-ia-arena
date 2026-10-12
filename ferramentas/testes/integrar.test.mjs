@@ -57,3 +57,12 @@ test('avisa arquivo alterado fora de jogo/modulos e jogo/testes', async () => {
   const { foraDoLugar } = integrarPar(c, { par: 'p1' });
   assert.deepEqual(foraDoLugar, ['p1-perseguidor: jogo/nucleo/mexido.js']);
 });
+
+test('os dois gêmeos mexeram na lista de módulos: a integração junta sem conflito', async () => {
+  const c = experimento();
+  const registrar = (gemeo) => (cc) => writeFileSync(join(cc.modulos, 'lista.js'), textoDaLista(['./modulos/exemplo.js', `./modulos/${gemeo}.js`]));
+  await executarTarefa(c, { gemeo: 'perseguidor', respostas: ['45'], antesDaEntrega: registrar('perseguidor') });
+  await executarTarefa(c, { gemeo: 'patrulheiro', respostas: ['30', 'perseguidor', '10'], inicio: '2026-10-21T10:00:00.000Z', antesDaEntrega: registrar('patrulheiro') });
+  integrarPar(c, { par: 'p1' });
+  assert.deepEqual(modulosDaLista(readFileSync(join(c.modulos, 'lista.js'), 'utf8')).sort(), ['./modulos/exemplo.js', './modulos/patrulheiro.js', './modulos/perseguidor.js']);
+});

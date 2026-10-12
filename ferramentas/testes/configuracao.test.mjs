@@ -32,3 +32,23 @@ test('o CLAUDE.md é neutro: não fala do experimento nem da bateria', () => {
   const texto = ler('CLAUDE.md').toLowerCase();
   for (const termo of ['experimento', 'bateria', 'avaliacao', 'avaliação', 'sorteio', 'tcc']) assert.ok(!texto.includes(termo), termo);
 });
+
+test('o README e a descrição do package.json, que o agente pode ler, também são neutros', () => {
+  const textos = { 'README.md': ler('README.md'), 'descrição do package.json': JSON.parse(ler('package.json')).description };
+  for (const [nome, conteudo] of Object.entries(textos)) {
+    const texto = conteudo.toLowerCase();
+    for (const termo of ['experimento', 'bateria', 'avaliacao', 'avaliação', 'sorteio', 'tcc']) assert.ok(!texto.includes(termo), `${nome}: ${termo}`);
+  }
+});
+
+test('o agente não recebe o retrato do git nem lê a pasta de trabalho dos planos', () => {
+  const config = JSON.parse(ler('.claude/settings.json'));
+  assert.equal(config.includeGitInstructions, false);
+  assert.ok(config.permissions.deny.includes('Read(./.superpowers/**)'));
+});
+
+test('npm test roda só os testes do jogo; a suíte inteira fica em test:tudo', () => {
+  const { scripts } = JSON.parse(ler('package.json'));
+  assert.equal(scripts.test, scripts['test:jogo']);
+  assert.match(scripts['test:tudo'], /ferramentas\/testes/);
+});

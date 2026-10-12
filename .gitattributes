@@ -4,3 +4,4 @@
 *.wav binary
 *.mp3 binary
 *.ogg binary
+jogo/modulos/lista.js merge=union
