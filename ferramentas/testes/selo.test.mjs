@@ -16,7 +16,7 @@ function escrever(raiz, relativo, conteudo) {
   mkdirSync(dirname(alvo), { recursive: true });
   writeFileSync(alvo, conteudo);
 }
-after(() => pastas.forEach((p) => rmSync(p, { recursive: true, force: true })));
+after(() => pastas.forEach((p) => rmSync(p, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })));
 
 test('mesmo conteúdo dá o mesmo selo, qualquer que seja a ordem de criação', () => {
   const a = pasta();

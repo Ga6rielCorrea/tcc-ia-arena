@@ -16,7 +16,7 @@ function raizTemporaria() {
   pastas.push(p);
   return p;
 }
-after(() => pastas.forEach((p) => rmSync(p, { recursive: true, force: true })));
+after(() => pastas.forEach((p) => rmSync(p, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })));
 
 const silencio = { write() {} };
 const TODOS = PARES.flatMap((p) => p.gemeos);

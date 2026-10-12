@@ -16,7 +16,7 @@ function raizTemporaria() {
   pastas.push(p);
   return p;
 }
-after(() => pastas.forEach((p) => rmSync(p, { recursive: true, force: true })));
+after(() => pastas.forEach((p) => rmSync(p, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })));
 
 const estimativasValidas = () => PARES.flatMap(({ par, gemeos }) => gemeos.map((gemeo) => ({ par, gemeo, otimista: 40, provavel: 60, pessimista: 90, esperado_sem_ia: '61.7', esperado_com_ia: 30 })));
 

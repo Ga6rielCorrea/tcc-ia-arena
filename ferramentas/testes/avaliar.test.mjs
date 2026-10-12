@@ -30,7 +30,7 @@ test('R2 - dobro', () => { assert.equal(mod.dobro(2), 4); });
 function preparar() {
   const raiz = criarRepoTemporario();
   const avaliacao = mkdtempSync(join(tmpdir(), 'tcc-aval-'));
-  limpezas.push(() => apagarRepo(raiz), () => rmSync(avaliacao, { recursive: true, force: true }));
+  limpezas.push(() => apagarRepo(raiz), () => rmSync(avaliacao, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
   const anterior = process.env.TCC_AVALIACAO;
   process.env.TCC_AVALIACAO = avaliacao;
   const c = caminhos(raiz);

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { apagarEstado, gravarEstado, lerEstado } from '../lib/estado.mjs';
 
 const pasta = mkdtempSync(join(tmpdir(), 'tcc-estado-'));
-after(() => rmSync(pasta, { recursive: true, force: true }));
+after(() => rmSync(pasta, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
 
 test('grava, lê e apaga o estado da tarefa', () => {
   const arquivo = join(pasta, 'sub', '.tarefa-atual.json');

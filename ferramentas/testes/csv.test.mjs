@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { anexarCsv, gravarCsv, lerCsv, linhaCsv, numero } from '../lib/csv.mjs';
 
 const pasta = mkdtempSync(join(tmpdir(), 'tcc-csv-'));
-after(() => rmSync(pasta, { recursive: true, force: true }));
+after(() => rmSync(pasta, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
 
 test('linhaCsv protege aspas, vírgulas, ponto e vírgula e quebras de linha', () => {
   assert.equal(linhaCsv(['a', 'b,c', 'd"e', 'f\ng', 'h;i', null]), 'a,"b,c","d""e","f\ng","h;i",');
