@@ -1,0 +1,45 @@
+# Painel de tempo
+
+Um painel no alto da tela que mostra há quanto tempo a partida está na sala e quantos itens ainda dá para pegar.
+
+## Arquivos
+
+- Código: `jogo/modulos/painel-tempo.js`. Se precisar de mais arquivos, eles ficam em `jogo/modulos/painel-tempo/`.
+- Testes próprios, se quiser escrever: `jogo/testes/painel-tempo.test.js`.
+- Para ver no navegador: `npm run jogo` e abrir `http://localhost:8080/?modulo=painel-tempo` (o jogo com os módulos que já existem e mais este).
+
+## Interface
+
+- `criarPainelTempo()`: devolve uma camada do painel, `{ atualizar(dt, mundo), desenhar(ctx, mundo) }`, para `mundo.camadasHud`.
+- `instalar(jogo)`: a cada partida nova, põe em `mundo.camadasHud` uma camada nova, criada com `criarPainelTempo()`.
+
+## Requisitos
+
+1. **Tempo.** A camada escreve "Tempo: MM:SS", com os minutos e os segundos de `mundo.tempoDeSala` (segundos arredondados para baixo), sempre com dois dígitos cada (por exemplo, 65,9 s dão "Tempo: 01:05"), no canto superior esquerdo: x = 8, y = 8, alinhado à esquerda, tamanho 16, cor `CORES.texto`.
+2. **Itens.** A camada escreve "Itens: N", em que N é quantas entidades de `mundo.entidades` têm `coletavel: true` (os itens que o jogador ainda pode pegar), no canto superior direito: x = 632, y = 8, alinhado à direita, tamanho 16, cor `CORES.texto`.
+3. **Mudança.** Quando N muda de uma atualização da camada para a seguinte, ela escreve a diferença com sinal (por exemplo, "-1" ou "+2") logo abaixo dos itens (x = 632, y = 30, alinhado à direita, tamanho 14, cor `CORES.destaque`), durante 1 s. Uma mudança nova nesse tempo troca o número e recomeça o 1 s. A primeira atualização da camada só guarda o valor, sem mostrar diferença.
+4. **Alerta.** A partir de 60 s de sala, o texto do tempo usa a cor `#ff5c5c` e pisca: ele aparece quando `Math.floor(mundo.tempoDeSala / 0.25)` é par e não aparece quando é ímpar. Antes de 60 s, ele não pisca e usa `CORES.texto`.
+
+## Aparência
+
+- Atrás dos textos, uma faixa `CORES.painel` de 640 × 28 px em (0, 0).
+
+## Conferir no navegador
+
+1. No alto da tela aparece uma faixa escura com o tempo à esquerda e os itens à direita, fáceis de ler.
+2. Depois de 1 minuto na sala, o tempo pisca em vermelho.
+
+## Cuidados de interação
+
+O módulo só está pronto quando também atende a estes cuidados:
+
+- **C4** — O alerta de tempo não depende só da cor (o texto também pisca), e os textos têm contraste de pelo menos 4,5:1 com o que está atrás deles.
+- **C5** — Pegar um item tem um retorno visual no painel.
+
+## Limites
+
+- Altere só arquivos em `jogo/modulos/` e `jogo/testes/`. A base em `jogo/nucleo/` não muda.
+- Só JavaScript do navegador, sem bibliotecas e sem som.
+- Conte o tempo pelo `dt` das atualizações (tempo do jogo). Não use `setTimeout`, `setInterval` nem a hora do computador.
+- O estado do módulo pertence à partida: uma partida nova (um `mundo` novo) começa do zero.
+- Textos na tela: com `texto()` de `jogo/nucleo/desenho.js` ou `ctx.fillText`.
