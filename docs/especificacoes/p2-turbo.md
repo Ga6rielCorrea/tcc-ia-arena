@@ -11,6 +11,7 @@ Um item que deixa o jogador mais rápido por pouco tempo.
 ## Interface
 
 - `criarTurbo(x, y)`: devolve a entidade do turbo, com `etiqueta: 'turbo'`, `coletavel: true`, `x`, `y`, `largura: 16`, `altura: 16`, `atualizar(dt, mundo)` e `desenhar(ctx, mundo)`. `x` e `y` são o canto superior esquerdo.
+- O turbo funciona sozinho: posto num `mundo` qualquer com `mundo.adicionarEntidade`, mesmo sem `instalar`, ele cumpre os Requisitos 1 a 3.
 - `instalar(jogo)`: prepara o módulo (Requisito 4).
 
 ## Requisitos

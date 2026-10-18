@@ -11,6 +11,7 @@ O menu que aparece por cima da partida quando o jogador aperta Esc, com as opÃ§Ã
 ## Interface
 
 - `criarMenuPausa(jogo)`: devolve a cena do menu, com `tipo: 'menu-pausa'`, `atualizar(dt, teclado)` e `desenhar(ctx)`.
+- A cena funciona sozinha: criada com `criarMenuPausa(jogo)` e posta em `jogo.cenas`, mesmo sem `instalar`, ela cumpre os Requisitos 1 a 4.
 - `instalar(jogo)`: define `jogo.aoPedirPausa = (j) => j.cenas.empilhar(criarMenuPausa(j))`, para Esc durante a partida abrir o menu.
 
 ## Requisitos

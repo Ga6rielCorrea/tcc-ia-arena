@@ -11,6 +11,7 @@ A primeira tela do jogo, com as opções para começar a jogar, ler as instruç�
 ## Interface
 
 - `criarMenuPrincipal(jogo)`: devolve a cena do menu, com `tipo: 'menu-principal'`, `atualizar(dt, teclado)` e `desenhar(ctx)`.
+- A cena funciona sozinha: criada com `criarMenuPrincipal(jogo)` e posta em `jogo.cenas`, mesmo sem `instalar`, ela cumpre os Requisitos 1 a 4.
 - `instalar(jogo)`: define `jogo.criarCenaInicial = (j) => criarMenuPrincipal(j)`, para o menu ser a primeira tela do jogo.
 
 ## Requisitos

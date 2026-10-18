@@ -12,6 +12,7 @@ Guarda no navegador as escolhas de volume, dificuldade e exibição de FPS, e ap
 
 - `lerConfiguracoes(armazenamento)`: recebe um armazenamento como `jogo.armazenamento` e devolve as configurações (Requisito 1).
 - `criarTelaConfiguracoes(jogo, aoVoltar)`: devolve a cena da tela de configurações, com `tipo: 'configuracoes'`, `atualizar(dt, teclado)` e `desenhar(ctx)` (Requisito 3).
+- As funções funcionam sozinhas: `lerConfiguracoes` e a tela de `criarTelaConfiguracoes` (posta em `jogo.cenas`) cumprem os Requisitos 1 e 3 mesmo sem `instalar`.
 - `instalar(jogo)`: prepara o módulo (Requisitos 2 e 4).
 
 ## Requisitos

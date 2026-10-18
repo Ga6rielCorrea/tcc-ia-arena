@@ -13,6 +13,7 @@ Alavancas que o jogador liga e desliga encostando nelas, e grades que abrem e fe
 - `criarAlavanca(x, y, grupo)`: devolve a entidade da alavanca, com `etiqueta: 'alavanca'`, `grupo`, `x`, `y`, `largura: 16`, `altura: 16`, `atualizar(dt, mundo)` e `desenhar(ctx, mundo)`.
 - `criarGrade(x, y, grupo)`: devolve a entidade da grade, com `etiqueta: 'grade'`, `grupo`, `solida: true`, `x`, `y`, `largura: 32`, `altura: 32`, `atualizar(dt, mundo)` e `desenhar(ctx, mundo)`.
 - O valor de `grupo` é um número inteiro; cada grupo tem uma alavanca e uma ou mais grades. `x` e `y` são o canto superior esquerdo.
+- A alavanca e a grade funcionam sozinhas: postas num `mundo` qualquer com `mundo.adicionarEntidade`, mesmo sem `instalar`, elas cumprem os Requisitos 1 a 3.
 - `instalar(jogo)`: prepara o módulo (Requisito 4).
 
 ## Requisitos

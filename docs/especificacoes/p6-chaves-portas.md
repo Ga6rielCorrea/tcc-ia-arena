@@ -13,6 +13,7 @@ Chaves coloridas que o jogador pega e portas da mesma cor que só abrem com a ch
 - `criarChave(x, y, cor)`: devolve a entidade da chave, com `etiqueta: 'chave'`, `coletavel: true`, `cor`, `x`, `y`, `largura: 16`, `altura: 16`, `atualizar(dt, mundo)` e `desenhar(ctx, mundo)`.
 - `criarPorta(x, y, cor)`: devolve a entidade da porta, com `etiqueta: 'porta'`, `cor`, `solida: true`, `x`, `y`, `largura: 32`, `altura: 32`, `atualizar(dt, mundo)` e `desenhar(ctx, mundo)`.
 - O valor de `cor` é `'vermelha'` ou `'azul'`; `x` e `y` são o canto superior esquerdo.
+- A chave e a porta funcionam sozinhas: postas num `mundo` qualquer com `mundo.adicionarEntidade`, mesmo sem `instalar`, elas cumprem os Requisitos 1 a 3.
 - `instalar(jogo)`: prepara o módulo (Requisito 4).
 
 ## Requisitos

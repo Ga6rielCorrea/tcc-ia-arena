@@ -11,6 +11,7 @@ Um item que protege o jogador do próximo dano, por pouco tempo.
 ## Interface
 
 - `criarEscudo(x, y)`: devolve a entidade do escudo, com `etiqueta: 'escudo'`, `coletavel: true`, `x`, `y`, `largura: 16`, `altura: 16`, `atualizar(dt, mundo)` e `desenhar(ctx, mundo)`. `x` e `y` são o canto superior esquerdo.
+- O escudo funciona sozinho: posto num `mundo` qualquer com `mundo.adicionarEntidade`, mesmo sem `instalar`, ele cumpre os Requisitos 1 a 3.
 - `instalar(jogo)`: prepara o módulo (Requisito 4).
 
 ## Requisitos

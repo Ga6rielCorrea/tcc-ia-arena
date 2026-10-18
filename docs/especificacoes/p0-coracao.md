@@ -11,6 +11,7 @@ Um coração que devolve um pouco de vida ao jogador e volta para o mesmo lugar 
 ## Interface
 
 - `criarCoracao(x, y)`: devolve a entidade do coração, com `etiqueta: 'coracao'`, `coletavel: true`, `x`, `y`, `largura: 12`, `altura: 12`, `atualizar(dt, mundo)` e `desenhar(ctx, mundo)`. `x` e `y` são o canto superior esquerdo.
+- O coração funciona sozinho: posto num `mundo` qualquer com `mundo.adicionarEntidade`, mesmo sem `instalar`, ele cumpre os Requisitos 1, 2 e 4.
 - `instalar(jogo)`: prepara o módulo (Requisito 3).
 
 ## Requisitos

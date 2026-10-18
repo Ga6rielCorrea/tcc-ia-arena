@@ -11,6 +11,7 @@ Uma moeda que dá pontos ao jogador e muda de lugar a cada vez que é pega.
 ## Interface
 
 - `criarMoeda(x, y)`: devolve a entidade da moeda, com `etiqueta: 'moeda'`, `coletavel: true`, `x`, `y`, `largura: 12`, `altura: 12`, `atualizar(dt, mundo)` e `desenhar(ctx, mundo)`. `x` e `y` são o canto superior esquerdo.
+- A moeda funciona sozinha: posta num `mundo` qualquer com `mundo.adicionarEntidade`, mesmo sem `instalar`, ela cumpre os Requisitos 1, 2 e 4.
 - `instalar(jogo)`: prepara o módulo (Requisito 3).
 
 ## Requisitos

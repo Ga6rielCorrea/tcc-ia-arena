@@ -11,6 +11,7 @@ Um inimigo que vai atrás do jogador quando ele chega perto e volta para o seu l
 ## Interface
 
 - `criarPerseguidor(x, y)`: devolve a entidade do perseguidor, com `etiqueta: 'perseguidor'`, `x`, `y`, `largura: 24`, `altura: 24`, `atualizar(dt, mundo)` e `desenhar(ctx, mundo)`. O ponto (`x`, `y`) em que ele é criado é a origem dele.
+- O perseguidor funciona sozinho: posto num `mundo` qualquer com `mundo.adicionarEntidade`, mesmo sem `instalar`, ele cumpre os Requisitos 1 a 3.
 - `instalar(jogo)`: prepara o módulo (Requisito 4).
 
 ## Requisitos

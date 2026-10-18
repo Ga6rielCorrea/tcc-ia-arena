@@ -12,6 +12,7 @@ Guarda no navegador as 5 melhores pontuações do jogo, com as iniciais de quem 
 
 - `lerRecordes(armazenamento)`: recebe um armazenamento como `jogo.armazenamento` e devolve a lista de recordes (Requisito 1).
 - `criarTelaRecordes(jogo, aoVoltar)`: devolve a cena da tabela de recordes, com `tipo: 'recordes'`, `atualizar(dt, teclado)` e `desenhar(ctx)` (Requisito 4).
+- As funções funcionam sozinhas: `lerRecordes` e a tela de `criarTelaRecordes` (posta em `jogo.cenas`) cumprem os Requisitos 1 e 4 mesmo sem `instalar`.
 - `instalar(jogo)`: prepara o módulo (Requisitos 2 e 4).
 
 ## Requisitos

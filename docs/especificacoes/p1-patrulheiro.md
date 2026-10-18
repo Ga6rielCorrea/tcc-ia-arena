@@ -11,6 +11,7 @@ Um inimigo que anda sempre pelo mesmo caminho, parando um pouco em cada ponto, e
 ## Interface
 
 - `criarPatrulheiro(rota)`: `rota` é uma lista com 2 ou mais pontos `{ x, y }`, que são as posições do canto superior esquerdo do patrulheiro em cada ponto do caminho. Devolve a entidade do patrulheiro, com `etiqueta: 'patrulheiro'`, `x`, `y`, `largura: 24`, `altura: 24`, `atualizar(dt, mundo)` e `desenhar(ctx, mundo)`. Ele começa em `rota[0]`.
+- O patrulheiro funciona sozinho: posto num `mundo` qualquer com `mundo.adicionarEntidade`, mesmo sem `instalar`, ele cumpre os Requisitos 1 a 3.
 - `instalar(jogo)`: prepara o módulo (Requisito 4).
 
 ## Requisitos

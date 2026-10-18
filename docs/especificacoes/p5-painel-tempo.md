@@ -11,6 +11,7 @@ Um painel na parte de baixo da tela que mostra há quanto tempo a partida está 
 ## Interface
 
 - `criarPainelTempo()`: devolve uma camada do painel, `{ atualizar(dt, mundo), desenhar(ctx, mundo) }`, para `mundo.camadasHud`.
+- A camada funciona sozinha: posta em `mundo.camadasHud` de um `mundo` qualquer, mesmo sem `instalar`, ela cumpre os Requisitos 1 a 4.
 - `instalar(jogo)`: a cada partida nova, põe em `mundo.camadasHud` uma camada nova, criada com `criarPainelTempo()`.
 
 ## Requisitos
