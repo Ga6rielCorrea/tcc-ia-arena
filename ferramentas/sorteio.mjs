@@ -79,5 +79,5 @@ if (ehPrincipal(import.meta.url)) executarCli(() => {
   const { semente, tabela } = executarSorteio();
   console.log(`Sorteio feito com a semente ${semente}:`);
   for (const l of tabela) console.log(`  ${l.par}: com IA = ${l.gemeo_ia}; começa por ${l.primeiro}; alterações começam por ${l.alteracao_primeiro}`);
-  console.log('Tabela gravada em dados/sorteio.csv. Faça o commit agora: ela faz parte do pré-registro.');
+  console.log('Tabela gravada em dados/sorteio.csv. Agora rode: node ferramentas/preregistro.mjs concluir');
 });
