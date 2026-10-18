@@ -19,7 +19,7 @@ Guarda no navegador as escolhas de volume, dificuldade e exibição de FPS, e ap
 1. **Gravação.** As configurações ficam em `jogo.armazenamento`, na chave `'configuracoes'`, como `{ volume, dificuldade, fps }`: `volume` é um número inteiro de 0 a 10; `dificuldade` é `'facil'`, `'normal'` ou `'dificil'`; `fps` é `true` ou `false`. O padrão é `{ volume: 5, dificuldade: 'normal', fps: false }`. `lerConfiguracoes` devolve sempre os três campos: um campo ausente ou inválido assume o valor padrão daquele campo, e um conteúdo gravado que não é objeto vale como tudo padrão.
 2. **Dificuldade.** `instalar` faz a vida do jogador seguir a dificuldade gravada, a cada partida nova: fácil 5, normal 3 e difícil 2 (`jogador.vidaMaxima` e `jogador.vida`). As configurações são lidas de novo a cada partida nova.
 3. **Tela.** A tela desenha o título "Configurações" e as linhas "Volume: 5", "Dificuldade: Normal" e "Exibir FPS: Não", com os valores atuais (a dificuldade escrita como Fácil, Normal ou Difícil; o FPS como Sim ou Não). A linha selecionada é escrita com "> " na frente; a tela abre na primeira linha. Seta para cima ou para baixo (ou W e S) escolhem a linha, com volta nas pontas. Seta para a esquerda ou para a direita (ou A e D) mudam o valor da linha: o volume diminui ou aumenta 1, sem sair de 0 a 10; a dificuldade anda na ordem Fácil, Normal, Difícil, sem dar a volta; "Exibir FPS" alterna entre Sim e Não. Cada mudança é gravada na hora. Esc chama `aoVoltar()`.
-4. **FPS e entrada pelo menu.** Com `fps` ligado, a cada partida nova o módulo põe em `mundo.camadasHud` uma camada que escreve "FPS: N" no canto inferior direito (x = 632, y = 456, alinhado à direita), em que N é quantas vezes essa camada foi desenhada no último segundo completo de jogo (somando o `dt` das atualizações); antes de completar o primeiro segundo, N é 0. Com `fps` desligado, nada de FPS aparece. `instalar` também acrescenta a `jogo.opcoesDoMenu` (criando a lista, se ela não existir, e mantendo o que já houver nela) a opção `{ texto: 'Configurações', escolher: (j) => j.cenas.empilhar(criarTelaConfiguracoes(j, () => j.cenas.desempilhar())) }`.
+4. **FPS e entrada pelo menu.** Com `fps` ligado, a cada partida nova o módulo põe em `mundo.camadasHud` uma camada que escreve "FPS: N" no lado direito, perto do canto de baixo (x = 632, y = 412, alinhado à direita), em que N é quantas vezes essa camada foi desenhada no último segundo completo de jogo (somando o `dt` das atualizações); antes de completar o primeiro segundo, N é 0. Com `fps` desligado, nada de FPS aparece. `instalar` também acrescenta a `jogo.opcoesDoMenu` (criando a lista, se ela não existir, e mantendo o que já houver nela) a opção `{ texto: 'Configurações', escolher: (j) => j.cenas.empilhar(criarTelaConfiguracoes(j, () => j.cenas.desempilhar())) }`.
 
 ## Aparência
 
@@ -29,7 +29,7 @@ Guarda no navegador as escolhas de volume, dificuldade e exibição de FPS, e ap
 ## Conferir no navegador
 
 1. Na tela inicial aparece a opção "Configurações", que abre a tela com os três valores e a linha selecionada destacada.
-2. Mudar a dificuldade e recarregar a página mantém a escolha; com "Exibir FPS: Sim", a partida mostra o contador no canto inferior direito.
+2. Mudar a dificuldade e recarregar a página mantém a escolha; com "Exibir FPS: Sim", a partida mostra o contador no lado direito, perto do canto de baixo.
 
 ## Cuidados de interação
 
