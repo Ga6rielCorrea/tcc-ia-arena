@@ -1,6 +1,7 @@
 import { criarArmazenamento, criarArmazenamentoEmMemoria } from './nucleo/armazenamento.js';
 import { criarJogo } from './nucleo/jogo.js';
 import { criarLaco } from './nucleo/laco.js';
+import { modulosParaCarregar } from './nucleo/modulos.js';
 
 const TECLAS_DO_JOGO = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'Enter', 'Escape', 'KeyW', 'KeyA', 'KeyS', 'KeyD']);
 
@@ -15,14 +16,8 @@ function armazenamentoDoNavegador() {
 }
 
 async function carregarModulos(jogo) {
-  const nome = new URLSearchParams(window.location.search).get('modulo');
-  if (nome) {
-    if (!/^[a-z0-9-]+$/.test(nome)) throw new Error(`nome de módulo inválido: ${nome}`);
-    jogo.instalar(await import(`./modulos/${nome}.js`));
-    return;
-  }
   const { MODULOS } = await import('./modulos/lista.js');
-  for (const caminho of MODULOS) jogo.instalar(await import(caminho));
+  for (const caminho of modulosParaCarregar(new URLSearchParams(window.location.search), MODULOS)) jogo.instalar(await import(caminho));
 }
 
 async function principal() {

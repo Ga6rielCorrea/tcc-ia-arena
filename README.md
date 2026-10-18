@@ -6,7 +6,7 @@ Jogo 2D de arena vista de cima, feito em HTML, CSS e JavaScript puro (módulos E
 
 - Requisito: Node.js 22 ou mais novo.
 - `npm install` (só ferramentas de medição; o jogo não usa nenhuma dependência).
-- `npm run jogo` e abrir `http://localhost:8080/`. Para ver um módulo sozinho: `http://localhost:8080/?modulo=<nome>`.
+- `npm run jogo` e abrir `http://localhost:8080/`. Para ver um módulo novo junto com os já integrados: `http://localhost:8080/?modulo=<nome>`. Só ele: `http://localhost:8080/?sozinho=<nome>`.
 - Testes: `npm test` (jogo e módulos).
 
 Setas ou WASD andam; Enter ou Espaço confirmam; Esc volta.
@@ -38,6 +38,7 @@ Cada módulo fica em `jogo/modulos/<nome>.js` e exporta `instalar(jogo)`. A base
 - `eventos`: `ouvir(nome, fn)` (devolve a função de cancelar) e `emitir(nome, dados)`. A base emite `'dano'`, `'dano-evitado'`, `'derrota'`, `'cura'` e `'pontos'`.
 - `aleatorio`: `proximo()`, `inteiro(min, max)`, `escolher(lista)` (com semente).
 - `tempoDeSala` (segundos desde o início da partida) e `mostrarAviso(texto, duracao)` (mensagem curta no alto da tela).
+- `avisos`: os avisos na tela, cada um `{ texto, restante }` (segundos que faltam).
 
 ### Teclado e desenho
 
