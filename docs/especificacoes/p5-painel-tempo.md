@@ -35,7 +35,7 @@ Um painel na parte de baixo da tela que mostra há quanto tempo a partida está 
 O módulo só está pronto quando também atende a estes cuidados:
 
 - **C4** — O alerta de tempo não depende só da cor (o texto também pisca), e os textos têm contraste de pelo menos 4,5:1 com o que está atrás deles.
-- **C5** — Pegar um item tem um retorno visual no painel.
+- **C5** — Pegar um item tem um retorno visual no painel, fora do texto dos itens (a cor desse texto é a do Requisito 2).
 
 ## Limites
 

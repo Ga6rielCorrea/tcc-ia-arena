@@ -35,7 +35,7 @@ Um painel no alto da tela que mostra a vida e os pontos do jogador.
 O módulo só está pronto quando também atende a estes cuidados:
 
 - **C4** — A vida baixa não depende só da cor (o texto também pisca), e os textos têm contraste de pelo menos 4,5:1 com o que está atrás deles.
-- **C5** — Perder vida tem um retorno visual no painel.
+- **C5** — Perder vida tem um retorno visual no painel, fora do texto da vida (a cor e o piscar desse texto são os dos Requisitos 1 e 4).
 
 ## Limites
 
