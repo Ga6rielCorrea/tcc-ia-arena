@@ -17,7 +17,7 @@ Uma moeda que dá pontos ao jogador e muda de lugar a cada vez que é pega.
 ## Requisitos
 
 1. **Coleta.** Quando a caixa da moeda toca a caixa do jogador, o jogador ganha 10 pontos, com `mundo.jogador.ganharPontos(mundo, 10)`.
-2. **Novo lugar.** Na mesma atualização da coleta, a moeda vai para outro ponto `'i'` da sala (`mundo.sala.pontos('i')`), escolhido com `mundo.aleatorio.escolher(lista)` entre os pontos diferentes daquele onde ela está. Ela fica no centro do bloco: `x = ponto.x + 10` e `y = ponto.y + 10`. A moeda continua sendo a mesma entidade e não sai de `mundo.entidades`.
+2. **Novo lugar.** Na mesma atualização da coleta, a moeda vai para outro ponto `'i'` da sala (`mundo.sala.pontos('i')`), escolhido com `mundo.aleatorio.escolher(lista)`, em que `lista` são os pontos de `mundo.sala.pontos('i')` sem o ponto onde ela está. Ela fica no centro do bloco: `x = ponto.x + 10` e `y = ponto.y + 10`. A moeda continua sendo a mesma entidade e não sai de `mundo.entidades`.
 3. **Na partida.** A cada partida nova, o módulo coloca uma moeda no centro de um ponto `'i'` escolhido com `mundo.aleatorio.escolher(mundo.sala.pontos('i'))`.
 4. **Bônus.** A cada 5 moedas pegas na mesma partida, o jogador ganha mais 50 pontos (`ganharPontos(mundo, 50)`) e aparece o aviso "Bônus +50" por 2 s, com `mundo.mostrarAviso('Bônus +50', 2)`.
 
