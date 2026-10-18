@@ -49,3 +49,11 @@ Cada módulo fica em `jogo/modulos/<nome>.js` e exporta `instalar(jogo)`. A base
 ### Testes de módulo
 
 Os testes usam o executor nativo do Node (`node:test`) e ficam em `jogo/testes/<nome>.test.js`. A lógica roda sem navegador. Para testar o desenho, use `criarCtxFalso()` de `jogo/testes/apoio/ctx-falso.js`.
+
+Para montar um teste:
+
+- `criarJogo({ mapa, semente, armazenamento })` (`jogo/nucleo/jogo.js`) cria o jogo; sem argumentos, usa a sala padrão, a semente 1 e um armazenamento em memória. `criarMundo({ mapa, semente })` (`jogo/nucleo/mundo.js`) cria só o mundo de uma partida.
+- `criarArmazenamentoEmMemoria()` (`jogo/nucleo/armazenamento.js`) dá um armazenamento vazio, sem navegador; prepare dados com `gravar`.
+- `criarTeclado()` (`jogo/nucleo/teclado.js`) tem `pressionar(codigo)`, `soltar(codigo)` e `fimDoQuadro()`. Os códigos são os do navegador: `'ArrowUp'`, `'KeyW'`, `'Enter'`, `'Space'`, `'Escape'` etc.
+- Um quadro é `jogo.atualizar(1 / 60)` (atualiza a cena do topo e fecha o quadro do teclado do jogo) ou `mundo.atualizar(1 / 60, teclado)` (só a partida).
+- A cena da partida tem `tipo: 'jogo'`; a tela de texto tem `tipo: 'tela-texto'`, `titulo` e `linhas`. `jogo.cenas.tamanho()` diz quantas cenas estão empilhadas.
