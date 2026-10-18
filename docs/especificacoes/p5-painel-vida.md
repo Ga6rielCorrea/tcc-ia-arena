@@ -17,7 +17,7 @@ Um painel no alto da tela que mostra a vida e os pontos do jogador.
 
 1. **Vida.** A camada escreve "Vida: V/M", em que V é `jogador.vida` e M é `jogador.vidaMaxima` (por exemplo, "Vida: 2/3"), no canto superior esquerdo: x = 8, y = 8, alinhado à esquerda, tamanho 16, cor `CORES.texto`.
 2. **Pontos.** A camada escreve "Pontos: P", em que P é `jogador.pontos` (por exemplo, "Pontos: 120"), no canto superior direito: x = 632, y = 8, alinhado à direita, tamanho 16, cor `CORES.texto`.
-3. **Ganho.** Quando os pontos sobem de uma atualização da camada para a seguinte, ela escreve "+N" (N é quanto subiu; por exemplo, "+10") logo abaixo dos pontos (x = 632, y = 30, alinhado à direita, tamanho 14, cor `CORES.destaque`), durante 1 s. Um ganho novo nesse tempo troca o número e recomeça o 1 s. A primeira atualização da camada só guarda o valor dos pontos, sem mostrar ganho.
+3. **Ganho.** Quando os pontos sobem de uma atualização da camada para a seguinte, ela escreve "+N" (N é quanto subiu; por exemplo, "+10") logo abaixo dos pontos, já sobre o chão da sala (x = 600, y = 34, alinhado à direita, tamanho 14, cor `CORES.destaque`), durante 1 s. Um ganho novo nesse tempo troca o número e recomeça o 1 s. A primeira atualização da camada só guarda o valor dos pontos, sem mostrar ganho.
 4. **Alerta.** Com a vida em 1, o texto da vida usa a cor `#ff5c5c` e pisca: ele aparece quando `Math.floor(mundo.tempoDeSala / 0.25)` é par e não aparece quando é ímpar. Com a vida maior que 1, ele não pisca e usa `CORES.texto`.
 
 ## Aparência

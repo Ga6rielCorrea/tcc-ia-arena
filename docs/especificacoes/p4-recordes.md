@@ -16,7 +16,7 @@ Guarda no navegador as 5 melhores pontuações do jogo, com as iniciais de quem 
 
 ## Requisitos
 
-1. **Gravação.** Os recordes ficam em `jogo.armazenamento`, na chave `'recordes'`, como uma lista de `{ iniciais, pontos }`: `iniciais` são 3 letras maiúsculas de A a Z, e `pontos` é um número inteiro maior que 0. `lerRecordes` devolve no máximo 5 recordes, do maior para o menor; em empate, fica na frente o que veio antes na lista gravada (o mais antigo). Se o conteúdo gravado não for uma lista, devolve uma lista vazia; itens inválidos são ignorados.
+1. **Gravação.** Os recordes ficam em `jogo.armazenamento`, na chave `'recordes'`, como uma lista de `{ iniciais, pontos }`: `iniciais` são 3 letras maiúsculas de A a Z, e `pontos` é um número inteiro maior que 0. `lerRecordes` devolve no máximo 5 recordes, do maior para o menor; em empate, fica na frente o que veio antes na lista gravada (o mais antigo). Se o conteúdo gravado não for uma lista, devolve uma lista vazia; itens inválidos são ignorados. Ao gravar um recorde novo, a lista gravada passa a ter só os 5 melhores, na mesma ordem que `lerRecordes` devolve (itens inválidos saem dela).
 2. **Fim de partida.** `instalar` acrescenta a `jogo.aoFimDePartida` uma função que, na derrota (`resultado === 'derrota'`), quando os pontos do jogador são maiores que 0 e entram entre os 5 melhores (há menos de 5 recordes, ou os pontos são maiores que os do quinto), devolve a tela de iniciais: uma cena com `tipo: 'iniciais'`. Nos outros casos, a função devolve `null`, e a base mostra a tela padrão de fim de jogo.
 3. **Iniciais.** A tela de iniciais desenha "Novo recorde!", "Pontos: N" (por exemplo, "Pontos: 50") e as iniciais como um texto só, com a letra atual entre colchetes; ela começa em "[A]AA". Seta para cima ou W avançam a letra atual (A, B, …, Z e de novo A); seta para baixo ou S voltam (de A vai para Z). Enter ou Espaço confirmam a letra e passam para a próxima (por exemplo, "B[A]A"). Ao confirmar a terceira, o recorde é gravado (Requisito 1) e a cena é trocada, com `jogo.cenas.trocar`, pela tela de recordes de `criarTelaRecordes(jogo, () => jogo.voltarAoInicio())`.
 4. **Tabela.** A tela de recordes desenha o título "Recordes" e uma linha por recorde, no formato "1. ABC 120": a posição, um ponto, um espaço, as iniciais, um espaço e os pontos. Sem recordes, desenha a linha "Nenhum recorde ainda". Enter, Espaço ou Esc chamam `aoVoltar()`. `instalar` também define `jogo.criarTelaRecordes = (j) => criarTelaRecordes(j, () => j.cenas.desempilhar())`, para outras telas abrirem a tabela por cima delas.
@@ -24,7 +24,7 @@ Guarda no navegador as 5 melhores pontuações do jogo, com as iniciais de quem 
 ## Aparência
 
 - Fundo com `CORES.fundo` na tela toda; títulos em `CORES.destaque`, tamanho 28; linhas em tamanho 20, centralizadas.
-- Na tela de iniciais, a letra atual aparece destacada também pela cor, além dos colchetes.
+- Na tela de iniciais, a letra atual aparece destacada também pela cor, além dos colchetes (por exemplo, desenhando essa letra de novo, por cima, em `CORES.destaque`).
 
 ## Conferir no navegador
 

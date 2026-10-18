@@ -17,7 +17,7 @@ Um painel na parte de baixo da tela que mostra há quanto tempo a partida está 
 
 1. **Tempo.** A camada escreve "Tempo: MM:SS", com os minutos e os segundos de `mundo.tempoDeSala` (segundos arredondados para baixo), sempre com dois dígitos cada (por exemplo, 65,9 s dão "Tempo: 01:05"), no canto inferior esquerdo: x = 8, y = 458, alinhado à esquerda, tamanho 16, cor `CORES.texto`.
 2. **Itens.** A camada escreve "Itens: N", em que N é quantas entidades de `mundo.entidades` têm `coletavel: true` (os itens que o jogador ainda pode pegar), no canto inferior direito: x = 632, y = 458, alinhado à direita, tamanho 16, cor `CORES.texto`.
-3. **Mudança.** Quando N muda de uma atualização da camada para a seguinte, ela escreve a diferença com sinal (por exemplo, "-1" ou "+2") logo acima dos itens (x = 632, y = 436, alinhado à direita, tamanho 14, cor `CORES.destaque`), durante 1 s. Uma mudança nova nesse tempo troca o número e recomeça o 1 s. A primeira atualização da camada só guarda o valor, sem mostrar diferença.
+3. **Mudança.** Quando N muda de uma atualização da camada para a seguinte, ela escreve a diferença com sinal (por exemplo, "-1" ou "+2") logo acima dos itens, ainda sobre o chão da sala (x = 600, y = 432, alinhado à direita, tamanho 14, cor `CORES.destaque`), durante 1 s. Uma mudança nova nesse tempo troca o número e recomeça o 1 s. A primeira atualização da camada só guarda o valor, sem mostrar diferença.
 4. **Alerta.** A partir de 60 s de sala, o texto do tempo usa a cor `#ff5c5c` e pisca: ele aparece quando `Math.floor(mundo.tempoDeSala / 0.25)` é par e não aparece quando é ímpar. Antes de 60 s, ele não pisca e usa `CORES.texto`.
 
 ## Aparência
