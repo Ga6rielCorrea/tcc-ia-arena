@@ -33,6 +33,7 @@ export function caminhos(raiz = process.env.TCC_RAIZ ?? RAIZ_DO_REPOSITORIO) {
     avaliacao,
     bateria: join(avaliacao, 'bateria'),
     alteracoes: join(avaliacao, 'alteracoes'),
+    referencia: join(avaliacao, 'referencia'),
     backup: process.env.TCC_BACKUP ?? resolve(raiz, '..', 'tcc-ia-jogos-backup'),
     transcricoesClaude: process.env.TCC_TRANSCRICOES_CLAUDE ?? join(homedir(), '.claude', 'projects', pastaDeProjetoClaude(raiz)),
   };

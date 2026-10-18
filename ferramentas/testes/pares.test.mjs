@@ -27,6 +27,11 @@ test('a pasta de transcrições segue a regra do Claude Code', () => {
   assert.equal(pastaDeProjetoClaude('C:\\Users\\gabri\\Documents\\arena'), 'C--Users-gabri-Documents-arena');
 });
 
+test('a referência fica dentro da pasta da avaliação', () => {
+  const c = caminhos('C:\\x\\arena');
+  assert.equal(c.referencia, join(c.avaliacao, 'referencia'));
+});
+
 test('caminhos aceita uma raiz explícita', () => {
   const c = caminhos(join('x', 'repo'));
   assert.equal(c.diario, join('x', 'repo', 'dados', 'diario.csv'));
