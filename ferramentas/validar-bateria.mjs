@@ -110,8 +110,32 @@ function ocorrencias(texto, trecho) {
   return trecho ? texto.split(trecho).length - 1 : 0;
 }
 
+function lerJsonSemConteudo(arquivo) {
+  try {
+    return JSON.parse(readFileSync(arquivo, 'utf8'));
+  } catch {
+    throw new Error(`JSON inválido em ${basename(arquivo)}`);
+  }
+}
+
+function lerItensSemConteudo(arquivo) {
+  const itens = lerJsonSemConteudo(arquivo);
+  if (!Array.isArray(itens?.automaticos) || !Array.isArray(itens?.visuais)) throw new Error(`${basename(arquivo)} precisa ter as listas automaticos e visuais`);
+  return itens;
+}
+
+export function opcoesDaLinhaDeComando(argumentos, ambiente = process.env) {
+  const alteracoes = argumentos.includes('--alteracoes');
+  const detalhes = argumentos.includes('--detalhes');
+  if (alteracoes && detalhes && ambiente.TCC_LACRADO !== '1') {
+    throw new Error('--detalhes com --alteracoes mostra material lacrado: só um subagente lacrado roda isso (com TCC_LACRADO=1)');
+  }
+  const ids = argumentos.filter((argumento) => !argumento.startsWith('--'));
+  return { alteracoes, detalhes, filtro: ids.length > 0 ? ids : null };
+}
+
 export async function validarMutantes(c, id) {
-  const mutantes = JSON.parse(readFileSync(join(c.referencia, 'mutantes', `${id}.json`), 'utf8'));
+  const mutantes = lerJsonSemConteudo(join(c.referencia, 'mutantes', `${id}.json`));
   const pastaModulo = join(c.referencia, 'original', id);
   const arquivoTestes = join(c.bateria, `${id}.test.mjs`);
   let mortos = 0;
@@ -173,7 +197,7 @@ export async function validarAlteracao(c, id) {
     const problemas = ausentes.map((arquivo) => `${id}: falta ${relative(c.avaliacao, arquivo).split(sep).join('/')}`);
     return { a: 0, r: 0, visuais: 0, problemas, falhasAlterada: [], aPassamNaOriginal: [], rFalhamNaOriginal: [], rDiferentes: [], rForaDaBateria: [] };
   }
-  const { automaticos, visuais } = lerItens(arquivos.itens);
+  const { automaticos, visuais } = lerItensSemConteudo(arquivos.itens);
   const testesA = automaticos.filter((nome) => nome.startsWith('A'));
   const testesR = automaticos.filter((nome) => nome.startsWith('R'));
   const naAlterada = await rodarContraPasta(c, { arquivoTestes: arquivos.testes, pastaModulo: arquivos.alterada });
@@ -264,8 +288,6 @@ export async function validarTudo(c, { alteracoes = false, detalhes = false, fil
 }
 
 if (ehPrincipal(import.meta.url)) executarCli(async () => {
-  const argumentos = process.argv.slice(2);
-  const ids = argumentos.filter((a) => !a.startsWith('--'));
-  const { ok } = await validarTudo(caminhos(), { alteracoes: argumentos.includes('--alteracoes'), detalhes: argumentos.includes('--detalhes'), filtro: ids.length > 0 ? ids : null });
+  const { ok } = await validarTudo(caminhos(), opcoesDaLinhaDeComando(process.argv.slice(2)));
   if (!ok) process.exitCode = 1;
 });

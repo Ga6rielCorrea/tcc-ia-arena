@@ -16,8 +16,10 @@ const silencio = { write() {} };
 export async function validarMaterial(c) {
   const normal = await validarTudo(c, { saida: silencio });
   const lacrado = await validarTudo(c, { alteracoes: true, saida: silencio });
-  return { ok: normal.ok && lacrado.ok, problemas: normal.problemas + lacrado.problemas };
+  return { ok: normal.ok && lacrado.ok, problemas: normal.problemas + lacrado.problemas, normal: normal.problemas, lacrado: lacrado.problemas };
 }
+
+const PRE_REGISTRADOS = ['docs/especificacoes', 'dados/estimativas.csv', 'dados/participante.md', 'dados/desvios.md', 'dados/selos.txt'];
 
 function fichaCompleta(texto) {
   const perguntas = texto.split(/\r?\n/).filter((linha) => linha.startsWith('- ') && linha.includes(':'));
@@ -51,8 +53,10 @@ export async function selar(c, { relogio = () => new Date(), validar = validarMa
   for (const nome of PASTAS_SELADAS) {
     if (!existsSync(c[nome])) throw new Error(`falta a pasta ${nome} em ${c.avaliacao}`);
   }
-  const { ok, problemas } = await validar(c);
-  if (!ok) throw new Error(`a validação do material falhou (${problemas} problema(s)): rode node ferramentas/validar-bateria.mjs`);
+  const { ok, normal, lacrado } = await validar(c);
+  if (!ok) {
+    throw new Error(`a validação do material falhou: ${normal} problema(s) no modo normal e ${lacrado} nas alterações. Veja o modo normal com node ferramentas/validar-bateria.mjs; as alterações são lacradas (só contagens: node ferramentas/validar-bateria.mjs --alteracoes)`);
+  }
   const selos = calcularSelos(c);
   const linhas = [
     `data=${relogio().toISOString()}`,
@@ -73,6 +77,11 @@ export function concluir(c) {
   const atuais = calcularSelos(c);
   for (const nome of PASTAS_SELADAS) {
     if (gravados[nome] !== atuais[nome].selo) throw new Error(`o selo da pasta ${nome} mudou depois do selar`);
+  }
+  const pendentes = git(c.raiz, ['status', '--porcelain', '--', ...PRE_REGISTRADOS]);
+  if (pendentes !== '') {
+    const arquivos = pendentes.split('\n').map((linha) => linha.trim().replace(/^\S+\s+/, '')).join(', ');
+    throw new Error(`há mudanças sem commit em arquivos do pré-registro: ${arquivos}. Desfaça (git checkout -- <arquivo>) ou registre um desvio e faça o commit antes de concluir`);
   }
   if (existsSync(join(c.raiz, 'docs', 'superpowers')) || existsSync(join(c.raiz, '.superpowers'))) {
     throw new Error('mova docs/superpowers para tcc-ia-jogos-planos e apague .superpowers antes');

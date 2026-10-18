@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readdirSync, rmSync, unlinkSync, writeFileSync 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { caminhos } from '../lib/caminhos.mjs';
-import { conferirEstrutura, validarAlteracao, validarMutantes, validarReferencia, validarTudo } from '../validar-bateria.mjs';
+import { conferirEstrutura, opcoesDaLinhaDeComando, validarAlteracao, validarMutantes, validarReferencia, validarTudo } from '../validar-bateria.mjs';
 
 const pastas = [];
 after(() => pastas.forEach((p) => rmSync(p, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })));
@@ -208,4 +208,28 @@ test('no modo normal, a linha do gêmeo traz a referência e os mutantes, e tudo
   assert.match(texto, /p1-aa: referência 2\/2; mutantes 1\/1/);
   assert.equal(r.ok, false);
   assert.match(texto, /itens automáticos precisam ser R1\.1 a R4\.2/);
+});
+
+test('JSON lacrado malformado vira problema com o caminho do arquivo, sem nenhum trecho do conteúdo', async () => {
+  const c = prepararAlteracao([['R1.1 - soma', 'assert.equal(mod.soma(1, 2), 3);'], ['A1 - triplo', 'assert.equal(mod.triplo(2), 6);'], ['A2 - triplo de zero', 'assert.equal(mod.triplo(0), 0);']]);
+  writeFileSync(join(c.alteracoes, 'p1-aa.itens.json'), '{"automaticos": [segredo das alteracoes]}');
+  mkdirSync(join(c.referencia, 'mutantes'), { recursive: true });
+  writeFileSync(join(c.referencia, 'mutantes', 'p1-aa.json'), '[{"trocar": segredo dos mutantes}]');
+  const textos = [];
+  const saida = { write: (t) => textos.push(t) };
+  const lacrado = await validarTudo(c, { alteracoes: true, filtro: ['p1-aa'], pares: PAR_DE_TESTE, saida });
+  const normal = await validarTudo(c, { filtro: ['p1-aa'], pares: PAR_DE_TESTE, saida });
+  const texto = textos.join('');
+  assert.equal(lacrado.ok, false);
+  assert.equal(normal.ok, false);
+  assert.ok(!texto.includes('segredo'), texto);
+  assert.match(texto, /p1-aa\.itens\.json/);
+  assert.match(texto, /p1-aa\.json/);
+});
+
+test('a linha de comando só aceita --alteracoes com --detalhes dentro de um subagente lacrado (TCC_LACRADO=1)', () => {
+  assert.throws(() => opcoesDaLinhaDeComando(['--alteracoes', '--detalhes'], {}), /lacrad/);
+  assert.deepEqual(opcoesDaLinhaDeComando(['--alteracoes', '--detalhes', 'p1-aa'], { TCC_LACRADO: '1' }), { alteracoes: true, detalhes: true, filtro: ['p1-aa'] });
+  assert.deepEqual(opcoesDaLinhaDeComando(['--detalhes'], {}), { alteracoes: false, detalhes: true, filtro: null });
+  assert.deepEqual(opcoesDaLinhaDeComando(['--alteracoes', 'p1-aa', 'p1-bb'], {}), { alteracoes: true, detalhes: false, filtro: ['p1-aa', 'p1-bb'] });
 });

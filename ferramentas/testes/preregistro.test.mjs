@@ -56,9 +56,12 @@ test('selar recusa com a ficha do participante incompleta', async () => {
   await assert.rejects(selar(c, { relogio, validar: validacaoOk }), /ficha do participante/);
 });
 
-test('selar recusa quando a validação do material falha', async () => {
+test('selar recusa quando a validação do material falha e diz em qual modo, sem mandar usar --detalhes nas alterações', async () => {
   const c = preparar();
-  await assert.rejects(selar(c, { relogio, validar: async () => ({ ok: false, problemas: 2 }) }), /validação/);
+  await assert.rejects(
+    selar(c, { relogio, validar: async () => ({ ok: false, problemas: 3, normal: 1, lacrado: 2 }) }),
+    (erro) => /1 problema\(s\) no modo normal e 2 nas alterações/.test(erro.message) && !erro.message.includes('--detalhes'),
+  );
 });
 
 test('selar recusa depois do sorteio', async () => {
@@ -110,4 +113,13 @@ test('concluir faz o commit do sorteio e cria inicio-p0', async () => {
   assert.ok(existeRef(c.raiz, 'inicio-p0'));
   assert.equal(git(c.raiz, ['log', '-1', '--format=%s']), 'pre-registro - sorteio');
   assert.equal(git(c.raiz, ['status', '--porcelain', '--', 'dados']), '');
+});
+
+test('concluir recusa com mudança sem commit numa especificação ou num arquivo pré-registrado', async () => {
+  const c = preparar();
+  await selar(c, { relogio, validar: validacaoOk });
+  sortearDeVerdade(c);
+  writeFileSync(join(c.especificacoes, 'p1-patrulheiro.md'), '# patrulheiro mudado\n');
+  assert.throws(() => concluir(c), /sem commit.*docs\/especificacoes\/p1-patrulheiro\.md/s);
+  assert.equal(existeRef(c.raiz, 'inicio-p0'), false);
 });
