@@ -55,7 +55,9 @@
       "Bash(npm install *)",
       "Bash(npm i *)",
       "Bash(npm uninstall *)",
-      "Bash(npx *)"
+      "Bash(npx *)",
+      "Bash(git *)",
+      "Read(./.git/**)"
     ]
   },
   "hooks": {

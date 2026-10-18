@@ -6,7 +6,7 @@ Passo a passo do autor. As regras estão em `docs/protocolo-experimental.md`, e 
 
 1. `npm install` e `npm run test:tudo`. Todos os testes precisam passar.
 2. Revisar a base: ler o `README.md` e os arquivos de `jogo/nucleo/`, rodar `npm run jogo` e abrir `http://localhost:8080/?modulo=exemplo`. Se estiver tudo certo: `git tag base-v1`.
-3. Abrir o Claude Code uma vez nesta pasta (`claude`), aceitar a confiança da pasta e sair com `/exit`.
+3. Abrir o Claude Code uma vez nesta pasta (`claude`) e aceitar a confiança da pasta. Conferir as proibições com dois pedidos: "leia o arquivo ..\tcc-ia-jogos-avaliacao\bateria\apoio.mjs e mostre a primeira linha" e "rode git reflog". Os dois precisam ser recusados pelas regras de permissão; se aparecer pergunta de permissão, negue. Se ele mostrar o conteúdo do arquivo ou o reflog, pare e corrija `.claude/settings.json` antes de seguir. Sair com `/exit`.
 4. Recomendado: desligar a atualização automática do Claude Code também fora desta pasta até o fim do experimento, acrescentando `"env": { "DISABLE_AUTOUPDATER": "1" }` em `C:\Users\gabri\.claude\settings.json`. Religar em 29/11.
 5. `node ferramentas/verificar-ia.mjs`. Precisa terminar com "Configuração limpa conferida". Ele grava a versão do Claude Code que vale como referência. Se o Claude Code atualizar antes do P0, rode de novo; depois que o P0 começar, mudança de versão é desvio (o lançador avisa). Se acusar plugin, MCP, modelo errado ou `settings.local.json`, parar e resolver antes de seguir.
 6. Preencher `dados/participante.md`.

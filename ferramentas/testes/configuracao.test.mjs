@@ -59,3 +59,8 @@ test('npm test roda só os testes do jogo; a suíte inteira fica em test:tudo', 
   assert.equal(scripts.test, scripts['test:jogo']);
   assert.match(scripts['test:tudo'], /ferramentas\/testes/);
 });
+
+test('o agente não roda nenhum git nem lê a pasta .git, onde o reflog e os logs mostram as mensagens das tarefas', () => {
+  const { deny } = JSON.parse(ler('.claude/settings.json')).permissions;
+  for (const regra of ['Bash(git *)', 'Read(./.git/**)']) assert.ok(deny.includes(regra), regra);
+});
