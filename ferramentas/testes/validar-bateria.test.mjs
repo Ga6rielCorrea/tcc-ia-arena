@@ -130,14 +130,24 @@ test('mutantes são contados pelo requisito: morto, sobrevivente e inválido', a
     { requisito: 'R2', arquivo: 'aa.js', trocar: 'x * 2', por: 'x * 2 + 0' },
     { requisito: 'R3', arquivo: 'aa.js', trocar: 'nada disso', por: 'x' },
   ]));
-  assert.deepEqual(await validarMutantes(c, 'p1-aa'), { total: 3, mortos: 1, sobreviventes: ['R2'], invalidos: ['R3'] });
+  assert.deepEqual(await validarMutantes(c, 'p1-aa'), { total: 3, mortos: 1, sobreviventes: ['R2'], invalidos: ['R3'], cobertosPorVisual: [] });
+});
+
+test('mutante que sobrevive mas está marcado como coberto por um item visual não conta como sobrevivente', async () => {
+  const c = prepararExecucao();
+  mkdirSync(join(c.referencia, 'mutantes'), { recursive: true });
+  writeFileSync(join(c.referencia, 'mutantes', 'p1-aa.json'), JSON.stringify([
+    { requisito: 'R1', arquivo: 'aa.js', trocar: 'a + b', por: 'a - b', visual: 'V1' },
+    { requisito: 'R2', arquivo: 'aa.js', trocar: 'x * 2', por: 'x * 2 + 0', visual: 'V2' },
+  ]));
+  assert.deepEqual(await validarMutantes(c, 'p1-aa'), { total: 2, mortos: 1, sobreviventes: [], invalidos: [], cobertosPorVisual: ['R2 (V2)'] });
 });
 
 test('mutante que impede o módulo de carregar é inválido, não morto', async () => {
   const c = prepararExecucao();
   mkdirSync(join(c.referencia, 'mutantes'), { recursive: true });
   writeFileSync(join(c.referencia, 'mutantes', 'p1-aa.json'), JSON.stringify([{ requisito: 'R1', arquivo: 'aa.js', trocar: 'a + b', por: 'a + ' }]));
-  assert.deepEqual(await validarMutantes(c, 'p1-aa'), { total: 1, mortos: 0, sobreviventes: [], invalidos: ['R1'] });
+  assert.deepEqual(await validarMutantes(c, 'p1-aa'), { total: 1, mortos: 0, sobreviventes: [], invalidos: ['R1'], cobertosPorVisual: [] });
 });
 
 test('a validação não deixa rastro no jogo de verdade', async () => {

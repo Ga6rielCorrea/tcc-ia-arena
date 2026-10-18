@@ -117,6 +117,7 @@ export async function validarMutantes(c, id) {
   let mortos = 0;
   const sobreviventes = [];
   const invalidos = [];
+  const cobertosPorVisual = [];
   for (const mutante of mutantes) {
     const alvo = join(pastaModulo, mutante.arquivo ?? '');
     if (!existsSync(alvo) || ocorrencias(readFileSync(alvo, 'utf8'), mutante.trocar) !== 1) {
@@ -129,11 +130,13 @@ export async function validarMutantes(c, id) {
       invalidos.push(mutante.requisito);
     } else if (nomes.some((nome) => nome.startsWith(`${mutante.requisito}.`) && resultados.get(nome) !== true)) {
       mortos += 1;
+    } else if (mutante.visual) {
+      cobertosPorVisual.push(`${mutante.requisito} (${mutante.visual})`);
     } else {
       sobreviventes.push(mutante.requisito);
     }
   }
-  return { total: mutantes.length, mortos, sobreviventes, invalidos };
+  return { total: mutantes.length, mortos, sobreviventes, invalidos, cobertosPorVisual };
 }
 
 export function blocosDeTeste(texto) {
@@ -209,7 +212,7 @@ async function linhaNormal(c, id, detalhes) {
     problemas.push(`${id}: faltam os mutantes`);
   } else if (existsSync(join(c.referencia, 'original', id))) {
     const m = await validarMutantes(c, id);
-    partes.push(`mutantes ${m.mortos}/${m.total}`);
+    partes.push(`mutantes ${m.mortos}/${m.total}${m.cobertosPorVisual.length > 0 ? ` (+ ${m.cobertosPorVisual.join(', ')} pelo item visual)` : ''}`);
     for (const requisito of m.sobreviventes) problemas.push(`${id}: mutante de ${requisito} sobreviveu`);
     for (const requisito of m.invalidos) problemas.push(`${id}: mutante de ${requisito} inválido`);
   }
