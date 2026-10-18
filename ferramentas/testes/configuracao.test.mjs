@@ -28,6 +28,13 @@ test('a configuração do projeto deixa o Claude Code limpo e reproduzível', ()
   assert.deepEqual(JSON.parse(ler('ferramentas/mcp-vazio.json')), { mcpServers: {} });
 });
 
+test('o agente não lê os planos do preparo nem as transcrições do Claude Code guardadas fora do repositório', () => {
+  const { deny } = JSON.parse(ler('.claude/settings.json')).permissions;
+  for (const regra of ['Read(//c/Users/gabri/Documents/tcc-ia-jogos-planos/**)', 'Read(//c/Users/gabri/.claude/projects/**)', 'Read(//c/Users/gabri/AppData/Local/Temp/claude/**)']) {
+    assert.ok(deny.includes(regra), regra);
+  }
+});
+
 test('o CLAUDE.md é neutro: não fala do experimento nem da bateria', () => {
   const texto = ler('CLAUDE.md').toLowerCase();
   for (const termo of ['experimento', 'bateria', 'avaliacao', 'avaliação', 'sorteio', 'tcc']) assert.ok(!texto.includes(termo), termo);

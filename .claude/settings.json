@@ -20,6 +20,9 @@
     "deny": [
       "Read(//c/Users/gabri/Documents/tcc-ia-jogos-avaliacao/**)",
       "Read(//c/Users/gabri/Documents/tcc-ia-jogos-backup/**)",
+      "Read(//c/Users/gabri/Documents/tcc-ia-jogos-planos/**)",
+      "Read(//c/Users/gabri/.claude/projects/**)",
+      "Read(//c/Users/gabri/AppData/Local/Temp/claude/**)",
       "Read(./dados/**)",
       "Read(./ferramentas/**)",
       "Read(./.claude/**)",
