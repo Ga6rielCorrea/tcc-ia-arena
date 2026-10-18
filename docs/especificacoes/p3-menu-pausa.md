@@ -16,10 +16,10 @@ O menu que aparece por cima da partida quando o jogador aperta Esc, com as opç�
 
 ## Requisitos
 
-1. **Tela.** O menu desenha, por cima da partida, um retângulo `CORES.painel` do tamanho da tela, o título "Pausa" e as opções "Continuar", "Reiniciar sala" e "Sair para o menu", nessa ordem, uma por linha. A opção selecionada é escrita num texto só, com "> " na frente (por exemplo, "> Continuar"); as outras, sem nada na frente. Ao abrir, o menu seleciona "Continuar".
+1. **Tela.** O menu desenha, por cima da partida, um retângulo `CORES.painel` do tamanho da tela, o título "Pausa" e as opções "Continuar", "Reiniciar sala" e "Sair para o menu", nessa ordem, uma por linha, de cima para baixo. A opção selecionada é escrita num texto só, com "> " na frente (por exemplo, "> Continuar"); as outras, sem nada na frente. Ao abrir, o menu seleciona "Continuar".
 2. **Navegação.** Seta para baixo ou S seleciona a opção de baixo; seta para cima ou W, a de cima. Da última opção, para baixo volta à primeira; da primeira, para cima vai para a última.
 3. **Continuar.** Enter ou Espaço em "Continuar", ou Esc enquanto as opções estão na tela, fecham o menu com `jogo.cenas.desempilhar()`, e a partida segue de onde parou.
-4. **Confirmação.** Enter ou Espaço em "Reiniciar sala" ou em "Sair para o menu" não agem na hora: o menu passa a desenhar "Tem certeza?" e as opções "Não" e "Sim", nessa ordem, com a selecionada escrita num texto só, com "> " na frente (por exemplo, "> Não"), começando em "Não". Seta para cima ou para baixo (ou W e S) troca entre as duas. Enter ou Espaço em "Sim" executam a opção: "Reiniciar sala" chama `jogo.novaPartida()`, e "Sair para o menu" chama `jogo.voltarAoInicio()`. Enter ou Espaço em "Não", ou Esc, voltam às opções da pausa, com a mesma opção selecionada de antes.
+4. **Confirmação.** Enter ou Espaço em "Reiniciar sala" ou em "Sair para o menu" não agem na hora: o menu passa a desenhar "Tem certeza?" e as opções "Não" e "Sim", nessa ordem, com a selecionada escrita num texto só, com "> " na frente (por exemplo, "> Não"), começando em "Não"; a outra fica sem nada na frente. Seta para cima ou para baixo (ou W e S) troca entre as duas. Enter ou Espaço em "Sim" executam a opção: "Reiniciar sala" chama `jogo.novaPartida()`, e "Sair para o menu" chama `jogo.voltarAoInicio()`. Enter ou Espaço em "Não", ou Esc, voltam às opções da pausa (a pergunta some), com a mesma opção selecionada de antes.
 
 ## Aparência
 
