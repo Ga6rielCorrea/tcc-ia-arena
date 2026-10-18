@@ -21,7 +21,7 @@ Passo a passo do autor. As regras estão em `docs/protocolo-experimental.md`, e 
 ## Regras que valem o tempo todo
 
 - Não abra os arquivos de `dados/` durante o experimento. Eles têm horários, que atrapalham a sua percepção de tempo, e o Excel pode mudar o formato deles. A única exceção é a conferência do P0, descrita abaixo.
-- Não abra `alteracoes` nem `referencia` na pasta `tcc-ia-jogos-avaliacao`. O pedido de alteração de cada módulo aparece sozinho na tela, na hora da tarefa de alteração.
+- Não abra `alteracoes` nem `referencia` na pasta `tcc-ia-jogos-avaliacao`. O pedido de alteração de cada módulo aparece sozinho na tela, na hora da tarefa de alteração. Pelo mesmo motivo, nunca rode o validador com `--detalhes` junto com `--alteracoes` (ele recusa): se a validação das alterações acusar problema, só as contagens aparecem, e a correção fica com quem preparou o material lacrado.
 - Durante as tarefas, não faça commits nem troque de ramo à mão. As ferramentas cuidam disso.
 
 ## Cada gêmeo SEM IA
