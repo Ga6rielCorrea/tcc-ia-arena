@@ -24,7 +24,7 @@ test('proximoPar segue a ordem e termina em null', () => {
 });
 
 test('a pasta de transcrições segue a regra do Claude Code', () => {
-  assert.equal(pastaDeProjetoClaude('C:\\Users\\gabri\\Documents\\tcc-ia-jogos'), 'C--Users-gabri-Documents-tcc-ia-jogos');
+  assert.equal(pastaDeProjetoClaude('C:\\Users\\gabri\\Documents\\arena'), 'C--Users-gabri-Documents-arena');
 });
 
 test('caminhos aceita uma raiz explícita', () => {

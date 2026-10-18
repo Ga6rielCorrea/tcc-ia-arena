@@ -1,5 +1,5 @@
 {
-  "name": "tcc-ia-jogos",
+  "name": "arena",
   "private": true,
   "type": "module",
   "description": "Arena 2D em HTML, CSS e JavaScript puro, sem motor de jogo",

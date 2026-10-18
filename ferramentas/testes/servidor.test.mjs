@@ -36,5 +36,5 @@ test('arquivo inexistente devolve 404', async () => {
 test('não é possível sair da pasta do jogo', async () => {
   const r = await fetch(`${base}/%2e%2e/package.json`);
   assert.ok(r.status === 403 || r.status === 404);
-  assert.doesNotMatch(await r.text(), /tcc-ia-jogos/);
+  assert.doesNotMatch(await r.text(), /"devDependencies"/);
 });
