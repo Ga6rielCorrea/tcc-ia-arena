@@ -233,3 +233,32 @@ test('a linha de comando só aceita --alteracoes com --detalhes dentro de um sub
   assert.deepEqual(opcoesDaLinhaDeComando(['--detalhes'], {}), { alteracoes: false, detalhes: true, filtro: null });
   assert.deepEqual(opcoesDaLinhaDeComando(['--alteracoes', 'p1-aa', 'p1-bb'], {}), { alteracoes: true, detalhes: false, filtro: ['p1-aa', 'p1-bb'] });
 });
+
+test('teste do arquivo fora da lista de itens e nome da lista fora do padrão viram problemas sem citar nomes', async () => {
+  const c = prepararAlteracao([['R1.1 - soma', 'assert.equal(mod.soma(1, 2), 3);'], ['A1 - triplo', 'assert.equal(mod.triplo(2), 6);'], ['A2 - triplo de zero', 'assert.equal(mod.triplo(0), 0);'], ['A3 - escondido', 'assert.equal(mod.triplo(1), 3);'], ['Triplo de dois', 'assert.equal(mod.triplo(2), 6);']]);
+  writeFileSync(join(c.alteracoes, 'p1-aa.itens.json'), JSON.stringify({ automaticos: ['R1.1 - soma', 'A1 - triplo', 'A2 - triplo de zero', 'Triplo de dois'], visuais: ['V1 - aparece'] }));
+  const r = await validarAlteracao(c, 'p1-aa');
+  assert.deepEqual(r.problemas, ['p1-aa: 1 teste(s) do arquivo fora da lista de itens', 'p1-aa: 1 nome(s) da lista fora do padrão "A<n> - " ou "R<n>.<n> - "']);
+  assert.ok(r.problemas.every((p) => !p.includes('escondido') && !p.includes('Triplo de dois')));
+});
+
+test('ajudante do começo do arquivo de alteração diferente do da bateria vira problema sem citar o conteúdo', async () => {
+  const r21 = ['R2.1 - dobro', 'assert.equal(mod.dobro(ENTRADA), ENTRADA * 2);'];
+  const testes = [r21, ['A1 - triplo', 'assert.equal(mod.triplo(2), 6);'], ['A2 - triplo de zero', 'assert.equal(mod.triplo(0), 0);']];
+  const c = prepararAlteracao(testes);
+  const comAjudante = (texto, valor) => texto.replace('const mod =', `const ENTRADA = ${valor};\nconst mod =`);
+  writeFileSync(join(c.bateria, 'p1-aa.test.mjs'), comAjudante(SUITE([BATERIA[0], r21]), 2));
+  writeFileSync(join(c.alteracoes, 'p1-aa.test.mjs'), comAjudante(SUITE(testes), 0));
+  const r = await validarAlteracao(c, 'p1-aa');
+  assert.deepEqual(r.problemas, ['p1-aa: o começo do arquivo (importações e ajudantes) não repete o da bateria']);
+  assert.ok(!r.problemas.join().includes('ENTRADA'));
+});
+
+test('começo da bateria repetido em bloco, com o apoio pelo caminho da bateria e ajudantes novos depois, não é problema', async () => {
+  const testes = [['R1.1 - soma', 'assert.equal(mod.soma(UM, 2), 3);'], ['A1 - triplo', 'assert.equal(mod.triplo(DOIS), 6);'], ['A2 - triplo de zero', 'assert.equal(mod.triplo(0), 0);']];
+  const c = prepararAlteracao(testes);
+  writeFileSync(join(c.bateria, 'apoio.mjs'), 'export const UM = 1;\n');
+  writeFileSync(join(c.bateria, 'p1-aa.test.mjs'), SUITE([testes[0], BATERIA[1]]).replace('const mod =', "import { UM } from './apoio.mjs';\n\nconst mod ="));
+  writeFileSync(join(c.alteracoes, 'p1-aa.test.mjs'), SUITE(testes).replace('const mod =', "import { UM } from '../bateria/apoio.mjs';\nconst mod =").replace('\ntest(', '\nconst DOIS = 2;\n\ntest('));
+  assert.deepEqual((await validarAlteracao(c, 'p1-aa')).problemas, []);
+});

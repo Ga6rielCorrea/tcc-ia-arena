@@ -184,6 +184,22 @@ export function blocosDeTeste(texto) {
   return blocos;
 }
 
+const PADRAO_DOS_NOMES = /^(A\d|R\d\.\d) - /;
+
+function comecoDoArquivo(texto) {
+  const linhas = [];
+  for (const linha of texto.split(/\r?\n/)) {
+    if (/^test\(/.test(linha)) break;
+    if (linha.trim() !== '') linhas.push(linha.trimEnd());
+  }
+  return linhas.join('\n');
+}
+
+function repeteOComecoDaBateria(textoDaBateria, textoDaAlteracao) {
+  const daBateria = comecoDoArquivo(textoDaBateria.split('./apoio.mjs').join('../bateria/apoio.mjs'));
+  return daBateria === '' || `\n${comecoDoArquivo(textoDaAlteracao)}\n`.includes(`\n${daBateria}\n`);
+}
+
 export async function validarAlteracao(c, id) {
   const arquivos = {
     pedido: join(c.alteracoes, `${id}.md`),
@@ -195,7 +211,7 @@ export async function validarAlteracao(c, id) {
   const ausentes = Object.values(arquivos).filter((arquivo) => !existsSync(arquivo));
   if (ausentes.length > 0) {
     const problemas = ausentes.map((arquivo) => `${id}: falta ${relative(c.avaliacao, arquivo).split(sep).join('/')}`);
-    return { a: 0, r: 0, visuais: 0, problemas, falhasAlterada: [], aPassamNaOriginal: [], rFalhamNaOriginal: [], rDiferentes: [], rForaDaBateria: [] };
+    return { a: 0, r: 0, visuais: 0, problemas, falhasAlterada: [], aPassamNaOriginal: [], rFalhamNaOriginal: [], rDiferentes: [], rForaDaBateria: [], foraDaLista: [], nomesForaDoPadrao: [] };
   }
   const { automaticos, visuais } = lerItensSemConteudo(arquivos.itens);
   const testesA = automaticos.filter((nome) => nome.startsWith('A'));
@@ -203,13 +219,17 @@ export async function validarAlteracao(c, id) {
   const naAlterada = await rodarContraPasta(c, { arquivoTestes: arquivos.testes, pastaModulo: arquivos.alterada });
   const naOriginal = await rodarContraPasta(c, { arquivoTestes: arquivos.testes, pastaModulo: arquivos.original });
   const nomesDaBateria = lerItens(join(c.bateria, `${id}.itens.json`)).automaticos;
-  const blocosDaBateria = blocosDeTeste(readFileSync(join(c.bateria, `${id}.test.mjs`), 'utf8'));
-  const blocosDaAlteracao = blocosDeTeste(readFileSync(arquivos.testes, 'utf8'));
+  const textoDaBateria = readFileSync(join(c.bateria, `${id}.test.mjs`), 'utf8');
+  const textoDaAlteracao = readFileSync(arquivos.testes, 'utf8');
+  const blocosDaBateria = blocosDeTeste(textoDaBateria);
+  const blocosDaAlteracao = blocosDeTeste(textoDaAlteracao);
   const falhasAlterada = automaticos.filter((nome) => naAlterada.get(nome) !== true);
   const rForaDaBateria = testesR.filter((nome) => !nomesDaBateria.includes(nome));
   const rDiferentes = testesR.filter((nome) => nomesDaBateria.includes(nome) && blocosDaBateria.get(nome) !== blocosDaAlteracao.get(nome));
   const aPassamNaOriginal = testesA.filter((nome) => naOriginal.get(nome) === true);
   const rFalhamNaOriginal = testesR.filter((nome) => nomesDaBateria.includes(nome) && naOriginal.get(nome) !== true);
+  const foraDaLista = [...naAlterada.keys()].filter((nome) => !automaticos.includes(nome));
+  const nomesForaDoPadrao = automaticos.filter((nome) => !PADRAO_DOS_NOMES.test(nome));
   const problemas = [];
   if (falhasAlterada.length > 0) problemas.push(`${id}: ${falhasAlterada.length} teste(s) falha(m) na versão alterada`);
   if (rForaDaBateria.length > 0) problemas.push(`${id}: ${rForaDaBateria.length} teste(s) R não existe(m) na bateria`);
@@ -217,7 +237,10 @@ export async function validarAlteracao(c, id) {
   if (aPassamNaOriginal.length > 0) problemas.push(`${id}: ${aPassamNaOriginal.length} teste(s) A já passa(m) na versão original`);
   if (rFalhamNaOriginal.length > 0) problemas.push(`${id}: ${rFalhamNaOriginal.length} teste(s) R falha(m) na versão original`);
   if (testesA.length < 2 || testesA.length > 3 || visuais.length !== 1) problemas.push(`${id}: precisa de 2 ou 3 testes A e 1 item visual`);
-  return { a: testesA.length, r: testesR.length, visuais: visuais.length, problemas, falhasAlterada, aPassamNaOriginal, rFalhamNaOriginal, rDiferentes, rForaDaBateria };
+  if (foraDaLista.length > 0) problemas.push(`${id}: ${foraDaLista.length} teste(s) do arquivo fora da lista de itens`);
+  if (nomesForaDoPadrao.length > 0) problemas.push(`${id}: ${nomesForaDoPadrao.length} nome(s) da lista fora do padrão "A<n> - " ou "R<n>.<n> - "`);
+  if (!repeteOComecoDaBateria(textoDaBateria, textoDaAlteracao)) problemas.push(`${id}: o começo do arquivo (importações e ajudantes) não repete o da bateria`);
+  return { a: testesA.length, r: testesR.length, visuais: visuais.length, problemas, falhasAlterada, aPassamNaOriginal, rFalhamNaOriginal, rDiferentes, rForaDaBateria, foraDaLista, nomesForaDoPadrao };
 }
 
 async function linhaNormal(c, id, detalhes) {
@@ -247,7 +270,7 @@ async function linhaDaAlteracao(c, id, detalhes) {
   const r = await validarAlteracao(c, id);
   const detalhesExtras = [];
   if (detalhes) {
-    const grupos = [['falham na alterada', r.falhasAlterada], ['R fora da bateria', r.rForaDaBateria], ['R diferentes da bateria', r.rDiferentes], ['A que passam na original', r.aPassamNaOriginal], ['R que falham na original', r.rFalhamNaOriginal]];
+    const grupos = [['falham na alterada', r.falhasAlterada], ['R fora da bateria', r.rForaDaBateria], ['R diferentes da bateria', r.rDiferentes], ['A que passam na original', r.aPassamNaOriginal], ['R que falham na original', r.rFalhamNaOriginal], ['fora da lista de itens', r.foraDaLista], ['nomes fora do padrão', r.nomesForaDoPadrao]];
     for (const [rotulo, nomes] of grupos) if (nomes.length > 0) detalhesExtras.push(`${rotulo}: ${nomes.join('; ')}`);
   }
   return { linha: `${id}: alteração A ${r.a}, R ${r.r}, V ${r.visuais}`, problemas: r.problemas, detalhesExtras, contagem: r };
