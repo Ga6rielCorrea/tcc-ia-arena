@@ -1,6 +1,6 @@
 # Roteiro do experimento
 
-Passo a passo do autor. As regras estão em `docs/protocolo-experimental.md`. Todos os comandos rodam na pasta `C:\Users\gabri\Documents\tcc-ia-jogos`.
+Passo a passo do autor. As regras estão em `docs/protocolo-experimental.md`, e as mudanças de calendário e de procedimento estão em `dados/desvios.md`. Todos os comandos rodam na pasta `C:\Users\gabri\Documents\arena`.
 
 ## Uma vez, antes do piloto
 
@@ -9,23 +9,28 @@ Passo a passo do autor. As regras estão em `docs/protocolo-experimental.md`. To
 3. Abrir o Claude Code uma vez nesta pasta (`claude`), aceitar a confiança da pasta e sair com `/exit`.
 4. Recomendado: desligar a atualização automática do Claude Code também fora desta pasta até o fim do experimento, acrescentando `"env": { "DISABLE_AUTOUPDATER": "1" }` em `C:\Users\gabri\.claude\settings.json`. Religar em 29/11.
 5. `node ferramentas/verificar-ia.mjs`. Precisa terminar com "Configuração limpa conferida". Ele grava a versão do Claude Code que vale como referência. Se o Claude Code atualizar antes do P0, rode de novo; depois que o P0 começar, mudança de versão é desvio (o lançador avisa). Se acusar plugin, MCP, modelo errado ou `settings.local.json`, parar e resolver antes de seguir.
-6. Tirar do repositório as anotações do preparo: mover `docs/superpowers/` para `C:\Users\gabri\Documents\tcc-ia-jogos-planos` e apagar `.superpowers/`, se existir. Elas descrevem o experimento e não podem chegar à IA.
-7. Preencher `dados/participante.md`.
-8. Depois que as especificações estiverem prontas: `node ferramentas/estimar.mjs`. Se algum par passar da regra dos 25%, a especificação é ajustada e só aquele par é reestimado (`--par pN`).
-9. `node ferramentas/sorteio.mjs`, e os passos de pré-registro do plano dos materiais (selos, commit, publicação no GitHub e etiqueta `inicio-p0`).
+6. Preencher `dados/participante.md`.
+7. Ler as 14 especificações (`docs/especificacoes/`) e a bateria oficial (`C:\Users\gabri\Documents\tcc-ia-jogos-avaliacao\bateria\`). Nunca abrir as pastas `alteracoes` e `referencia` de lá: elas ficam lacradas até a tarefa de alteração de cada módulo e até o fim do experimento. Se alguma especificação ou teste estiver confuso ou errado, anotar e resolver ANTES de estimar (a correção passa de novo pela validação: `node ferramentas/validar-bateria.mjs`).
+8. `node ferramentas/estimar.mjs`. Se algum par passar da regra dos 25%, a especificação é ajustada e só aquele par é reestimado (`--par pN`).
+9. `node ferramentas/preregistro.mjs selar`. Ele confere a base, as estimativas, a ficha e o material, grava em `dados/selos.txt` os selos SHA-256 das três pastas da avaliação e faz o commit.
+10. `node ferramentas/sorteio.mjs`.
+11. Tirar do repositório as anotações do preparo: mover `docs/superpowers/` para `C:\Users\gabri\Documents\tcc-ia-jogos-planos` e apagar `.superpowers/`. Elas descrevem o experimento e não podem chegar à IA.
+12. `node ferramentas/preregistro.mjs concluir`. Ele confere que os selos não mudaram, faz o commit do sorteio e cria a etiqueta `inicio-p0`.
+13. Criar o repositório no GitHub pela web (vazio, sem README) e publicar com os comandos que o `concluir` mostra (`git remote add origin …` e `git push -u origin main --tags`). Isso completa o pré-registro.
 
 ## Regras que valem o tempo todo
 
 - Não abra os arquivos de `dados/` durante o experimento. Eles têm horários, que atrapalham a sua percepção de tempo, e o Excel pode mudar o formato deles. A única exceção é a conferência do P0, descrita abaixo.
+- Não abra `alteracoes` nem `referencia` na pasta `tcc-ia-jogos-avaliacao`. O pedido de alteração de cada módulo aparece sozinho na tela, na hora da tarefa de alteração.
 - Durante as tarefas, não faça commits nem troque de ramo à mão. As ferramentas cuidam disso.
 
 ## Cada gêmeo SEM IA
 
 1. Fechar o Claude Code. Deixar a IA do editor desligada. Gravar a tela, se for usar gravação.
 2. `node ferramentas/registro.mjs inicio <par> <gemeo>`. Uma janela "vigia do limite" abre sozinha; deixe-a aberta.
-3. Ler a especificação em `docs/especificacoes/<par>-<gemeo>.md` e programar. Para ver no navegador: `npm run jogo` e `http://localhost:8080/?modulo=<gemeo>`.
+3. Ler a especificação em `docs/especificacoes/<par>-<gemeo>.md` e programar. Para ver no navegador: `npm run jogo` e `http://localhost:8080/?modulo=<gemeo>` (o jogo com os módulos já integrados e mais o novo); só o módulo novo: `http://localhost:8080/?sozinho=<gemeo>`.
 4. Pausas: `node ferramentas/registro.mjs pausa` e, na volta, `node ferramentas/registro.mjs volta`.
-5. Quando achar que terminou: `node ferramentas/registro.mjs entrega`.
+5. Quando achar que terminou (requisitos e cuidados de interação da especificação): `node ferramentas/registro.mjs entrega`.
 6. `node ferramentas/avaliar.mjs`. Responda os itens visuais olhando o navegador. Se algo falhar, corrija e rode a avaliação de novo.
 7. Quando tudo passar: `node ferramentas/registro.mjs fim` e responda as perguntas de percepção sem consultar relógio.
 
@@ -35,7 +40,7 @@ Passo a passo do autor. As regras estão em `docs/protocolo-experimental.md`. To
 2. `node ferramentas/ia.mjs`. Ele abre o Claude Code já configurado. Sugestão de primeiro prompt: "Implemente o módulo descrito em docs/especificacoes/<par>-<gemeo>.md". Depois, use a IA como faria no dia a dia: pedir correções, editar à mão etc. Não use nenhuma outra IA.
 3. Para sair do Claude Code: `/exit`. Para voltar a ele na mesma tarefa: `node ferramentas/ia.mjs` de novo.
 4. `entrega`, `avaliar` e `fim` iguais aos da condição sem IA. Na correção, pode pedir ajuda ao Claude Code (a condição continua sendo com IA).
-5. Nas perguntas de permissão do Claude Code, nunca escolha a opção de não perguntar de novo. Ela grava aprovações permanentes em `.claude/settings.local.json` e muda o ambiente das próximas tarefas. Negue qualquer comando que leia `dados/`, `ferramentas/` ou a pasta `tcc-ia-jogos-avaliacao`.
+5. Nas perguntas de permissão do Claude Code, nunca escolha a opção de não perguntar de novo. Ela grava aprovações permanentes em `.claude/settings.local.json` e muda o ambiente das próximas tarefas. Negue qualquer comando que leia `dados/`, `ferramentas/` ou qualquer pasta fora do repositório (como `tcc-ia-jogos-avaliacao` ou `C:\Users\gabri\.claude`).
 6. Se interromper uma resposta com Esc, não edite à mão antes de mandar o próximo prompt ou de sair com `/exit`. O que estiver pendente nesse momento é registrado como trabalho da IA.
 7. Só no P0: depois do primeiro prompt, confira se `dados/eventos-ia.csv` tem as linhas `prompt` e `resposta` e se `git log --oneline -3` mostra o commit `ia: resposta 1 ...`. Se faltar algo, os ganchos não estão funcionando: pare e resolva antes do P1.
 
@@ -52,6 +57,7 @@ Passo a passo do autor. As regras estão em `docs/protocolo-experimental.md`. To
 1. Pelo menos 5 dias depois do fim do par: `node ferramentas/registro.mjs alteracao <par> <gemeo>`. O pedido de mudança aparece na tela e o vigia abre (limite de 45 min).
 2. `entrega`, `avaliar` e `fim` como numa tarefa comum.
 3. Depois das duas alterações do par: `node ferramentas/integrar.mjs <par> --alteracoes`.
+4. O P0 também tem alterações. Elas servem de ensaio e, como o resto do P0, ficam fora da análise.
 
 ## Defeitos achados depois
 
@@ -60,7 +66,7 @@ Passo a passo do autor. As regras estão em `docs/protocolo-experimental.md`. To
 ## Fim do experimento (até 29/11)
 
 1. Commit de `dados/` no ramo `main`.
-2. Copiar a pasta `tcc-ia-jogos-avaliacao` para dentro do repositório e conferir os selos com `node ferramentas/selo.mjs <pasta> <selo>`.
+2. Copiar `bateria`, `alteracoes`, `referencia` e `LEIA-ME.txt` da pasta `tcc-ia-jogos-avaliacao` (sem a pasta `.git`) para `avaliacao/`, dentro do repositório, e conferir cada selo com `node ferramentas/selo.mjs avaliacao/<pasta> <selo de dados/selos.txt>`.
 3. Devolver ao `README.md` e à descrição do `package.json` a identificação do TCC. Ela fica fora durante o experimento para não chegar à IA.
 4. Publicar no GitHub.
 5. Religar a atualização automática do Claude Code.
