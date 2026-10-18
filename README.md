@@ -35,7 +35,7 @@ Cada módulo fica em `jogo/modulos/<nome>.js` e exporta `instalar(jogo)`. A base
 - `camadasHud`: lista de `{ atualizar?(dt, mundo), desenhar?(ctx, mundo) }`, desenhadas por cima de tudo.
 - `filtrosDeDano`: lista de `(quantidade, mundo, origem) => quantidade restante`.
 - `modificadoresDeVelocidade`: lista de `(jogador, mundo) => fator`.
-- `eventos`: `ouvir(nome, fn)` (devolve a função de cancelar) e `emitir(nome, dados)`. A base emite `'dano'`, `'dano-evitado'`, `'derrota'`, `'cura'` e `'pontos'`.
+- `eventos`: `ouvir(nome, fn)` (devolve a função de cancelar) e `emitir(nome, dados)`. A base emite `'dano'` (`{ quantidade, origem, vida }`), `'dano-evitado'` (`{ quantidade, origem }`), `'derrota'` (`{}`), `'cura'` (`{ quantidade, vida }`) e `'pontos'` (`{ quantidade, total }`).
 - `aleatorio`: `proximo()`, `inteiro(min, max)`, `escolher(lista)` (com semente).
 - `tempoDeSala` (segundos desde o início da partida) e `mostrarAviso(texto, duracao)` (mensagem curta no alto da tela).
 - `avisos`: os avisos na tela, cada um `{ texto, restante }` (segundos que faltam).
