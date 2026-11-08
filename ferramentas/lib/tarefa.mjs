@@ -24,8 +24,10 @@ export function eventosDaTarefa(c, par, gemeo, tipo) {
 }
 
 export function linhaDoSorteio(c, par) {
-  const linha = lerCsv(c.sorteio).find((l) => l.par === par);
-  if (!linha) throw new Error(`o par ${par} não está em dados/sorteio.csv (o sorteio já foi feito?)`);
+  const tabela = lerCsv(c.sorteio);
+  if (tabela.length === 0) throw new Error('o sorteio ainda não foi feito (falta dados/sorteio.csv)');
+  const linha = tabela.find((l) => l.par === par);
+  if (!linha) throw new Error(`o par ${par} não foi sorteado; os pares do experimento são ${tabela.map((l) => l.par).join(', ')}`);
   return linha;
 }
 
@@ -41,8 +43,9 @@ export function exigirEstado(c) {
 
 export function iniciarTarefa(c, { par, gemeo, ts, ambiente = '' }) {
   if (lerEstado(c.estado)) throw new Error('já existe uma tarefa em andamento (veja: node ferramentas/registro.mjs status)');
-  const { irmao } = buscarGemeo(par, gemeo);
+  const { irmao, piloto } = buscarGemeo(par, gemeo);
   const sorteio = linhaDoSorteio(c, par);
+  if (piloto && gemeo !== sorteio.gemeo_ia) throw new Error(`no piloto só o gêmeo com IA (${sorteio.gemeo_ia}) é feito`);
   if (tarefaConcluida(c, par, gemeo)) throw new Error(`a tarefa ${par} ${gemeo} já foi encerrada`);
   if (sorteio.primeiro !== gemeo && !tarefaConcluida(c, par, irmao)) throw new Error(`pela ordem sorteada, o par ${par} começa por ${sorteio.primeiro}`);
   if (temMudancas(c.raiz, 'jogo')) throw new Error('há mudanças não commitadas em jogo/; resolva antes (nada pode passar de um gêmeo para o outro)');
@@ -203,7 +206,8 @@ export async function vigiar(c, { intervaloMs = 15_000, relogio = () => new Date
 
 export function iniciarAlteracao(c, { par, gemeo, ts, ambiente = '' }) {
   if (lerEstado(c.estado)) throw new Error('já existe uma tarefa em andamento');
-  const { irmao } = buscarGemeo(par, gemeo);
+  const { irmao, piloto } = buscarGemeo(par, gemeo);
+  if (piloto) throw new Error('o piloto não tem tarefa de alteração');
   const sorteio = linhaDoSorteio(c, par);
   if (!existeRef(c.raiz, `fim-${par}`)) throw new Error(`o par ${par} ainda não foi integrado (falta a etiqueta fim-${par})`);
   if (tarefaConcluida(c, par, gemeo, 'alteracao')) throw new Error(`a alteração ${par} ${gemeo} já foi feita`);

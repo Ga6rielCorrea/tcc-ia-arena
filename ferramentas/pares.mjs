@@ -19,8 +19,3 @@ export function buscarGemeo(par, gemeo) {
   if (!encontrado.gemeos.includes(gemeo)) throw new Error(`o par ${par} tem os gêmeos ${encontrado.gemeos.join(' e ')}, não ${gemeo}`);
   return { ...encontrado, gemeo, irmao: encontrado.gemeos.find((g) => g !== gemeo) };
 }
-
-export function proximoPar(par) {
-  const i = PARES.findIndex((p) => p.par === par);
-  return PARES[i + 1]?.par ?? null;
-}

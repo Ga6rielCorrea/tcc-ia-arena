@@ -1,13 +1,13 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { caminhos } from '../lib/caminhos.mjs';
 import { commitarPendencias, registrarEventoIa } from '../lib/commits.mjs';
 import { gravarCsv, lerCsv } from '../lib/csv.mjs';
 import { apagarEstado, lerEstado } from '../lib/estado.mjs';
 import { criarEtiqueta, existeRef, git, ramoAtual } from '../lib/git.mjs';
-import { entregar, iniciarTarefa, pausar, registrarEvento, situacao, voltar } from '../lib/tarefa.mjs';
+import { entregar, iniciarAlteracao, iniciarTarefa, pausar, registrarEvento, situacao, voltar } from '../lib/tarefa.mjs';
 import { executarComando } from '../registro.mjs';
 import { COLUNAS_SORTEIO } from '../sorteio.mjs';
 import { apagarRepo, criarRepoTemporario } from './apoio/repo-temporario.mjs';
@@ -21,12 +21,42 @@ function prepararRepo({ gemeoIa = 'patrulheiro', primeiro = 'perseguidor' } = {}
   repos.push(raiz);
   const c = caminhos(raiz);
   const gemeoSemIa = gemeoIa === 'patrulheiro' ? 'perseguidor' : 'patrulheiro';
-  gravarCsv(c.sorteio, COLUNAS_SORTEIO, [{ par: 'p1', gemeo_ia: gemeoIa, gemeo_sem_ia: gemeoSemIa, ordem: primeiro === gemeoIa ? 'ia-primeiro' : 'ia-depois', primeiro, alteracao_primeiro: primeiro }]);
+  gravarCsv(c.sorteio, COLUNAS_SORTEIO, [
+    { posicao: 0, par: 'p0', gemeo_ia: 'moeda', gemeo_sem_ia: 'coracao', ordem: 'so-ia', primeiro: 'moeda', alteracao_primeiro: '' },
+    { posicao: 1, par: 'p1', gemeo_ia: gemeoIa, gemeo_sem_ia: gemeoSemIa, ordem: primeiro === gemeoIa ? 'ia-primeiro' : 'ia-depois', primeiro, alteracao_primeiro: primeiro },
+  ]);
   git(raiz, ['add', '-A']);
   git(raiz, ['commit', '-q', '-m', 'sorteio']);
+  criarEtiqueta(raiz, 'inicio-p0');
   criarEtiqueta(raiz, 'inicio-p1');
   return c;
 }
+
+test('sem o sorteio, nenhuma tarefa começa', () => {
+  const c = prepararRepo();
+  rmSync(c.sorteio);
+  assert.throws(() => iniciarTarefa(c, { par: 'p1', gemeo: 'perseguidor', ts: T(0) }), /o sorteio ainda não foi feito/);
+});
+
+test('par que não foi sorteado é recusado', () => {
+  const c = prepararRepo();
+  assert.throws(() => iniciarTarefa(c, { par: 'p2', gemeo: 'escudo', ts: T(0) }), /o par p2 não foi sorteado; os pares do experimento são p0, p1/);
+  assert.equal(lerEstado(c.estado), null);
+});
+
+test('no piloto, o gêmeo sem IA é recusado e o gêmeo com IA começa', () => {
+  const c = prepararRepo();
+  assert.throws(() => iniciarTarefa(c, { par: 'p0', gemeo: 'coracao', ts: T(0) }), /no piloto só o gêmeo com IA \(moeda\) é feito/);
+  assert.equal(existeRef(c.raiz, 'p0-coracao'), false);
+  const estado = iniciarTarefa(c, { par: 'p0', gemeo: 'moeda', ts: T(1) });
+  assert.equal(estado.condicao, 'ia');
+  assert.equal(ramoAtual(c.raiz), 'p0-moeda');
+});
+
+test('o piloto não tem tarefa de alteração', () => {
+  const c = prepararRepo();
+  assert.throws(() => iniciarAlteracao(c, { par: 'p0', gemeo: 'moeda', ts: T(0) }), /o piloto não tem tarefa de alteração/);
+});
 
 test('inicio respeita a ordem sorteada', () => {
   const c = prepararRepo();

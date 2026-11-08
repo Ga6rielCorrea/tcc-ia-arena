@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { caminhos, pastaDeProjetoClaude } from '../lib/caminhos.mjs';
-import { buscarGemeo, buscarPar, PARES, proximoPar } from '../pares.mjs';
+import { buscarGemeo, buscarPar, PARES } from '../pares.mjs';
 
 test('7 pares, 14 gêmeos com ids únicos e seguros para arquivo', () => {
   assert.equal(PARES.length, 7);
@@ -16,11 +16,6 @@ test('buscarGemeo devolve o irmão e recusa nomes errados', () => {
   assert.equal(buscarGemeo('p2', 'escudo').irmao, 'turbo');
   assert.throws(() => buscarGemeo('p2', 'moeda'), /escudo e turbo/);
   assert.throws(() => buscarPar('p9'), /desconhecido/);
-});
-
-test('proximoPar segue a ordem e termina em null', () => {
-  assert.equal(proximoPar('p0'), 'p1');
-  assert.equal(proximoPar('p6'), null);
 });
 
 test('a pasta de transcrições segue a regra do Claude Code', () => {

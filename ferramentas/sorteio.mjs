@@ -7,7 +7,8 @@ import { ehPrincipal, executarCli } from './lib/cli.mjs';
 import { gravarCsv, lerCsv, numero } from './lib/csv.mjs';
 import { PARES } from './pares.mjs';
 
-export const COLUNAS_SORTEIO = ['par', 'gemeo_ia', 'gemeo_sem_ia', 'ordem', 'primeiro', 'alteracao_primeiro'];
+export const COLUNAS_SORTEIO = ['posicao', 'par', 'gemeo_ia', 'gemeo_sem_ia', 'ordem', 'primeiro', 'alteracao_primeiro'];
+export const PARES_SORTEADOS = 3;
 
 export function sementeDasEstimativas(conteudo) {
   return Number.parseInt(createHash('sha256').update(conteudo).digest('hex').slice(0, 8), 16);
@@ -22,18 +23,23 @@ function embaralhar(lista, aleatorio) {
   return copia;
 }
 
-export function sortear(semente, pares = PARES) {
+export function sortear(semente, pares = PARES, quantidade = PARES_SORTEADOS) {
   const aleatorio = criarAleatorio(semente);
-  const experimento = pares.filter((p) => !p.piloto).map((p) => p.par);
-  const metade = Math.floor(experimento.length / 2);
-  const comecamPelaIa = new Set(embaralhar(experimento, aleatorio).slice(0, metade));
-  const alteracaoComecaPelaIa = new Set(embaralhar(experimento, aleatorio).slice(0, metade));
-  return pares.map(({ par, gemeos, piloto }) => {
+  const escolhidos = embaralhar(pares.filter((p) => !p.piloto), aleatorio).slice(0, quantidade);
+  const nomes = escolhidos.map((p) => p.par);
+  const metade = () => (aleatorio.proximo() < 0.5 ? Math.floor(nomes.length / 2) : Math.ceil(nomes.length / 2));
+  const comecamPelaIa = new Set(embaralhar(nomes, aleatorio).slice(0, metade()));
+  const alteracaoComecaPelaIa = new Set(embaralhar(nomes, aleatorio).slice(0, metade()));
+  return [...pares.filter((p) => p.piloto), ...escolhidos].map(({ par, gemeos, piloto }, posicao) => {
     const gemeoIa = aleatorio.escolher(gemeos);
     const gemeoSemIa = gemeos.find((g) => g !== gemeoIa);
-    const comecaIa = piloto ? aleatorio.proximo() < 0.5 : comecamPelaIa.has(par);
-    const alteraIa = piloto ? aleatorio.proximo() < 0.5 : alteracaoComecaPelaIa.has(par);
+    if (piloto) {
+      return { posicao, par, gemeo_ia: gemeoIa, gemeo_sem_ia: gemeoSemIa, ordem: 'so-ia', primeiro: gemeoIa, alteracao_primeiro: '' };
+    }
+    const comecaIa = comecamPelaIa.has(par);
+    const alteraIa = alteracaoComecaPelaIa.has(par);
     return {
+      posicao,
       par,
       gemeo_ia: gemeoIa,
       gemeo_sem_ia: gemeoSemIa,
@@ -69,7 +75,7 @@ export function executarSorteio({ c = caminhos(), relogio = () => new Date() } =
     `semente=${semente}`,
     `sha256_estimativas=${impressao}`,
     `data=${relogio().toISOString()}`,
-    'algoritmo=mulberry32 (jogo/nucleo/aleatorio.js); semente = 8 primeiros hexadecimais do sha256 de dados/estimativas.csv',
+    'algoritmo=mulberry32 (jogo/nucleo/aleatorio.js); semente = 8 primeiros hexadecimais do sha256 de dados/estimativas.csv; sorteia 3 dos pares P1 a P6 e a ordem deles (ferramentas/sorteio.mjs)',
   ];
   writeFileSync(c.sorteioSemente, `${linhas.join('\n')}\n`, 'utf8');
   return { semente, tabela };
@@ -77,7 +83,10 @@ export function executarSorteio({ c = caminhos(), relogio = () => new Date() } =
 
 if (ehPrincipal(import.meta.url)) executarCli(() => {
   const { semente, tabela } = executarSorteio();
-  console.log(`Sorteio feito com a semente ${semente}:`);
-  for (const l of tabela) console.log(`  ${l.par}: com IA = ${l.gemeo_ia}; começa por ${l.primeiro}; alterações começam por ${l.alteracao_primeiro}`);
-  console.log('Tabela gravada em dados/sorteio.csv. Agora rode: node ferramentas/preregistro.mjs concluir');
+  console.log(`Sorteio feito com a semente ${semente}. Ordem do experimento:`);
+  for (const l of tabela) {
+    if (l.ordem === 'so-ia') console.log(`  piloto ${l.par}: só o gêmeo com IA (${l.gemeo_ia}), sem alteração`);
+    else console.log(`  ${l.posicao}º par, ${l.par}: com IA = ${l.gemeo_ia}; começa por ${l.primeiro}; alterações começam por ${l.alteracao_primeiro}`);
+  }
+  console.log('Os outros pares não entram no experimento. Tabela gravada em dados/sorteio.csv. Agora rode: node ferramentas/preregistro.mjs concluir');
 });
