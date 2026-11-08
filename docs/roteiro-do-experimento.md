@@ -13,7 +13,7 @@ Passo a passo do autor. As regras estão em `docs/protocolo-experimental.md`, e 
 7. Ler as 14 especificações (`docs/especificacoes/`) e a bateria oficial (`C:\Users\gabri\Documents\tcc-ia-jogos-avaliacao\bateria\`). Nunca abrir as pastas `alteracoes` e `referencia` de lá: elas ficam lacradas até a tarefa de alteração de cada módulo e até o fim do experimento. Se alguma especificação ou teste estiver confuso ou errado, anotar e resolver ANTES de estimar (a correção passa de novo pela validação: `node ferramentas/validar-bateria.mjs`).
 8. `node ferramentas/estimar.mjs`. Se algum par passar da regra dos 25%, a especificação é ajustada e só aquele par é reestimado (`--par pN`).
 9. `node ferramentas/preregistro.mjs selar`. Ele confere a base, as estimativas, a ficha e o material, grava em `dados/selos.txt` os selos SHA-256 das três pastas da avaliação e faz o commit.
-10. `node ferramentas/sorteio.mjs`.
+10. `node ferramentas/sorteio.mjs`. Ele sorteia o gêmeo com IA do piloto e três dos pares P1 a P6, com a ordem em que serão feitos e, em cada um, qual gêmeo usa IA e qual vem primeiro. Anote a ordem que aparece na tela: os outros três pares não são feitos (desvio de 08/11 em `dados/desvios.md`).
 11. Tirar do repositório as anotações do preparo: mover `docs/superpowers/` para `C:\Users\gabri\Documents\tcc-ia-jogos-planos` e apagar `.superpowers/`. Elas descrevem o experimento e não podem chegar à IA.
 12. `node ferramentas/preregistro.mjs concluir`. Ele confere que os selos não mudaram, faz o commit do sorteio e cria a etiqueta `inicio-p0`.
 13. Criar o repositório no GitHub pela web (vazio, sem README) e publicar com os comandos que o `concluir` mostra (`git remote add origin …` e `git push -u origin main --tags`). Isso completa o pré-registro.
@@ -23,6 +23,14 @@ Passo a passo do autor. As regras estão em `docs/protocolo-experimental.md`, e 
 - Não abra os arquivos de `dados/` durante o experimento. Eles têm horários, que atrapalham a sua percepção de tempo, e o Excel pode mudar o formato deles. A única exceção é a conferência do P0, descrita abaixo.
 - Não abra `alteracoes` nem `referencia` na pasta `tcc-ia-jogos-avaliacao`. O pedido de alteração de cada módulo aparece sozinho na tela, na hora da tarefa de alteração. Pelo mesmo motivo, nunca rode o validador com `--detalhes` junto com `--alteracoes` (ele recusa): se a validação das alterações acusar problema, só as contagens aparecem, e a correção fica com quem preparou o material lacrado.
 - Durante as tarefas, não faça commits nem troque de ramo à mão. As ferramentas cuidam disso.
+
+## Ordem do experimento
+
+1. Piloto P0: só o gêmeo com IA que o sorteio mostrou, e depois `node ferramentas/integrar.mjs p0`. O P0 não tem gêmeo sem IA nem alteração.
+2. Os três pares sorteados, na ordem do sorteio. Em cada par, os dois gêmeos na ordem sorteada (um com IA e um sem) e depois `node ferramentas/integrar.mjs <par>`, que libera o próximo par.
+3. As alterações de cada par, pelo menos 5 dias depois do fim dele. Para caber até 29/11, o terceiro par precisa terminar até 24/11.
+
+As ferramentas recusam par que não foi sorteado, o gêmeo sem IA do piloto e qualquer gêmeo fora da ordem.
 
 ## Cada gêmeo SEM IA
 
@@ -42,22 +50,22 @@ Passo a passo do autor. As regras estão em `docs/protocolo-experimental.md`, e 
 4. `entrega`, `avaliar` e `fim` iguais aos da condição sem IA. Na correção, pode pedir ajuda ao Claude Code (a condição continua sendo com IA).
 5. Nas perguntas de permissão do Claude Code, nunca escolha a opção de não perguntar de novo. Ela grava aprovações permanentes em `.claude/settings.local.json` e muda o ambiente das próximas tarefas. Negue qualquer comando que leia `dados/`, `ferramentas/` ou qualquer pasta fora do repositório (como `tcc-ia-jogos-avaliacao` ou `C:\Users\gabri\.claude`).
 6. Se interromper uma resposta com Esc, não edite à mão antes de mandar o próximo prompt ou de sair com `/exit`. O que estiver pendente nesse momento é registrado como trabalho da IA.
-7. Só no P0: depois do primeiro prompt, confira se `dados/eventos-ia.csv` tem as linhas `prompt` e `resposta` e se `git log --oneline -3` mostra o commit `ia: resposta 1 ...`. Se faltar algo, os ganchos não estão funcionando: pare e resolva antes do P1.
+7. Só no P0: depois do primeiro prompt, confira se `dados/eventos-ia.csv` tem as linhas `prompt` e `resposta` e se `git log --oneline -3` mostra o commit `ia: resposta 1 ...`. Se faltar algo, os ganchos não estão funcionando: pare e resolva antes do primeiro par sorteado.
 
 ## Se o vigia avisar o limite
 
 `node ferramentas/registro.mjs limite`. A bateria roda uma última vez e a tarefa é encerrada como "não concluída".
 
-## Depois dos dois gêmeos de um par
+## Depois dos gêmeos de um par (no piloto, depois do único gêmeo)
 
-`node ferramentas/integrar.mjs <par>`. Se ele avisar arquivo fora de `jogo/modulos` ou `jogo/testes`, anote em `dados/desvios.md`. Não commite nada de `dados/` durante o experimento: esses arquivos ficam fora do git até o fim, com cópia de segurança automática em `C:\Users\gabri\Documents\tcc-ia-jogos-backup`. Se o integrar parar com conflito de git, resolva o conflito à mão (ou desfaça com `git merge --abort`) e rode o integrar de novo.
+`node ferramentas/integrar.mjs <par>`. Ele cria a etiqueta de início do próximo par sorteado. Se ele avisar arquivo fora de `jogo/modulos` ou `jogo/testes`, anote em `dados/desvios.md`. Não commite nada de `dados/` durante o experimento: esses arquivos ficam fora do git até o fim, com cópia de segurança automática em `C:\Users\gabri\Documents\tcc-ia-jogos-backup`. Se o integrar parar com conflito de git, resolva o conflito à mão (ou desfaça com `git merge --abort`) e rode o integrar de novo.
 
 ## Tarefas de alteração (sempre SEM IA)
 
 1. Pelo menos 5 dias depois do fim do par: `node ferramentas/registro.mjs alteracao <par> <gemeo>`. O pedido de mudança aparece na tela e o vigia abre (limite de 45 min).
 2. `entrega`, `avaliar` e `fim` como numa tarefa comum.
 3. Depois das duas alterações do par: `node ferramentas/integrar.mjs <par> --alteracoes`.
-4. O P0 também tem alterações. Elas servem de ensaio e, como o resto do P0, ficam fora da análise.
+4. O P0 não tem alteração.
 
 ## Defeitos achados depois
 
