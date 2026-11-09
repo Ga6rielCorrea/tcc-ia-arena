@@ -23,12 +23,14 @@ Passo a passo do autor. As regras estão em `docs/protocolo-experimental.md`, e 
 - Não abra os arquivos de `dados/` durante o experimento. Eles têm horários, que atrapalham a sua percepção de tempo, e o Excel pode mudar o formato deles. A única exceção é a conferência do P0, descrita abaixo.
 - Não abra `alteracoes` nem `referencia` na pasta `tcc-ia-jogos-avaliacao`. O pedido de alteração de cada módulo aparece sozinho na tela, na hora da tarefa de alteração. Pelo mesmo motivo, nunca rode o validador com `--detalhes` junto com `--alteracoes` (ele recusa): se a validação das alterações acusar problema, só as contagens aparecem, e a correção fica com quem preparou o material lacrado.
 - Durante as tarefas, não faça commits nem troque de ramo à mão. As ferramentas cuidam disso.
+- Não rode a análise (`ferramentas/analisar.mjs`) antes da última tarefa: ela mostra os tempos.
 
 ## Ordem do experimento
 
 1. Piloto P0: só o gêmeo com IA que o sorteio mostrou, e depois `node ferramentas/integrar.mjs p0`. O P0 não tem gêmeo sem IA nem alteração.
 2. Os três pares sorteados, na ordem do sorteio. Em cada par, os dois gêmeos na ordem sorteada (um com IA e um sem) e depois `node ferramentas/integrar.mjs <par>`, que libera o próximo par.
 3. As alterações de cada par, pelo menos 5 dias depois do fim dele. Para caber até 29/11, o terceiro par precisa terminar até 24/11.
+4. A avaliação de interação de cada par, depois das duas alterações dele (seção própria, mais abaixo).
 
 As ferramentas recusam par que não foi sorteado, o gêmeo sem IA do piloto e qualquer gêmeo fora da ordem.
 
@@ -67,14 +69,25 @@ As ferramentas recusam par que não foi sorteado, o gêmeo sem IA do piloto e qu
 3. Depois das duas alterações do par: `node ferramentas/integrar.mjs <par> --alteracoes`.
 4. O P0 não tem alteração.
 
+## Avaliação de interação (depois das alterações, até 29/11)
+
+Em cada par sorteado, só depois das duas alterações do par (a ferramenta recusa antes): olhar o código de um módulo logo antes da alteração dele deixaria o código fresco na memória. A avaliação usa o jogo como estava no fim do par, antes das alterações.
+
+1. Para cada um dos seis gêmeos dos pares sorteados: `node ferramentas/interacao.mjs <par> <gemeo>`. Ele abre o jogo em `http://localhost:8081/?modulo=<gemeo>` (ou `?sozinho=<gemeo>`, só o módulo) e pergunta, critério por critério da especificação, se o módulo atende e qual é a evidência: o nome do arquivo da captura de tela ou uma observação curta.
+2. No critério C4, ele mostra o contraste das cores do código do módulo com o fundo da sala. Para conferir outra combinação de cores, com as cores entre aspas (no PowerShell, o `#` sem aspas começa um comentário): `node ferramentas/interacao.mjs contraste '#4aa8ff' '#1b1f2a'`.
+3. Errou uma resposta? Rode de novo com `--refazer`. A avaliação anterior fica guardada, e vale a mais recente.
+4. Se achar um defeito (algo que não funciona): `node ferramentas/registro.mjs defeito <par> <gemeo> interacao <descrição>`.
+5. Um segundo avaliador, se houver, usa `--avaliador <nome>` e não vê as respostas do autor.
+
 ## Defeitos achados depois
 
 `node ferramentas/registro.mjs defeito <par> <gemeo> <integracao|alteracao|interacao|outro> <descrição>`.
 
 ## Fim do experimento (até 29/11)
 
-1. Commit de `dados/` no ramo `main`.
-2. Copiar `bateria`, `alteracoes`, `referencia` e `LEIA-ME.txt` da pasta `tcc-ia-jogos-avaliacao` (sem a pasta `.git`) para `avaliacao/`, dentro do repositório, e conferir cada selo com `node ferramentas/selo.mjs avaliacao/<pasta> <selo de dados/selos.txt>`.
-3. Devolver ao `README.md` e à descrição do `package.json` a identificação do TCC. Ela fica fora durante o experimento para não chegar à IA.
-4. Publicar no GitHub.
-5. Religar a atualização automática do Claude Code.
+1. `node ferramentas/analisar.mjs`. Ele confere se as tarefas, as alterações e as avaliações de interação estão todas feitas e grava `dados/analise/` (`tarefas.csv`, `pares.csv` e `resumo.md`).
+2. Commit de `dados/` no ramo `main`.
+3. Copiar `bateria`, `alteracoes`, `referencia` e `LEIA-ME.txt` da pasta `tcc-ia-jogos-avaliacao` (sem a pasta `.git`) para `avaliacao/`, dentro do repositório, e conferir cada selo com `node ferramentas/selo.mjs avaliacao/<pasta> <selo de dados/selos.txt>`.
+4. Devolver ao `README.md` e à descrição do `package.json` a identificação do TCC. Ela fica fora durante o experimento para não chegar à IA.
+5. Publicar no GitHub.
+6. Religar a atualização automática do Claude Code.
