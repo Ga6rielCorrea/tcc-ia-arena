@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { caminhos } from '../lib/caminhos.mjs';
 import { lerCsv } from '../lib/csv.mjs';
-import { analisarComEslint, arquivosDoModulo, duplicacao, linhasDeCodigo, medirModulo } from '../metricas.mjs';
+import { analisarComEslint, arquivosDoModulo, duplicacao, LIMITE_MCCABE, linhasDeCodigo, medirModulo } from '../metricas.mjs';
 import { apagarRepo, criarRepoTemporario } from './apoio/repo-temporario.mjs';
 
 const limpezas = [];
@@ -71,8 +71,22 @@ test('medirModulo junta arquivo principal e subpasta e grava a linha no CSV', as
   assert.equal(linha.funcoes, 3);
   assert.equal(linha.cc_max, 3);
   assert.equal(linha.cc_media, '2.67');
+  assert.equal(linha.cc_acima_10, 0);
   assert.equal(linha.sloc, 5);
   assert.equal(lerCsv(c.metricas)[0].gemeo, 'escudo');
+});
+
+test('medirModulo conta as funções acima do limite de McCabe', async () => {
+  const raiz = criarRepoTemporario();
+  limpezas.push(() => apagarRepo(raiz));
+  const c = caminhos(raiz);
+  const condicoes = Array.from({ length: 10 }, (_, i) => `  if (x === ${i}) total += ${i};`);
+  writeFileSync(join(c.modulos, 'turbo.js'), ['export function muitosCaminhos(x) {', '  let total = 0;', ...condicoes, '  return total;', '}', 'export function simples() {', '  return 1;', '}', ''].join('\n'));
+  const linha = await medirModulo(c, { par: 'p2', gemeo: 'turbo', tipo: 'tarefa', condicao: 'sem-ia' }, { ts: '2026-10-27T10:00:00.000Z', commit: 'abc' });
+  assert.equal(LIMITE_MCCABE, 10);
+  assert.equal(linha.cc_max, 11);
+  assert.equal(linha.cc_acima_10, 1);
+  assert.equal(lerCsv(c.metricas)[0].cc_acima_10, '1');
 });
 
 test('módulo inexistente é um erro claro', async () => {

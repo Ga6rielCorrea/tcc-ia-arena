@@ -41,3 +41,11 @@ export async function perguntarOpcao(perguntador, texto, opcoes, { saida = stdou
     saida.write(`  Responda ${opcoes.join(' ou ')}.\n`);
   }
 }
+
+export async function perguntarTexto(perguntador, texto, { saida = stdout } = {}) {
+  for (;;) {
+    const resposta = await perguntador.perguntar(texto);
+    if (resposta !== '') return resposta;
+    saida.write('  Resposta vazia, tente de novo.\n');
+  }
+}

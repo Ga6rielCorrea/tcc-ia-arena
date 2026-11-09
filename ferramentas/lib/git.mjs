@@ -1,4 +1,6 @@
 import { execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 
 export const AUTOR_IA = 'claude-code <claude-code@experimento.invalid>';
 
@@ -56,4 +58,14 @@ export function criarEtiqueta(raiz, nome, alvo = 'HEAD') {
 export function arquivosAlterados(raiz, de, ate) {
   const saida = git(raiz, ['diff', '--name-only', `${de}..${ate}`]);
   return saida === '' ? [] : saida.split('\n');
+}
+
+export function exportarPasta(raiz, ref, pasta, destino) {
+  const arquivos = execFileSync('git', ['ls-tree', '-r', '-z', '--name-only', ref, '--', pasta], { cwd: raiz, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).split('\0').filter(Boolean);
+  for (const arquivo of arquivos) {
+    const alvo = join(destino, ...arquivo.split('/'));
+    mkdirSync(dirname(alvo), { recursive: true });
+    writeFileSync(alvo, execFileSync('git', ['cat-file', 'blob', `${ref}:${arquivo}`], { cwd: raiz, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 }));
+  }
+  return arquivos.length;
 }

@@ -23,6 +23,7 @@ export function caminhos(raiz = process.env.TCC_RAIZ ?? RAIZ_DO_REPOSITORIO) {
     eventosIa: join(dados, 'eventos-ia.csv'),
     resumoIa: join(dados, 'ia-resumo.csv'),
     metricas: join(dados, 'metricas.csv'),
+    interacao: join(dados, 'interacao.csv'),
     estimativas: join(dados, 'estimativas.csv'),
     sorteio: join(dados, 'sorteio.csv'),
     sorteioSemente: join(dados, 'sorteio-semente.txt'),

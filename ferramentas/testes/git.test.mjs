@@ -1,8 +1,9 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { arquivosAlterados, AUTOR_IA, commitarCaminho, criarEtiqueta, criarRamo, existeRef, git, ramoAtual, temMudancas, trocarRamo } from '../lib/git.mjs';
+import { arquivosAlterados, AUTOR_IA, commitarCaminho, criarEtiqueta, criarRamo, existeRef, exportarPasta, git, ramoAtual, temMudancas, trocarRamo } from '../lib/git.mjs';
 import { apagarRepo, criarRepoTemporario } from './apoio/repo-temporario.mjs';
 
 const repos = [];
@@ -47,4 +48,24 @@ test('ramos, etiquetas e arquivos alterados', () => {
   assert.deepEqual(arquivosAlterados(raiz, 'inicio-p1', 'p1-escudo'), ['jogo/modulos/escudo.js']);
   trocarRamo(raiz, 'main');
   assert.equal(ramoAtual(raiz), 'main');
+});
+
+test('exportarPasta copia a pasta como estava na etiqueta', () => {
+  const raiz = novoRepo();
+  writeFileSync(join(raiz, 'jogo', 'modulos', 'a.js'), 'v1');
+  git(raiz, ['add', '-A']);
+  git(raiz, ['commit', '-q', '-m', 'a v1']);
+  criarEtiqueta(raiz, 'marca');
+  writeFileSync(join(raiz, 'jogo', 'modulos', 'a.js'), 'v2');
+  writeFileSync(join(raiz, 'jogo', 'modulos', 'b.js'), 'novo');
+  git(raiz, ['add', '-A']);
+  git(raiz, ['commit', '-q', '-m', 'a v2 e b']);
+  const destino = mkdtempSync(join(tmpdir(), 'tcc-export-'));
+  try {
+    assert.equal(exportarPasta(raiz, 'marca', 'jogo', destino), 2);
+    assert.equal(readFileSync(join(destino, 'jogo', 'modulos', 'a.js'), 'utf8'), 'v1');
+    assert.equal(existsSync(join(destino, 'jogo', 'modulos', 'b.js')), false);
+  } finally {
+    rmSync(destino, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  }
 });

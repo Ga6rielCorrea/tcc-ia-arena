@@ -8,8 +8,9 @@ import { ehPrincipal, executarCli } from './lib/cli.mjs';
 import { anexarCsv, lerCsv } from './lib/csv.mjs';
 import { arquivosAlterados, commitAtual, git } from './lib/git.mjs';
 
-export const COLUNAS_METRICAS = ['ts', 'par', 'gemeo', 'tipo', 'condicao', 'commit', 'arquivos', 'sloc', 'funcoes', 'cc_max', 'cc_media', 'avisos_eslint', 'duplicacao_pct'];
+export const COLUNAS_METRICAS = ['ts', 'par', 'gemeo', 'tipo', 'condicao', 'commit', 'arquivos', 'sloc', 'funcoes', 'cc_max', 'cc_media', 'cc_acima_10', 'avisos_eslint', 'duplicacao_pct'];
 export const MIN_TOKENS_DUPLICACAO = 30;
+export const LIMITE_MCCABE = 10;
 
 const PACOTE_JSCPD = fileURLToPath(new URL('../node_modules/jscpd/package.json', import.meta.url));
 
@@ -152,6 +153,7 @@ export async function medirModulo(c, tarefa, { ts = new Date().toISOString(), co
     funcoes: complexidades.length,
     cc_max: complexidades.length ? Math.max(...complexidades) : 0,
     cc_media: media.toFixed(2),
+    cc_acima_10: complexidades.filter((valor) => valor > LIMITE_MCCABE).length,
     avisos_eslint: avisos,
     duplicacao_pct: duplicacao(arquivos).toFixed(2),
   };
