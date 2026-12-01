@@ -2,6 +2,18 @@
 
 Jogo 2D de arena vista de cima, feito em HTML, CSS e JavaScript puro (módulos ES), sem motor de jogo e sem biblioteca externa.
 
+## Jogo completo
+
+Este ramo (`jogo-completo`) junta, sem nenhuma alteração, os quatro módulos que o agente fez na coleta (ramos `ia/p0-moeda`, `ia/p5-painel-tempo`, `ia/p1-patrulheiro` e `ia/p6-chaves-portas`) e acrescenta o que faltava para o jogo ficar jogável:
+
+- `jogo/modulos/painel-vida.js`: a vida e os pontos no alto da tela, feito pela especificação `docs/especificacoes/p5-painel-vida.md`;
+- `SALA_DO_JOGO`, em `jogo/nucleo/sala.js`: a sala do jogo, com dois cofres fechados pelas portas (a `SALA_PADRAO`, usada nas tarefas e nos testes, não mudou);
+- `jogo/modulos/estrelas.js`: uma estrela em cada cofre; pegar as duas vence a partida.
+
+Esses acréscimos foram feitos depois da coleta, com o Claude Code, numa sessão conduzida pelo autor, e ficam fora da comparação entre as versões com e sem IA. O tempo, do pedido à aprovação, está em `dados/jogo-completo-tempo.csv`.
+
+Para vencer: pegue a chave de cada cor, abra a porta da mesma cor e pegue a estrela que está atrás dela, sem perder as três vidas para os patrulheiros.
+
 ## Como rodar
 
 - Requisito: Node.js 22 ou mais novo.

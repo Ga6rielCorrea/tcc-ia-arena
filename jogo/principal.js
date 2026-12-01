@@ -2,6 +2,7 @@ import { criarArmazenamento, criarArmazenamentoEmMemoria } from './nucleo/armaze
 import { criarJogo } from './nucleo/jogo.js';
 import { criarLaco } from './nucleo/laco.js';
 import { modulosParaCarregar } from './nucleo/modulos.js';
+import { SALA_DO_JOGO } from './nucleo/sala.js';
 
 const TECLAS_DO_JOGO = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'Enter', 'Escape', 'KeyW', 'KeyA', 'KeyS', 'KeyD']);
 
@@ -23,7 +24,7 @@ async function carregarModulos(jogo) {
 async function principal() {
   const canvas = document.getElementById('tela');
   const ctx = canvas.getContext('2d');
-  const jogo = criarJogo({ armazenamento: armazenamentoDoNavegador(), semente: Date.now() % 1000000 });
+  const jogo = criarJogo({ mapa: SALA_DO_JOGO, armazenamento: armazenamentoDoNavegador(), semente: Date.now() % 1000000 });
   window.addEventListener('keydown', (evento) => {
     if (TECLAS_DO_JOGO.has(evento.code)) evento.preventDefault();
     jogo.teclado.pressionar(evento.code);
