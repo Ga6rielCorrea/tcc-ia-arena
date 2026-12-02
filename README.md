@@ -1,6 +1,15 @@
 # Arena
 
-Jogo 2D de arena vista de cima, feito em HTML, CSS e JavaScript puro (módulos ES), sem motor de jogo e sem biblioteca externa.
+Jogo 2D de arena vista de cima, feito em HTML, CSS e JavaScript puro (módulos ES), sem motor de jogo e sem biblioteca externa. É o protótipo do TCC "Impacto da IA generativa na produtividade e na qualidade do desenvolvimento de jogos digitais" (Engenharia da Computação, UVA).
+
+## Materiais do TCC
+
+- `docs/protocolo-experimental.md`: o protocolo, aprovado em 04/10/2026, e `docs/roteiro-do-experimento.md`, o roteiro de execução.
+- `docs/especificacoes/`: as 14 especificações dos módulos.
+- `avaliacao/`: a bateria oficial de testes e as pastas que ficaram lacradas durante o experimento (pedidos de alteração, implementações de referência e mutantes).
+- `coleta/`: os programas e os registros do desenho final, descritos em `coleta/README.md`.
+- `dados/desvios.md`: as mudanças no protocolo, com data, motivo e impacto. `dados/participante.md`: a ficha do participante.
+- Ramos `ia/<módulo>`: o código feito pelo agente em cada tarefa. Ramo `jogo-completo`: o jogo com os módulos juntos, para jogar no navegador em https://ga6rielcorrea.github.io/tcc-ia-arena/ ou aqui (`git switch jogo-completo` e `npm run jogo`).
 
 ## Como rodar
 

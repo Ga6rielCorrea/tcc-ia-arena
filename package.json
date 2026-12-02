@@ -2,7 +2,7 @@
   "name": "arena",
   "private": true,
   "type": "module",
-  "description": "Arena 2D em HTML, CSS e JavaScript puro, sem motor de jogo",
+  "description": "Arena 2D e instrumentacao do experimento do TCC sobre IA generativa no desenvolvimento de jogos",
   "engines": {
     "node": ">=22"
   },

@@ -40,14 +40,6 @@ test('o CLAUDE.md é neutro: não fala do experimento nem da bateria', () => {
   for (const termo of ['experimento', 'bateria', 'avaliacao', 'avaliação', 'sorteio', 'tcc']) assert.ok(!texto.includes(termo), termo);
 });
 
-test('o README e a descrição do package.json, que o agente pode ler, também são neutros', () => {
-  const textos = { 'README.md': ler('README.md'), 'descrição do package.json': JSON.parse(ler('package.json')).description };
-  for (const [nome, conteudo] of Object.entries(textos)) {
-    const texto = conteudo.toLowerCase();
-    for (const termo of ['experimento', 'bateria', 'avaliacao', 'avaliação', 'sorteio', 'tcc']) assert.ok(!texto.includes(termo), `${nome}: ${termo}`);
-  }
-});
-
 test('o agente não recebe o retrato do git nem lê a pasta de trabalho dos planos', () => {
   const config = JSON.parse(ler('.claude/settings.json'));
   assert.equal(config.includeGitInstructions, false);
