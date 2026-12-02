@@ -1,0 +1,19 @@
+[
+  { "requisito": "R1", "arquivo": "moeda.js", "trocar": "const PONTOS_POR_MOEDA = 10;", "por": "const PONTOS_POR_MOEDA = 5;" },
+  { "requisito": "R1", "arquivo": "moeda.js", "trocar": "mundo.jogador.ganharPontos(mundo, PONTOS_POR_MOEDA);", "por": "mundo.jogador.pontos += PONTOS_POR_MOEDA;" },
+  { "requisito": "R1", "arquivo": "moeda.js", "trocar": "if (retangulosSeTocam(moeda, mundo.jogador)) pegar(moeda, mundo, estado);", "por": "if (retangulosSeTocam({ x: moeda.x + RAIO, y: moeda.y + RAIO, largura: 1, altura: 1 }, mundo.jogador)) pegar(moeda, mundo, estado);" },
+  { "requisito": "R2", "arquivo": "moeda.js", "trocar": "const ponto = mundo.aleatorio.escolher(outros);", "por": "const ponto = mundo.aleatorio.escolher(mundo.sala.pontos('i'));" },
+  { "requisito": "R2", "arquivo": "moeda.js", "trocar": "const ponto = mundo.aleatorio.escolher(outros);", "por": "const ponto = outros[Math.floor(Math.random() * outros.length)];" },
+  { "requisito": "R2", "arquivo": "moeda.js", "trocar": "  moeda.x = ponto.x + FOLGA;\n  moeda.y = ponto.y + FOLGA;", "por": "  moeda.x = ponto.x;\n  moeda.y = ponto.y;" },
+  { "requisito": "R2", "arquivo": "moeda.js", "trocar": "mudarDeLugar(moeda, mundo);", "por": "" },
+  { "requisito": "R2", "arquivo": "moeda.js", "trocar": "  moeda.x = ponto.x + FOLGA;\n  moeda.y = ponto.y + FOLGA;", "por": "  mundo.removerEntidade(moeda);\n  mundo.adicionarEntidade(criarMoeda(ponto.x + FOLGA, ponto.y + FOLGA));" },
+  { "requisito": "R3", "arquivo": "moeda.js", "trocar": "const ponto = mundo.aleatorio.escolher(mundo.sala.pontos('i'));", "por": "const ponto = mundo.sala.pontos('i')[0];" },
+  { "requisito": "R3", "arquivo": "moeda.js", "trocar": "if (ponto) mundo.adicionarEntidade(criarMoeda(ponto.x + FOLGA, ponto.y + FOLGA));", "por": "if (ponto) mundo.adicionarEntidade(criarMoeda(ponto.x, ponto.y));" },
+  { "requisito": "R3", "arquivo": "moeda.js", "trocar": "jogo.aoNovaPartida.push(({ mundo }) => {", "por": "let instalada = false;\n  jogo.aoNovaPartida.push(({ mundo }) => {\n    if (instalada) return;\n    instalada = true;" },
+  { "requisito": "R4", "arquivo": "moeda.js", "trocar": "const MOEDAS_POR_BONUS = 5;", "por": "const MOEDAS_POR_BONUS = 4;" },
+  { "requisito": "R4", "arquivo": "moeda.js", "trocar": "if (estado.pegas % MOEDAS_POR_BONUS === 0) {", "por": "if (estado.pegas === MOEDAS_POR_BONUS) {" },
+  { "requisito": "R4", "arquivo": "moeda.js", "trocar": "mundo.jogador.ganharPontos(mundo, PONTOS_DO_BONUS);", "por": "mundo.jogador.ganharPontos(mundo, PONTOS_POR_MOEDA);" },
+  { "requisito": "R4", "arquivo": "moeda.js", "trocar": "mundo.mostrarAviso(`Bônus +${PONTOS_DO_BONUS}`, 2);", "por": "" },
+  { "requisito": "R4", "arquivo": "moeda.js", "trocar": "mundo.mostrarAviso(`Bônus +${PONTOS_DO_BONUS}`, 2);", "por": "mundo.mostrarAviso(`Bônus +${PONTOS_DO_BONUS}`, 1);" },
+  { "requisito": "R4", "arquivo": "moeda.js", "trocar": "estado = { pegas: 0, dica: DURACAO_DA_DICA, brilhos: [] };", "por": "estado = estados.ultimo ?? (estados.ultimo = { pegas: 0, dica: DURACAO_DA_DICA, brilhos: [] });" }
+]

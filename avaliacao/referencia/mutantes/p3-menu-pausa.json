@@ -1,0 +1,17 @@
+[
+  { "requisito": "R1", "arquivo": "menu-pausa.js", "trocar": "retangulo(ctx, { x: 0, y: 0, largura, altura }, CORES.painel);", "por": "retangulo(ctx, { x: 0, y: 0, largura, altura }, CORES.fundo);", "visual": "V1" },
+  { "requisito": "R1", "arquivo": "menu-pausa.js", "trocar": "let selecionada = 0;", "por": "let selecionada = 1;" },
+  { "requisito": "R1", "arquivo": "menu-pausa.js", "trocar": "marcado ? `> ${conteudo}` : conteudo", "por": "marcado ? `>${conteudo}` : conteudo" },
+  { "requisito": "R2", "arquivo": "menu-pausa.js", "trocar": "return (indice + 1) % total;", "por": "return Math.min(indice + 1, total - 1);" },
+  { "requisito": "R2", "arquivo": "menu-pausa.js", "trocar": "return (indice + total - 1) % total;", "por": "return Math.max(indice - 1, 0);" },
+  { "requisito": "R2", "arquivo": "menu-pausa.js", "trocar": "foiPressionadaAlguma(teclado, TECLAS.cima)", "por": "foiPressionadaAlguma(teclado, ['ArrowUp'])" },
+  { "requisito": "R3", "arquivo": "menu-pausa.js", "trocar": "jogo.cenas.desempilhar();", "por": "jogo.voltarAoInicio();" },
+  { "requisito": "R3", "arquivo": "menu-pausa.js", "trocar": "executar: (jogo) => jogo.cenas.desempilhar() }", "por": "executar: (jogo) => jogo.cenas.desempilhar(), pedeConfirmacao: true }" },
+  { "requisito": "R3", "arquivo": "menu-pausa.js", "trocar": "TECLAS.confirmar)) return;\n    const opcao", "por": "['Enter'])) return;\n    const opcao" },
+  { "requisito": "R4", "arquivo": "menu-pausa.js", "trocar": "executar: (jogo) => jogo.novaPartida(), pedeConfirmacao: true }", "por": "executar: (jogo) => jogo.novaPartida() }" },
+  { "requisito": "R4", "arquivo": "menu-pausa.js", "trocar": "confirmando = true;\n    resposta = 0;", "por": "confirmando = true;\n    resposta = SIM;" },
+  { "requisito": "R4", "arquivo": "menu-pausa.js", "trocar": "if (resposta === SIM)", "por": "if (resposta !== SIM)" },
+  { "requisito": "R4", "arquivo": "menu-pausa.js", "trocar": "confirmando = false;\n      return;", "por": "jogo.cenas.desempilhar();\n      return;" },
+  { "requisito": "R4", "arquivo": "menu-pausa.js", "trocar": "else confirmando = false;", "por": "else { confirmando = false; selecionada = 0; }" },
+  { "requisito": "R4", "arquivo": "menu-pausa.js", "trocar": "jogo.voltarAoInicio()", "por": "jogo.novaPartida()" }
+]

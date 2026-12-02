@@ -1,0 +1,17 @@
+{
+  "automaticos": [
+    "R1.1 - encostar na moeda dá 10 pontos ao jogador, mesmo encostando só na beirada dela",
+    "R1.2 - sem encostar, a moeda não dá pontos",
+    "R2.1 - depois da coleta, a moeda vai para o centro do ponto i escolhido por mundo.aleatorio.escolher entre os outros pontos, e continua no mundo",
+    "R2.2 - em 10 coletas seguidas, a moeda nunca fica no mesmo ponto e continua sendo uma só",
+    "R3.1 - cada partida nova tem exatamente uma moeda",
+    "R3.2 - a moeda da partida começa no centro do ponto i escolhido por mundo.aleatorio.escolher, com 12 × 12 px e coletável",
+    "R4.1 - a quinta moeda dá 50 pontos a mais e o aviso \"Bônus +50\" por 2 s",
+    "R4.2 - quatro moedas não dão bônus, e dez moedas dão dois bônus",
+    "A1 - mais de 4 s depois da moeda anterior, a contagem do bônus recomeça, e a moeda conta como a primeira de uma nova sequência",
+    "A2 - cada espera de mais de 4 s recomeça a sequência, e com 3,8 s entre uma moeda e a seguinte a sequência continua até o bônus na quinta moeda dela"
+  ],
+  "visuais": [
+    "V1 - Com uma espera de mais de 4 segundos entre uma moeda e a seguinte, a contagem recomeça, e o aviso \"Bônus +50\" só aparece depois de cinco moedas pegas sem essas esperas."
+  ]
+}

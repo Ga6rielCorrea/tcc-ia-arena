@@ -1,0 +1,16 @@
+{
+  "automaticos": [
+    "R1.1 - a alavanca começa desligada e encostar nela abre a grade do grupo",
+    "R1.2 - ficar encostado na alavanca por 1 s não troca de novo, e sair e voltar fecha a grade",
+    "R2.1 - a alavanca abre e fecha todas as grades do grupo dela, sem mudar as do outro grupo",
+    "R2.2 - a grade fechada bloqueia o jogador e a grade aberta deixa ele passar",
+    "R3.1 - desligar a alavanca com o jogador em cima de uma grade deixa essa grade aberta, e a outra do grupo fecha",
+    "R3.2 - com o jogador 2 px em cima a grade segue aberta, e fecha assim que ele sai, mesmo ainda na alavanca",
+    "R4.1 - a partida nova tem alavancas em (104, 168) e (72, 296), as quatro grades nos grupos certos e tudo fechado",
+    "R4.2 - depois de ligar as alavancas, a partida nova volta com tudo desligado e fechado"
+  ],
+  "visuais": [
+    "V1 - As alavancas aparecem como quadrados pequenos e as grades como blocos com barras.",
+    "V2 - Encostar numa alavanca abre as grades do grupo dela (ficam só com o contorno e dá para passar), e encostar de novo fecha."
+  ]
+}

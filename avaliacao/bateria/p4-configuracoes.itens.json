@@ -1,0 +1,16 @@
+{
+  "automaticos": [
+    "R1.1 - sem nada gravado vale o padrão, e uma configuração válida gravada volta igual",
+    "R1.2 - cada campo ausente ou inválido volta ao seu padrão, e conteúdo que não é objeto vale tudo padrão",
+    "R2.1 - a vida da partida segue a dificuldade gravada: fácil 5, difícil 2 e, sem nada gravado, 3",
+    "R2.2 - mudar a dificuldade gravada entre uma partida e outra muda a vida da partida seguinte",
+    "R3.1 - a tela mostra \"Configurações\" e os valores gravados, com \"> \" na primeira linha",
+    "R3.2 - as setas mudam os valores dentro dos limites e gravam na hora, as linhas dão a volta, e Esc chama aoVoltar",
+    "R4.1 - com FPS ligado, \"FPS: 0\" no quadro 30, \"FPS: 25\" no 66 e \"FPS: 12\" no 126, em (600, 400) à direita; desligado, nada de FPS",
+    "R4.2 - instalar acrescenta a opção \"Configurações\" ao menu sem tirar as outras, e escolher empilha a tela, que volta com Esc"
+  ],
+  "visuais": [
+    "V1 - Na tela inicial aparece a opção \"Configurações\", que abre a tela com os três valores e a linha selecionada destacada.",
+    "V2 - Mudar a dificuldade e recarregar a página mantém a escolha; com \"Exibir FPS: Sim\", a partida mostra o contador no lado direito, perto do canto de baixo."
+  ]
+}

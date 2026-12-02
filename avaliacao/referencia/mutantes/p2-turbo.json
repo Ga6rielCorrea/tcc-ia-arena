@@ -1,0 +1,17 @@
+[
+  { "requisito": "R1", "arquivo": "turbo.js", "trocar": "mundo.removerEntidade(turbo);", "por": "" },
+  { "requisito": "R1", "arquivo": "turbo.js", "trocar": "if (!retangulosSeTocam(turbo, mundo.jogador)) return;", "por": "if (retangulosSeTocam(turbo, mundo.jogador)) return;" },
+  { "requisito": "R2", "arquivo": "turbo.js", "trocar": "estado.ate = mundo.tempoDeSala + DURACAO;", "por": "estado.ate = null;" },
+  { "requisito": "R2", "arquivo": "turbo.js", "trocar": "const FATOR = 1.6;", "por": "const FATOR = 1.5;" },
+  { "requisito": "R3", "arquivo": "turbo.js", "trocar": "mundo.modificadoresDeVelocidade.push(() => (ativo(estado, mundo) ? FATOR : 1));", "por": "mundo.modificadoresDeVelocidade.push(() => FATOR);" },
+  { "requisito": "R3", "arquivo": "turbo.js", "trocar": "mundo.modificadoresDeVelocidade.push(() => (ativo(estado, mundo) ? FATOR : 1));", "por": "mundo.modificadoresDeVelocidade.push(() => (ativo(estado, mundo) ? FATOR : 0));" },
+  { "requisito": "R3", "arquivo": "turbo.js", "trocar": "const DURACAO = 5;", "por": "const DURACAO = 4;" },
+  { "requisito": "R3", "arquivo": "turbo.js", "trocar": "return tempoRestante(estado, mundo) > QUASE_ZERO;", "por": "return estado.ate !== null;" },
+  { "requisito": "R3", "arquivo": "turbo.js", "trocar": "estado.ate = mundo.tempoDeSala + DURACAO;", "por": "estado.ate ??= mundo.tempoDeSala + DURACAO;" },
+  { "requisito": "R3", "arquivo": "turbo.js", "trocar": "estado.ate = mundo.tempoDeSala + DURACAO;", "por": "estado.ate = Math.max(estado.ate ?? 0, mundo.tempoDeSala) + DURACAO;" },
+  { "requisito": "R3", "arquivo": "turbo.js", "trocar": "estado.ate = mundo.tempoDeSala + DURACAO;", "por": "if (ativo(estado, mundo)) mundo.modificadoresDeVelocidade.push(() => (ativo(estado, mundo) ? FATOR : 1));\n      estado.ate = mundo.tempoDeSala + DURACAO;" },
+  { "requisito": "R4", "arquivo": "turbo.js", "trocar": "const INDICE_DO_PONTO = 4;", "por": "const INDICE_DO_PONTO = 5;" },
+  { "requisito": "R4", "arquivo": "turbo.js", "trocar": "if (ponto) mundo.adicionarEntidade(criarTurbo(ponto.x + FOLGA, ponto.y + FOLGA));", "por": "if (ponto) mundo.adicionarEntidade(criarTurbo(ponto.x + 10, ponto.y + 10));" },
+  { "requisito": "R4", "arquivo": "turbo.js", "trocar": "estado = { ate: null, dica: DURACAO_DA_DICA, efeitos: [] };", "por": "estado = estados.ultimo ?? (estados.ultimo = { ate: null, dica: DURACAO_DA_DICA, efeitos: [] });" },
+  { "requisito": "R4", "arquivo": "turbo.js", "trocar": "jogo.aoNovaPartida.push(({ mundo }) => {", "por": "let instalada = false;\n  jogo.aoNovaPartida.push(({ mundo }) => {\n    if (instalada) return;\n    instalada = true;" }
+]

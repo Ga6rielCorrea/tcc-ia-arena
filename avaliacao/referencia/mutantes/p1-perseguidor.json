@@ -1,0 +1,16 @@
+[
+  { "requisito": "R1", "arquivo": "perseguidor.js", "trocar": "const ALCANCE = 160;", "por": "const ALCANCE = 120;" },
+  { "requisito": "R1", "arquivo": "perseguidor.js", "trocar": "const VELOCIDADE = 70;", "por": "const VELOCIDADE = 80;" },
+  { "requisito": "R1", "arquivo": "perseguidor.js", "trocar": "andarAte(perseguidor, alvoNoJogador, passo, mundo.sala.paredes);", "por": "andarAte(perseguidor, alvoNoJogador, passo, []);" },
+  { "requisito": "R1", "arquivo": "perseguidor.js", "trocar": "- TAMANHO / 2,\n        y: jogador.y + jogador.altura / 2 - TAMANHO / 2,", "por": ",\n        y: jogador.y + jogador.altura / 2," },
+  { "requisito": "R2", "arquivo": "perseguidor.js", "trocar": "andarAte(perseguidor, origem, passo, mundo.sala.paredes);", "por": "" },
+  { "requisito": "R2", "arquivo": "perseguidor.js", "trocar": "andarAte(perseguidor, origem, passo, mundo.sala.paredes);", "por": "andarAte(perseguidor, origem, passo * 2, mundo.sala.paredes);" },
+  { "requisito": "R2", "arquivo": "perseguidor.js", "trocar": "andarAte(perseguidor, origem, passo, mundo.sala.paredes);", "por": "andarAte(perseguidor, origem, passo, []);" },
+  { "requisito": "R2", "arquivo": "perseguidor.js", "trocar": "andarAte(perseguidor, origem, passo, mundo.sala.paredes);", "por": "const falta = distancia(perseguidor, origem);\n        if (falta > 0) {\n          const r = moverComColisao(perseguidor, ((origem.x - perseguidor.x) / falta) * passo, ((origem.y - perseguidor.y) / falta) * passo, mundo.sala.paredes);\n          perseguidor.x = r.x;\n          perseguidor.y = r.y;\n        }" },
+  { "requisito": "R3", "arquivo": "perseguidor.js", "trocar": "jogador.receberDano(mundo, 1, perseguidor)", "por": "jogador.receberDano(mundo, 1)" },
+  { "requisito": "R3", "arquivo": "perseguidor.js", "trocar": "jogador.receberDano(mundo, 1, perseguidor)", "por": "jogador.receberDano(mundo, 2, perseguidor)" },
+  { "requisito": "R3", "arquivo": "perseguidor.js", "trocar": "jogador.receberDano(mundo, 1, perseguidor) > 0", "por": "(jogador.vida -= 1) >= 0" },
+  { "requisito": "R4", "arquivo": "perseguidor.js", "trocar": "const ORIGENS = [{ x: 516, y: 132 }, { x: 100, y: 420 }];", "por": "const ORIGENS = [{ x: 132, y: 516 }, { x: 100, y: 420 }];" },
+  { "requisito": "R4", "arquivo": "perseguidor.js", "trocar": "for (const origem of ORIGENS) mundo.adicionarEntidade(criarPerseguidor(origem.x, origem.y));", "por": "mundo.adicionarEntidade(criarPerseguidor(ORIGENS[0].x, ORIGENS[0].y));" },
+  { "requisito": "R4", "arquivo": "perseguidor.js", "trocar": "jogo.aoNovaPartida.push(({ mundo }) => {", "por": "let instalada = false;\n  jogo.aoNovaPartida.push(({ mundo }) => {\n    if (instalada) return;\n    instalada = true;" }
+]

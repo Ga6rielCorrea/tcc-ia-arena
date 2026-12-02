@@ -1,0 +1,140 @@
+[
+  {
+    "requisito": "R1",
+    "arquivo": "painel-tempo.js",
+    "trocar": "return String(numero).padStart(2, '0');",
+    "por": "return String(numero);"
+  },
+  {
+    "requisito": "R1",
+    "arquivo": "painel-tempo.js",
+    "trocar": "doisDigitos(segundos % 60)",
+    "por": "doisDigitos(segundos)"
+  },
+  {
+    "requisito": "R1",
+    "arquivo": "painel-tempo.js",
+    "trocar": "const segundos = Math.floor(tempoDeSala + FOLGA);",
+    "por": "const segundos = Math.round(tempoDeSala);"
+  },
+  {
+    "requisito": "R1",
+    "arquivo": "painel-tempo.js",
+    "trocar": "doisDigitos(Math.floor(segundos / 60))",
+    "por": "doisDigitos(Math.round(segundos / 60))"
+  },
+  {
+    "requisito": "R1",
+    "arquivo": "painel-tempo.js",
+    "trocar": "if (segundos < INICIO_DO_ALERTA) texto(ctx, conteudo, 8, 458);",
+    "por": "if (segundos < INICIO_DO_ALERTA) texto(ctx, conteudo, 8, 8);"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "painel-tempo.js",
+    "trocar": "return mundo.entidades.filter((entidade) => entidade.coletavel === true).length;",
+    "por": "return mundo.entidades.length;"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "painel-tempo.js",
+    "trocar": "texto(ctx, `Itens: ${contarItens(mundo)}`, 632, 458, { alinhamento: 'right' });",
+    "por": "texto(ctx, `Itens: ${contarItens(mundo)}`, 632, 458);"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "painel-tempo.js",
+    "trocar": "texto(ctx, `Itens: ${contarItens(mundo)}`, 632, 458, { alinhamento: 'right' });",
+    "por": "texto(ctx, `Itens: ${contarItens(mundo)}`, 632, 8, { alinhamento: 'right' });"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "painel-tempo.js",
+    "trocar": "texto(ctx, `Itens: ${contarItens(mundo)}`, 632, 458, { alinhamento: 'right' });",
+    "por": "texto(ctx, `Itens restantes: ${contarItens(mundo)}`, 632, 458, { alinhamento: 'right' });"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "painel-tempo.js",
+    "trocar": "return numero > 0 ? `+${numero}` : String(numero);",
+    "por": "return String(numero);"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "painel-tempo.js",
+    "trocar": "itens !== itensAnteriores",
+    "por": "itens < itensAnteriores"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "painel-tempo.js",
+    "trocar": "mudanca.mostrar(itens - itensAnteriores)",
+    "por": "mudanca.mostrar(itensAnteriores - itens)"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "painel-tempo.js",
+    "trocar": "let itensAnteriores = null;",
+    "por": "let itensAnteriores = 0;"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "painel-tempo.js",
+    "trocar": "const DURACAO_DA_VARIACAO = 1;",
+    "por": "const DURACAO_DA_VARIACAO = 2;"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "painel-tempo.js",
+    "trocar": "restante = DURACAO_DA_VARIACAO;",
+    "por": "restante = restante > 0 ? restante : DURACAO_DA_VARIACAO;"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "painel-tempo.js",
+    "trocar": "valor = novoValor;",
+    "por": "valor += novoValor;"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "painel-tempo.js",
+    "trocar": "comSinal(mudanca.valor), 600, 432,",
+    "por": "comSinal(mudanca.valor), 632, 436,"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "painel-tempo.js",
+    "trocar": "if (segundos < INICIO_DO_ALERTA)",
+    "por": "if (segundos <= INICIO_DO_ALERTA)"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "painel-tempo.js",
+    "trocar": "Math.floor(tempoDeSala / 0.25) % 2 === 0",
+    "por": "Math.floor(tempoDeSala / 0.25) % 2 === 1"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "painel-tempo.js",
+    "trocar": "Math.floor(tempoDeSala / 0.25)",
+    "por": "Math.floor(tempoDeSala / 0.5)"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "painel-tempo.js",
+    "trocar": "else if (Math.floor(tempoDeSala / 0.25) % 2 === 0) texto(ctx, conteudo, 8, 458, { cor: COR_DE_ALERTA });",
+    "por": "else texto(ctx, conteudo, 8, 458, { cor: COR_DE_ALERTA });"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "painel-tempo.js",
+    "trocar": "texto(ctx, conteudo, 8, 458, { cor: COR_DE_ALERTA });",
+    "por": "texto(ctx, conteudo, 8, 458, { cor: CORES.destaque });"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "painel-tempo.js",
+    "trocar": "if (segundos < INICIO_DO_ALERTA) texto(ctx, conteudo, 8, 458);",
+    "por": "if (segundos < INICIO_DO_ALERTA && Math.floor(tempoDeSala / 0.25) % 2 === 0) texto(ctx, conteudo, 8, 458);"
+  }
+]

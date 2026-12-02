@@ -1,0 +1,16 @@
+{
+  "automaticos": [
+    "R1.1 - o menu desenha \"Pausa\" e \"Continuar\", \"Reiniciar sala\" e \"Sair para o menu\", nessa ordem, com \"> Continuar\"",
+    "R1.2 - instalado, Esc na partida abre o menu por cima sem o mundo andar, e cada abertura começa em \"Continuar\"",
+    "R2.1 - seta para baixo e S descem uma opção, seta para cima e W sobem uma",
+    "R2.2 - para cima na primeira opção vai para a última, e para baixo na última volta à primeira",
+    "R3.1 - Enter ou Espaço em \"Continuar\" fecham o menu, e a mesma partida segue de onde parou",
+    "R3.2 - Esc fecha o menu mesmo com \"Reiniciar sala\" ou \"Sair para o menu\" selecionada, e a partida segue",
+    "R4.1 - \"Reiniciar sala\" pergunta \"Tem certeza?\" começando em \"Não\", e \"Sim\" começa uma partida nova",
+    "R4.2 - em \"Sair para o menu\", \"Não\" e Esc voltam às opções na mesma opção, e \"Sim\" volta ao início"
+  ],
+  "visuais": [
+    "V1 - Esc na partida abre o menu de pausa por cima da partida, que continua visível e mais escura atrás.",
+    "V2 - Escolher \"Sair para o menu\" e depois \"Sim\" volta para a tela inicial do jogo."
+  ]
+}

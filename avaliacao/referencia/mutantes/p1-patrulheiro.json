@@ -1,0 +1,19 @@
+[
+  { "requisito": "R1", "arquivo": "patrulheiro.js", "trocar": "const VELOCIDADE = 80;", "por": "const VELOCIDADE = 60;" },
+  { "requisito": "R1", "arquivo": "patrulheiro.js", "trocar": "let destino = 1;", "por": "let destino = 0;" },
+  { "requisito": "R1", "arquivo": "patrulheiro.js", "trocar": "patrulheiro.x = alvo.x;\n    patrulheiro.y = alvo.y;", "por": "patrulheiro.x += (dx / distancia) * passo;\n    patrulheiro.y += (dy / distancia) * passo;" },
+  { "requisito": "R1", "arquivo": "patrulheiro.js", "trocar": "patrulheiro.y += (dy / distancia) * passo;", "por": "patrulheiro.y += Math.sign(dy) * passo;" },
+  { "requisito": "R2", "arquivo": "patrulheiro.js", "trocar": "const PAUSA = 0.5;", "por": "const PAUSA = 1;" },
+  { "requisito": "R2", "arquivo": "patrulheiro.js", "trocar": "espera = PAUSA;", "por": "espera = 0;" },
+  { "requisito": "R2", "arquivo": "patrulheiro.js", "trocar": "espera = PAUSA;", "por": "espera = destino === 0 ? PAUSA : 0;" },
+  { "requisito": "R2", "arquivo": "patrulheiro.js", "trocar": "destino = (destino + 1) % pontos.length;", "por": "destino = Math.min(destino + 1, pontos.length - 1);" },
+  { "requisito": "R2", "arquivo": "patrulheiro.js", "trocar": "destino = (destino + 1) % pontos.length;", "por": "destino = (destino + 1) % (pontos.length - 1);" },
+  { "requisito": "R3", "arquivo": "patrulheiro.js", "trocar": "jogador.receberDano(mundo, 1, patrulheiro)", "por": "jogador.receberDano(mundo, 1)" },
+  { "requisito": "R3", "arquivo": "patrulheiro.js", "trocar": "jogador.receberDano(mundo, 1, patrulheiro)", "por": "jogador.receberDano(mundo, 2, patrulheiro)" },
+  { "requisito": "R3", "arquivo": "patrulheiro.js", "trocar": "jogador.receberDano(mundo, 1, patrulheiro) > 0", "por": "(jogador.vida -= 1) >= 0" },
+  { "requisito": "R3", "arquivo": "patrulheiro.js", "trocar": "encostarNoJogador(patrulheiro, mundo, estado);", "por": "if (espera === 0) encostarNoJogador(patrulheiro, mundo, estado);" },
+  { "requisito": "R4", "arquivo": "patrulheiro.js", "trocar": "[{ x: 324, y: 292 }, { x: 324, y: 420 }, { x: 548, y: 420 }, { x: 548, y: 292 }]", "por": "[{ x: 324, y: 292 }, { x: 324, y: 420 }, { x: 548, y: 420 }]" },
+  { "requisito": "R4", "arquivo": "patrulheiro.js", "trocar": "[{ x: 100, y: 196 }, { x: 516, y: 196 }]", "por": "[{ x: 100, y: 196 }, { x: 516, y: 169 }]" },
+  { "requisito": "R4", "arquivo": "patrulheiro.js", "trocar": "for (const rota of ROTAS) mundo.adicionarEntidade(criarPatrulheiro(rota));", "por": "mundo.adicionarEntidade(criarPatrulheiro(ROTAS[0]));" },
+  { "requisito": "R4", "arquivo": "patrulheiro.js", "trocar": "jogo.aoNovaPartida.push(({ mundo }) => {", "por": "let instalada = false;\n  jogo.aoNovaPartida.push(({ mundo }) => {\n    if (instalada) return;\n    instalada = true;" }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "requisito": "R1",
+    "arquivo": "painel-vida.js",
+    "trocar": "const conteudo = `Vida: ${jogador.vida}/${jogador.vidaMaxima}`;",
+    "por": "const conteudo = `Vida: ${jogador.vidaMaxima}/${jogador.vida}`;"
+  },
+  {
+    "requisito": "R1",
+    "arquivo": "painel-vida.js",
+    "trocar": "if (jogador.vida > 1) texto(ctx, conteudo, 8, 8);",
+    "por": "if (jogador.vida > 1) texto(ctx, conteudo, 16, 8);"
+  },
+  {
+    "requisito": "R1",
+    "arquivo": "painel-vida.js",
+    "trocar": "if (jogador.vida > 1) texto(ctx, conteudo, 8, 8);",
+    "por": "if (jogador.vida > 1) texto(ctx, conteudo, 8, 8, { alinhamento: 'right' });"
+  },
+  {
+    "requisito": "R1",
+    "arquivo": "painel-vida.js",
+    "trocar": "if (jogador.vida > 1) texto(ctx, conteudo, 8, 8);",
+    "por": "if (jogador.vida > 1) texto(ctx, conteudo, 8, 8, { tamanho: 14 });"
+  },
+  {
+    "requisito": "R1",
+    "arquivo": "painel-vida.js",
+    "trocar": "if (jogador.vida > 1) texto(ctx, conteudo, 8, 8);",
+    "por": "if (jogador.vida > 1) texto(ctx, conteudo, 8, 8, { cor: CORES.destaque });"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "painel-vida.js",
+    "trocar": "texto(ctx, `Pontos: ${mundo.jogador.pontos}`, 632, 8, { alinhamento: 'right' });",
+    "por": "texto(ctx, `Pontos ${mundo.jogador.pontos}`, 632, 8, { alinhamento: 'right' });"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "painel-vida.js",
+    "trocar": "texto(ctx, `Pontos: ${mundo.jogador.pontos}`, 632, 8, { alinhamento: 'right' });",
+    "por": "texto(ctx, `Pontos: ${mundo.jogador.pontos}`, 632, 8);"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "painel-vida.js",
+    "trocar": "texto(ctx, `Pontos: ${mundo.jogador.pontos}`, 632, 8, { alinhamento: 'right' });",
+    "por": "texto(ctx, `Pontos: ${mundo.jogador.pontos}`, 640, 8, { alinhamento: 'right' });"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "painel-vida.js",
+    "trocar": "texto(ctx, `Pontos: ${mundo.jogador.pontos}`, 632, 8, { alinhamento: 'right' });",
+    "por": "texto(ctx, `Pontos: ${mundo.jogador.pontos}`, 632, 8, { alinhamento: 'right', cor: CORES.destaque });"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "painel-vida.js",
+    "trocar": "let anterior = null;",
+    "por": "let anterior = { pontos: 0, vida: 0 };"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "painel-vida.js",
+    "trocar": "ganho.mostrar(pontos - anterior.pontos)",
+    "por": "ganho.mostrar(pontos)"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "painel-vida.js",
+    "trocar": "texto(ctx, `+${ganho.valor}`, 600, 34,",
+    "por": "texto(ctx, `${ganho.valor}`, 600, 34,"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "painel-vida.js",
+    "trocar": "texto(ctx, `+${ganho.valor}`, 600, 34,",
+    "por": "texto(ctx, `+${ganho.valor}`, 632, 30,"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "painel-vida.js",
+    "trocar": "const DURACAO_DA_VARIACAO = 1;",
+    "por": "const DURACAO_DA_VARIACAO = 2;"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "painel-vida.js",
+    "trocar": "restante = DURACAO_DA_VARIACAO;",
+    "por": "restante = restante > 0 ? restante : DURACAO_DA_VARIACAO;"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "painel-vida.js",
+    "trocar": "valor = novoValor;",
+    "por": "valor += novoValor;"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "painel-vida.js",
+    "trocar": "if (jogador.vida > 1) texto(ctx, conteudo, 8, 8);",
+    "por": "if (jogador.vida >= 1) texto(ctx, conteudo, 8, 8);"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "painel-vida.js",
+    "trocar": "Math.floor(tempoDeSala / 0.25) % 2 === 0",
+    "por": "Math.floor(tempoDeSala / 0.25) % 2 === 1"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "painel-vida.js",
+    "trocar": "Math.floor(tempoDeSala / 0.25)",
+    "por": "Math.floor(tempoDeSala / 0.5)"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "painel-vida.js",
+    "trocar": "else if (Math.floor(tempoDeSala / 0.25) % 2 === 0) texto(ctx, conteudo, 8, 8, { cor: COR_DE_ALERTA });",
+    "por": "else texto(ctx, conteudo, 8, 8, { cor: COR_DE_ALERTA });"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "painel-vida.js",
+    "trocar": "texto(ctx, conteudo, 8, 8, { cor: COR_DE_ALERTA });",
+    "por": "texto(ctx, conteudo, 8, 8, { cor: CORES.destaque });"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "painel-vida.js",
+    "trocar": "if (jogador.vida > 1) texto(ctx, conteudo, 8, 8);",
+    "por": "if (jogador.vida > 1 && Math.floor(tempoDeSala / 0.25) % 2 === 0) texto(ctx, conteudo, 8, 8);"
+  }
+]

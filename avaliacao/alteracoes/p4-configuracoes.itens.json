@@ -1,0 +1,18 @@
+{
+  "automaticos": [
+    "R1.1 - sem nada gravado vale o padrão, e uma configuração válida gravada volta igual",
+    "R1.2 - cada campo ausente ou inválido volta ao seu padrão, e conteúdo que não é objeto vale tudo padrão",
+    "R2.1 - a vida da partida segue a dificuldade gravada: fácil 5, difícil 2 e, sem nada gravado, 3",
+    "R2.2 - mudar a dificuldade gravada entre uma partida e outra muda a vida da partida seguinte",
+    "R3.1 - a tela mostra \"Configurações\" e os valores gravados, com \"> \" na primeira linha",
+    "R3.2 - as setas mudam os valores dentro dos limites e gravam na hora, as linhas dão a volta, e Esc chama aoVoltar",
+    "R4.1 - com FPS ligado, \"FPS: 0\" no quadro 30, \"FPS: 25\" no 66 e \"FPS: 12\" no 126, em (600, 400) à direita; desligado, nada de FPS",
+    "R4.2 - instalar acrescenta a opção \"Configurações\" ao menu sem tirar as outras, e escolher empilha a tela, que volta com Esc",
+    "A1 - Enter na linha do volume deixa o volume em 0, e Espaço volta ao volume de antes, gravando na hora",
+    "A2 - o volume de antes do mudo fica em \"volume-antes-do-mudo\" e vale depois de recarregar a página, e um valor estragado volta para 5",
+    "A3 - sem volume guardado o mudo volta para 5, cada mudo guarda o volume da hora, as setas não mudam o guardado, e Enter e Espaço nas outras linhas não fazem nada"
+  ],
+  "visuais": [
+    "V1 - Na tela de configurações, Enter na linha do volume mostra \"Volume: 0\", e Enter de novo volta ao volume de antes, mesmo depois de recarregar a página."
+  ]
+}

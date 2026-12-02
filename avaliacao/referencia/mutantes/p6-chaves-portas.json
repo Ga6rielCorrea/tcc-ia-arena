@@ -1,0 +1,110 @@
+[
+  {
+    "requisito": "R1",
+    "arquivo": "chaves-portas.js",
+    "trocar": "mundo.removerEntidade(chave);",
+    "por": "chave.coletavel = false;"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "chaves-portas.js",
+    "trocar": "chavesDoJogador(mundo).push(chave);",
+    "por": "chavesDoJogador(mundo);"
+  },
+  {
+    "requisito": "R1",
+    "arquivo": "chaves-portas.js",
+    "trocar": "if (!retangulosSeTocam(chave, mundo.jogador)) return;",
+    "por": "if (!encostaNaPorta(mundo.jogador, chave)) return;"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "chaves-portas.js",
+    "trocar": "const ALCANCE_DA_PORTA = 2;",
+    "por": "const ALCANCE_DA_PORTA = 0;"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "chaves-portas.js",
+    "trocar": "const ALCANCE_DA_PORTA = 2;",
+    "por": "const ALCANCE_DA_PORTA = 1;"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "chaves-portas.js",
+    "trocar": "largura: jogador.largura + 2 * ALCANCE_DA_PORTA,",
+    "por": "largura: jogador.largura + ALCANCE_DA_PORTA,"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "chaves-portas.js",
+    "trocar": "return indice < 0 ? null : chaves.splice(indice, 1)[0];",
+    "por": "return indice < 0 ? null : chaves[indice];"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "chaves-portas.js",
+    "trocar": "const indice = chaves.findIndex((chave) => chave.cor === cor);",
+    "por": "const indice = chaves.length - 1;"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "chaves-portas.js",
+    "trocar": "mundo.removerEntidade(porta);",
+    "por": "porta.solida = false;"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "chaves-portas.js",
+    "trocar": "} else if (comecouAEncostar) {",
+    "por": "} else {"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "chaves-portas.js",
+    "trocar": "`Precisa da chave ${porta.cor}`",
+    "por": "`Precisa da chave ${porta.cor}!`"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "chaves-portas.js",
+    "trocar": "mundo.mostrarAviso(`Precisa da chave ${porta.cor}`, DURACAO_DO_AVISO);",
+    "por": "mundo.mostrarAviso(`Precisa da chave ${porta.cor}`);"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "chaves-portas.js",
+    "trocar": "      const comecouAEncostar = !encostada;\n      encostada = encostaNaPorta(mundo.jogador, porta);\n      if (!encostada) return;",
+    "por": "      const comecouAEncostar = !encostada;\n      if (!encostaNaPorta(mundo.jogador, porta)) return;\n      encostada = true;"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "chaves-portas.js",
+    "trocar": "solida: true,",
+    "por": "solida: false,"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "chaves-portas.js",
+    "trocar": "criarChave(552, 72, 'vermelha')",
+    "por": "criarChave(72, 552, 'vermelha')"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "chaves-portas.js",
+    "trocar": "criarPorta(448, 320, 'azul')",
+    "por": "criarPorta(448, 320, 'vermelha')"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "chaves-portas.js",
+    "trocar": "mundo.adicionarEntidade(criarChave(72, 360, 'azul'));",
+    "por": "criarChave(72, 360, 'azul');"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "chaves-portas.js",
+    "trocar": "const chavesPorJogador = new WeakMap();\n\nfunction chavesDoJogador(mundo) {\n  if (!chavesPorJogador.has(mundo.jogador)) chavesPorJogador.set(mundo.jogador, []);\n  return chavesPorJogador.get(mundo.jogador);\n}",
+    "por": "const chavesGuardadas = [];\n\nfunction chavesDoJogador() {\n  return chavesGuardadas;\n}"
+  }
+]

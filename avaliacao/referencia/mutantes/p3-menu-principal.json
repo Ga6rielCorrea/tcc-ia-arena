@@ -1,0 +1,17 @@
+[
+  { "requisito": "R1", "arquivo": "menu-principal.js", "trocar": "marcada ? `> ${opcao.texto}` : opcao.texto", "por": "marcada ? `>${opcao.texto}` : opcao.texto" },
+  { "requisito": "R1", "arquivo": "menu-principal.js", "trocar": "let selecionada = 0;", "por": "let selecionada = 1;" },
+  { "requisito": "R1", "arquivo": "menu-principal.js", "trocar": "const marcada = i === selecionada;", "por": "const marcada = i !== selecionada;" },
+  { "requisito": "R2", "arquivo": "menu-principal.js", "trocar": "selecionada = (selecionada + 1) % opcoes.length", "por": "selecionada = Math.min(selecionada + 1, opcoes.length - 1)" },
+  { "requisito": "R2", "arquivo": "menu-principal.js", "trocar": "selecionada = (selecionada + opcoes.length - 1) % opcoes.length", "por": "selecionada = Math.max(selecionada - 1, 0)" },
+  { "requisito": "R2", "arquivo": "menu-principal.js", "trocar": "foiPressionadaAlguma(teclado, TECLAS.baixo)", "por": "foiPressionadaAlguma(teclado, ['ArrowDown'])" },
+  { "requisito": "R3", "arquivo": "menu-principal.js", "trocar": "escolher: (j) => j.novaPartida() }", "por": "escolher: (j) => j.novaPartida }" },
+  { "requisito": "R3", "arquivo": "menu-principal.js", "trocar": "j.cenas.empilhar(telaDeTexto(j, 'Instruções', INSTRUCOES))", "por": "j.cenas.trocar(telaDeTexto(j, 'Instruções', INSTRUCOES))" },
+  { "requisito": "R3", "arquivo": "menu-principal.js", "trocar": "'Esc: voltar ou pausar'", "por": "'Esc: voltar'" },
+  { "requisito": "R3", "arquivo": "menu-principal.js", "trocar": "foiPressionadaAlguma(teclado, TECLAS.confirmar)", "por": "foiPressionadaAlguma(teclado, ['Enter'])" },
+  { "requisito": "R3", "arquivo": "menu-principal.js", "trocar": "tipo: 'menu-principal',", "por": "tipo: 'menu-principal', aoDescobrir() { selecionada = 0; }," },
+  { "requisito": "R4", "arquivo": "menu-principal.js", "trocar": "typeof jogo.criarTelaRecordes === 'function'", "por": "typeof jogo.criarTelaRecorde === 'function'" },
+  { "requisito": "R4", "arquivo": "menu-principal.js", "trocar": "['Nenhum recorde ainda']", "por": "['Nenhum recorde']" },
+  { "requisito": "R4", "arquivo": "menu-principal.js", "trocar": "...opcoesExtras(jogo),", "por": "" },
+  { "requisito": "R4", "arquivo": "menu-principal.js", "trocar": "return jogo.criarTelaRecordes(jogo);", "por": "return jogo.criarTelaRecordes();" }
+]

@@ -1,0 +1,18 @@
+{
+  "automaticos": [
+    "R1.1 - lerRecordes devolve no máximo 5, do maior para o menor, com o mais antigo na frente no empate, e um recorde novo deixa gravados só os 5 melhores nessa ordem",
+    "R1.2 - conteúdo gravado que não é lista dá lista vazia, e itens inválidos são ignorados",
+    "R2.1 - perder com pontos que entram nos 5 melhores abre a tela de iniciais com \"Novo recorde!\", \"Pontos: 50\" e \"[A]AA\"",
+    "R2.2 - perder com 0 pontos ou empatando com o quinto recorde, ou terminar a partida sem derrota, deixa a tela padrão \"Fim de jogo\"",
+    "R3.1 - seta para cima e W avançam a letra, seta para baixo e S voltam, e a letra dá a volta entre A e Z",
+    "R3.2 - confirmar B, C e D grava BCD com 50 pontos e troca para a tabela com \"1. BCD 50\", e Enter volta ao início",
+    "R4.1 - a tabela mostra \"Recordes\" e uma linha \"1. ABC 120\" por recorde, ou \"Nenhum recorde ainda\"",
+    "R4.2 - Enter, Espaço e Esc chamam aoVoltar, e jogo.criarTelaRecordes abre a tabela por cima e volta desempilhando",
+    "A1 - depois de gravar BCD, a próxima tela de iniciais começa em \"[B]CD\", e confirmar sem mudar grava BCD de novo",
+    "A2 - as últimas iniciais ficam em \"ultimas-iniciais\" e valem depois de recarregar a página, e um valor estragado começa em \"[A]AA\"",
+    "A3 - sem últimas iniciais começa em \"[A]AA\", e depois valem as últimas gravadas, mesmo com menos pontos"
+  ],
+  "visuais": [
+    "V1 - Depois de gravar um recorde, perder de novo com pontos abre a tela de iniciais já com as letras gravadas da última vez, mesmo depois de recarregar a página."
+  ]
+}

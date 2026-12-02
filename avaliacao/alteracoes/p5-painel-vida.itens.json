@@ -1,0 +1,17 @@
+{
+  "automaticos": [
+    "R1.1 - aparece \"Vida: 3/3\" na partida nova, e o texto acompanha a vida e a vida máxima",
+    "R1.2 - a vida fica em x = 8, y = 8, alinhada à esquerda, com 16 px e em CORES.texto",
+    "R2.1 - aparece \"Pontos: 0\" e, depois de ganhar 120 pontos, \"Pontos: 120\"",
+    "R2.2 - os pontos ficam em x = 632, y = 8, alinhados à direita, com 16 px e em CORES.texto",
+    "R3.1 - a primeira atualização só guarda os pontos, e um ganho de 10 mostra \"+10\" por 1 s",
+    "R3.2 - um ganho novo dentro de 1 s troca para \"+50\" e recomeça o 1 s",
+    "R4.1 - com a vida em 1, o texto da vida pisca em #ff5c5c: aparece aos 0,1 s, some aos 0,4 s e volta aos 0,6 s",
+    "R4.2 - com a vida em 2, o texto da vida não pisca e fica em CORES.texto",
+    "A1 - a legenda aparece em x = 320, y = 8, centralizada, com 14 px e em CORES.apagado, nos 3 primeiros segundos da camada, e some de vez quando o jogador sai do lugar",
+    "A2 - com a vida em 1 a legenda não aparece, nem quando a vida cai para 1 no meio dos 3 s, e volta se a vida sair de 1 antes do fim deles"
+  ],
+  "visuais": [
+    "V1 - No começo da partida, com o jogador parado, aparece por 3 s no meio da faixa do alto a legenda \"Vida à esquerda, pontos à direita\", e ela some assim que o jogador anda."
+  ]
+}

@@ -1,0 +1,8 @@
+Pasta de avaliacao do experimento (fora do repositorio arena).
+
+bateria/      testes oficiais de cada modulo. O autor pode ler.
+alteracoes/   pedidos de alteracao e testes atualizados. LACRADA: nao abrir antes da tarefa de alteracao de cada modulo.
+referencia/   implementacoes de referencia, mutantes e revisoes. LACRADA ate o fim do experimento.
+
+Os selos SHA-256 das tres pastas ficam em dados/selos.txt do repositorio arena (ferramentas/selo.mjs).
+A pasta .git daqui e so copia de seguranca local: nao vai para o GitHub nem entra nos selos.

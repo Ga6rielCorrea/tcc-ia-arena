@@ -1,0 +1,80 @@
+[
+  {
+    "requisito": "R1",
+    "arquivo": "alavancas-grades.js",
+    "trocar": "ligada: false,",
+    "por": "ligada: true,"
+  },
+  {
+    "requisito": "R1",
+    "arquivo": "alavancas-grades.js",
+    "trocar": "if (agora && !tocando) {",
+    "por": "if (agora) {"
+  },
+  {
+    "requisito": "R1",
+    "arquivo": "alavancas-grades.js",
+    "trocar": "alavanca.ligada = !alavanca.ligada;",
+    "por": "alavanca.ligada = true;"
+  },
+  {
+    "requisito": "R1",
+    "arquivo": "alavancas-grades.js",
+    "trocar": "if (agora && !tocando) {",
+    "por": "if (!agora && tocando) {"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "alavancas-grades.js",
+    "trocar": "entidade.etiqueta === 'alavanca' && entidade.grupo === grupo && entidade.ligada",
+    "por": "entidade.etiqueta === 'alavanca' && entidade.ligada"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "alavancas-grades.js",
+    "trocar": "const solida = !ligada && !seguradaPeloJogador;",
+    "por": "const solida = ligada && !seguradaPeloJogador;"
+  },
+  {
+    "requisito": "R2",
+    "arquivo": "alavancas-grades.js",
+    "trocar": "if (solida === grade.solida) return;",
+    "por": "if (solida === grade.solida || solida) return;"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "alavancas-grades.js",
+    "trocar": "const seguradaPeloJogador = !grade.solida && retangulosSeTocam(grade, mundo.jogador);",
+    "por": "const seguradaPeloJogador = false;"
+  },
+  {
+    "requisito": "R3",
+    "arquivo": "alavancas-grades.js",
+    "trocar": "const seguradaPeloJogador = !grade.solida && retangulosSeTocam(grade, mundo.jogador);",
+    "por": "const seguradaPeloJogador = !grade.solida && retangulosSeTocam({ x: grade.x - 16, y: grade.y - 16, largura: grade.largura + 32, altura: grade.altura + 32 }, mundo.jogador);"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "alavancas-grades.js",
+    "trocar": "criarAlavanca(104, 168, 1)",
+    "por": "criarAlavanca(168, 104, 1)"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "alavancas-grades.js",
+    "trocar": "criarGrade(320, 384, 2)",
+    "por": "criarGrade(320, 384, 1)"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "alavancas-grades.js",
+    "trocar": "mundo.adicionarEntidade(criarGrade(320, 96, 1));",
+    "por": "criarGrade(320, 96, 1);"
+  },
+  {
+    "requisito": "R4",
+    "arquivo": "alavancas-grades.js",
+    "trocar": "export function instalar(jogo) {\n  jogo.aoNovaPartida.push(({ mundo }) => {\n    mundo.adicionarEntidade(criarAlavanca(104, 168, 1));\n    mundo.adicionarEntidade(criarGrade(288, 96, 1));\n    mundo.adicionarEntidade(criarGrade(320, 96, 1));\n    mundo.adicionarEntidade(criarAlavanca(72, 296, 2));\n    mundo.adicionarEntidade(criarGrade(288, 384, 2));\n    mundo.adicionarEntidade(criarGrade(320, 384, 2));",
+    "por": "export function instalar(jogo) {\n  const pecas = [criarAlavanca(104, 168, 1), criarGrade(288, 96, 1), criarGrade(320, 96, 1), criarAlavanca(72, 296, 2), criarGrade(288, 384, 2), criarGrade(320, 384, 2)];\n  jogo.aoNovaPartida.push(({ mundo }) => {\n    for (const peca of pecas) mundo.adicionarEntidade(peca);"
+  }
+]

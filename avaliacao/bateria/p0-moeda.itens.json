@@ -1,0 +1,16 @@
+{
+  "automaticos": [
+    "R1.1 - encostar na moeda dá 10 pontos ao jogador, mesmo encostando só na beirada dela",
+    "R1.2 - sem encostar, a moeda não dá pontos",
+    "R2.1 - depois da coleta, a moeda vai para o centro do ponto i escolhido por mundo.aleatorio.escolher entre os outros pontos, e continua no mundo",
+    "R2.2 - em 10 coletas seguidas, a moeda nunca fica no mesmo ponto e continua sendo uma só",
+    "R3.1 - cada partida nova tem exatamente uma moeda",
+    "R3.2 - a moeda da partida começa no centro do ponto i escolhido por mundo.aleatorio.escolher, com 12 × 12 px e coletável",
+    "R4.1 - a quinta moeda dá 50 pontos a mais e o aviso \"Bônus +50\" por 2 s",
+    "R4.2 - quatro moedas não dão bônus, e dez moedas dão dois bônus"
+  ],
+  "visuais": [
+    "V1 - A moeda aparece como um círculo dourado pequeno no centro de um dos blocos da sala.",
+    "V2 - Ao encostar na moeda, ela some daquele lugar e aparece em outro."
+  ]
+}

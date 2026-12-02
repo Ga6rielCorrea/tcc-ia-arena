@@ -1,0 +1,22 @@
+[
+  { "requisito": "R1", "arquivo": "recordes.js", "trocar": "const MAXIMO = 5;", "por": "const MAXIMO = 6;" },
+  { "requisito": "R1", "arquivo": "recordes.js", "trocar": "sort((a, b) => b.pontos - a.pontos)", "por": "sort((a, b) => a.pontos - b.pontos)" },
+  { "requisito": "R1", "arquivo": "recordes.js", "trocar": "[...recordes].sort(", "por": "[...recordes].reverse().sort(" },
+  { "requisito": "R1", "arquivo": "recordes.js", "trocar": "/^[A-Z]{3}$/", "por": "/^[A-Za-z]{3}$/" },
+  { "requisito": "R1", "arquivo": "recordes.js", "trocar": "armazenamento.gravar(CHAVE, melhores([...lerRecordes(armazenamento), recorde]));", "por": "armazenamento.gravar(CHAVE, [...lerRecordes(armazenamento), recorde]);" },
+  { "requisito": "R1", "arquivo": "recordes.js", "trocar": "if (!Array.isArray(gravado)) return [];", "por": "if (!Array.isArray(gravado)) return null;" },
+  { "requisito": "R2", "arquivo": "recordes.js", "trocar": "pontos > recordes[MAXIMO - 1].pontos", "por": "pontos >= recordes[MAXIMO - 1].pontos" },
+  { "requisito": "R2", "arquivo": "recordes.js", "trocar": "if (resultado !== 'derrota') return null;", "por": "" },
+  { "requisito": "R2", "arquivo": "recordes.js", "trocar": "tipo: 'iniciais',", "por": "tipo: 'inicial'," },
+  { "requisito": "R2", "arquivo": "recordes.js", "trocar": "recordes.length < MAXIMO", "por": "recordes.length <= MAXIMO" },
+  { "requisito": "R3", "arquivo": "recordes.js", "trocar": "letras[atual] = (letras[atual] + 1) % LETRAS.length;", "por": "letras[atual] = Math.min(letras[atual] + 1, LETRAS.length - 1);" },
+  { "requisito": "R3", "arquivo": "recordes.js", "trocar": "(letras[atual] + LETRAS.length - 1) % LETRAS.length", "por": "Math.max(letras[atual] - 1, 0)" },
+  { "requisito": "R3", "arquivo": "recordes.js", "trocar": "if (atual < letras.length) return;", "por": "if (atual < letras.length - 1) return;" },
+  { "requisito": "R3", "arquivo": "recordes.js", "trocar": "jogo.cenas.trocar(criarTelaRecordes(jogo, () => jogo.voltarAoInicio()));", "por": "jogo.cenas.empilhar(criarTelaRecordes(jogo, () => jogo.voltarAoInicio()));" },
+  { "requisito": "R3", "arquivo": "recordes.js", "trocar": "`[${letra}]`", "por": "`(${letra})`" },
+  { "requisito": "R3", "arquivo": "recordes.js", "trocar": "`Pontos: ${pontos}`", "por": "`Pontos ${pontos}`" },
+  { "requisito": "R4", "arquivo": "recordes.js", "trocar": "`${i + 1}. ${recorde.iniciais} ${recorde.pontos}`", "por": "`${i}. ${recorde.iniciais} ${recorde.pontos}`" },
+  { "requisito": "R4", "arquivo": "recordes.js", "trocar": "'Nenhum recorde ainda'", "por": "'Nenhum recorde'" },
+  { "requisito": "R4", "arquivo": "recordes.js", "trocar": "[...TECLAS.confirmar, ...TECLAS.voltar]", "por": "[...TECLAS.voltar, 'Enter']" },
+  { "requisito": "R4", "arquivo": "recordes.js", "trocar": "criarTelaRecordes(j, () => j.cenas.desempilhar())", "por": "criarTelaRecordes(j, () => j.voltarAoInicio())" }
+]

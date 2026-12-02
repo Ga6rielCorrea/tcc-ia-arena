@@ -1,0 +1,16 @@
+{
+  "automaticos": [
+    "R1.1 - o menu desenha \"Arena\" e \"Jogar\", \"Instruções\" e \"Recordes\", nessa ordem, com \"> Jogar\"",
+    "R1.2 - instalado, o menu é a primeira tela do jogo, e cada menu novo começa em \"Jogar\"",
+    "R2.1 - seta para baixo e S descem uma opção, seta para cima e W sobem uma",
+    "R2.2 - para cima na primeira opção vai para a última, e para baixo na última volta à primeira",
+    "R3.1 - Enter ou Espaço em \"Jogar\" começam a partida",
+    "R3.2 - \"Instruções\" empilha a tela de instruções, e Esc volta ao mesmo menu em \"Instruções\"",
+    "R4.1 - \"Recordes\" empilha a tela de jogo.criarTelaRecordes(jogo) e, sem essa função, a tela \"Nenhum recorde ainda\"",
+    "R4.2 - as opções de jogo.opcoesDoMenu vêm depois de \"Recordes\", entram na volta e chamam escolher(jogo)"
+  ],
+  "visuais": [
+    "V1 - O menu aparece com o título e as opções, e a opção selecionada fica destacada em amarelo.",
+    "V2 - Escolher \"Instruções\" mostra as instruções, e Esc volta ao menu."
+  ]
+}

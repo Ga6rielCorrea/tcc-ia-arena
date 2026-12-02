@@ -1,0 +1,17 @@
+{
+  "automaticos": [
+    "R1.1 - encostar na chave tira essa chave de mundo.entidades",
+    "R1.2 - perto da chave sem tocar nela (2 px ao lado, 1 px acima), o jogador não a pega",
+    "R2.1 - com a chave azul, encostar na porta azul tira a porta do mundo em até 3 quadros",
+    "R2.2 - a chave vermelha não abre a porta azul e abre uma porta vermelha só",
+    "R3.1 - sem a chave, segurando a tecla contra a porta por 0,5 s o jogador não passa e aparece \"Precisa da chave vermelha\"",
+    "R3.2 - o aviso \"Precisa da chave azul\" dura 1,5 s, não se repete com o jogador encostado e volta numa nova encostada",
+    "R4.1 - a partida nova tem chave e porta vermelhas em (552, 72) e (448, 128), e azuis em (72, 360) e (448, 320)",
+    "R4.2 - a partida nova começa sem chaves: as chaves pegas na anterior voltam e as portas não abrem",
+    "A1 - com uma chave guardada, encostar em outra chave não a pega: ela fica no lugar e aparece \"Você já tem uma chave\"",
+    "A2 - o aviso \"Você já tem uma chave\" sai uma vez por encostada, e depois de gastar a chave numa porta o jogador pega a outra"
+  ],
+  "visuais": [
+    "V1 - Com uma chave guardada, encostar na outra chave não a pega e mostra o aviso \"Você já tem uma chave\"."
+  ]
+}

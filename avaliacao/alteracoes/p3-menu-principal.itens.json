@@ -1,0 +1,17 @@
+{
+  "automaticos": [
+    "R1.1 - o menu desenha \"Arena\" e \"Jogar\", \"Instruções\" e \"Recordes\", nessa ordem, com \"> Jogar\"",
+    "R1.2 - instalado, o menu é a primeira tela do jogo, e cada menu novo começa em \"Jogar\"",
+    "R2.1 - seta para baixo e S descem uma opção, seta para cima e W sobem uma",
+    "R2.2 - para cima na primeira opção vai para a última, e para baixo na última volta à primeira",
+    "R3.2 - \"Instruções\" empilha a tela de instruções, e Esc volta ao mesmo menu em \"Instruções\"",
+    "R4.1 - \"Recordes\" empilha a tela de jogo.criarTelaRecordes(jogo) e, sem essa função, a tela \"Nenhum recorde ainda\"",
+    "R4.2 - as opções de jogo.opcoesDoMenu vêm depois de \"Recordes\", entram na volta e chamam escolher(jogo)",
+    "A1 - Enter em \"Jogar\" mostra \"Começa em 3\", \"Começa em 2\" e \"Começa em 1\" com \"> Jogar\" na tela, e a partida só começa depois de 3 segundos",
+    "A2 - durante a contagem, as setas, Enter e Espaço não fazem nada, e a partida começa uma vez só",
+    "A3 - Esc durante a contagem cancela, e o menu volta ao normal em \"Jogar\" e pode contar de novo"
+  ],
+  "visuais": [
+    "V1 - Escolher \"Jogar\" mostra no menu a contagem \"Começa em 3\", \"Começa em 2\" e \"Começa em 1\", e só depois a partida começa."
+  ]
+}

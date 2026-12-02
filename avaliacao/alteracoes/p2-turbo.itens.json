@@ -1,0 +1,17 @@
+{
+  "automaticos": [
+    "R1.1 - encostar no turbo tira o turbo do mundo",
+    "R1.2 - sem encostar, o turbo fica no mundo e a velocidade continua 160 px/s",
+    "R2.1 - com o turbo, a velocidade do jogador passa a 256 px/s",
+    "R2.2 - com o turbo, segurar a seta para a direita por 0,5 s anda 128 px",
+    "R3.1 - o turbo ainda vale 4,9 s depois da coleta, e aos 5,1 s a velocidade já voltou a 160 px/s",
+    "R3.2 - outro turbo aos 3 s recomeça os 5 s sem somar: 256 px/s até os 7 s e 160 px/s aos 8,1 s",
+    "R4.1 - cada partida nova tem um turbo de 16 × 16 px, coletável, em (552, 232)",
+    "R4.2 - o turbo de uma partida não passa para a partida seguinte",
+    "A1 - o turbo pego volta ao mesmo lugar 10 s depois, e não antes",
+    "A2 - o turbo que voltou deixa o jogador rápido de novo e, pego de novo, volta outra vez 10 s depois; cada turbo volta 10 s depois da sua própria coleta"
+  ],
+  "visuais": [
+    "V1 - Depois de pego, o turbo volta para o mesmo lugar 10 segundos depois."
+  ]
+}

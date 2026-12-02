@@ -1,0 +1,17 @@
+{
+  "automaticos": [
+    "R1.1 - em 0,5 s o patrulheiro anda 40 px em linha reta rumo ao ponto seguinte",
+    "R1.2 - o patrulheiro para exatamente no ponto seguinte, sem passar dele",
+    "R2.1 - no ponto, o patrulheiro fica parado 0,5 s e depois segue para o ponto seguinte",
+    "R2.2 - depois do último ponto, o patrulheiro vai direto para o primeiro, sem voltar pelo caminho, e para nele",
+    "R3.1 - encostar no patrulheiro, andando ou parado num ponto, tira 1 de vida, com ele como origem do dano",
+    "R3.2 - encostado no patrulheiro por 0,5 s, o jogador perde só 1 de vida",
+    "R4.1 - cada partida nova tem dois patrulheiros de 24 × 24 px, cada um no começo da sua rota",
+    "R4.2 - os dois patrulheiros da partida percorrem as rotas pedidas, conferidos em 1 s e em 7,25 s",
+    "A1 - com o jogador a até 96 px, o patrulheiro anda a 120 px/s, com o jogador longe volta a 80 px/s, e acelera de novo quando o jogador volta para perto",
+    "A2 - mais rápido perto do jogador, o patrulheiro ainda para exatamente no ponto, fica 0,5 s parado e segue a 120 px/s"
+  ],
+  "visuais": [
+    "V1 - Quando o jogador chega perto de um patrulheiro, ele anda mais rápido, e volta à velocidade de antes quando o jogador se afasta."
+  ]
+}

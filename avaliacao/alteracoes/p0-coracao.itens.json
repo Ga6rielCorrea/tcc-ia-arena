@@ -1,0 +1,17 @@
+{
+  "automaticos": [
+    "R1.1 - encostar no coração cura exatamente 1 (de 2 para 3, e de 1 para 2)",
+    "R1.2 - o coração pego sai do mundo",
+    "R2.1 - o coração volta ao mesmo lugar 8 s depois de pego, e não antes",
+    "R2.2 - o coração que voltou pode ser pego de novo",
+    "R3.1 - cada partida nova tem dois corações nos centros dos pontos i de índice 2 e 5",
+    "R3.2 - um coração pego numa partida não volta na partida seguinte",
+    "R4.1 - com a vida cheia, o coração fica e aparece o aviso \"Vida cheia\" por 1 s",
+    "R4.2 - o aviso aparece uma vez a cada vez que o jogador começa a encostar",
+    "A1 - com a vida cheia, começar a encostar no coração dá 5 pontos e o aviso \"+5 pontos\" por 1 s, sem repetir enquanto o jogador continua encostado",
+    "A2 - cada coração dá os 5 pontos só nas 3 primeiras vezes com a vida cheia, e cada coração conta só as suas vezes"
+  ],
+  "visuais": [
+    "V1 - Com a vida cheia, as três primeiras encostadas num coração mostram também o aviso \"+5 pontos\"; da quarta em diante, só aparece \"Vida cheia\"."
+  ]
+}

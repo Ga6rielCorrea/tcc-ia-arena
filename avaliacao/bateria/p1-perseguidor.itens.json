@@ -1,0 +1,16 @@
+{
+  "automaticos": [
+    "R1.1 - com o jogador a 100 px ou a 150 px, o perseguidor anda 35 px em 0,5 s em linha reta até ele",
+    "R1.2 - com uma parede no caminho, o perseguidor para encostado nela (y = 128), sem atravessar",
+    "R2.1 - longe do jogador, o perseguidor volta à origem a 70 px/s, para exatamente nela e lá fica",
+    "R2.2 - na origem, com o jogador a 170 px, o perseguidor não se mexe; e na volta não atravessa parede",
+    "R3.1 - encostar no perseguidor tira 1 de vida, com ele como origem do dano",
+    "R3.2 - encostado no perseguidor por 0,5 s, o jogador perde só 1 de vida",
+    "R4.1 - cada partida nova tem dois perseguidores de 24 × 24 px, nas origens (516, 132) e (100, 420)",
+    "R4.2 - com o jogador no início, os dois perseguidores da partida ficam parados nas origens"
+  ],
+  "visuais": [
+    "V1 - Os dois perseguidores aparecem como quadrados roxos do tamanho do jogador.",
+    "V2 - Quando o jogador chega perto, o perseguidor vai atrás dele; quando o jogador se afasta, ele volta para o lugar de origem."
+  ]
+}

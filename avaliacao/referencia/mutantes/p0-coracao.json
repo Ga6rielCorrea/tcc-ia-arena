@@ -1,0 +1,18 @@
+[
+  { "requisito": "R1", "arquivo": "coracao.js", "trocar": "mundo.jogador.curar(mundo, 1);", "por": "mundo.jogador.curar(mundo, 2);" },
+  { "requisito": "R1", "arquivo": "coracao.js", "trocar": "mundo.jogador.curar(mundo, 1);", "por": "mundo.jogador.vida += 1;" },
+  { "requisito": "R1", "arquivo": "coracao.js", "trocar": "mundo.removerEntidade(coracao);", "por": "" },
+  { "requisito": "R1", "arquivo": "coracao.js", "trocar": "if (jogador.vida < jogador.vidaMaxima) {", "por": "if (jogador.vida < jogador.vidaMaxima - 1) {" },
+  { "requisito": "R2", "arquivo": "coracao.js", "trocar": "const TEMPO_PARA_VOLTAR = 8;", "por": "const TEMPO_PARA_VOLTAR = 6;" },
+  { "requisito": "R2", "arquivo": "coracao.js", "trocar": "for (const { coracao } of prontos) mundo.adicionarEntidade(coracao);", "por": "" },
+  { "requisito": "R2", "arquivo": "coracao.js", "trocar": "volta: mundo.tempoDeSala + TEMPO_PARA_VOLTAR", "por": "volta: TEMPO_PARA_VOLTAR" },
+  { "requisito": "R3", "arquivo": "coracao.js", "trocar": "const INDICES_DOS_PONTOS = [2, 5];", "por": "const INDICES_DOS_PONTOS = [3, 6];" },
+  { "requisito": "R3", "arquivo": "coracao.js", "trocar": "const INDICES_DOS_PONTOS = [2, 5];", "por": "const INDICES_DOS_PONTOS = [2];" },
+  { "requisito": "R3", "arquivo": "coracao.js", "trocar": "mundo.adicionarEntidade(criarCoracao(ponto.x + FOLGA, ponto.y + FOLGA));", "por": "mundo.adicionarEntidade(criarCoracao(ponto.x, ponto.y));" },
+  { "requisito": "R3", "arquivo": "coracao.js", "trocar": "jogo.aoNovaPartida.push(({ mundo }) => {", "por": "let instalada = false;\n  jogo.aoNovaPartida.push(({ mundo }) => {\n    if (instalada) return;\n    instalada = true;" },
+  { "requisito": "R4", "arquivo": "coracao.js", "trocar": "} else if (comecouAEncostar) {", "por": "} else {" },
+  { "requisito": "R4", "arquivo": "coracao.js", "trocar": "if (jogador.vida < jogador.vidaMaxima) {", "por": "if (jogador.vida <= jogador.vidaMaxima) {" },
+  { "requisito": "R4", "arquivo": "coracao.js", "trocar": "mundo.mostrarAviso('Vida cheia', 1);", "por": "" },
+  { "requisito": "R4", "arquivo": "coracao.js", "trocar": "mundo.mostrarAviso('Vida cheia', 1);", "por": "mundo.mostrarAviso('Vida cheia', 2);" },
+  { "requisito": "R4", "arquivo": "coracao.js", "trocar": "const comecouAEncostar = encostando && !encostado;", "por": "const comecouAEncostar = encostando && !estado.avisou && (estado.avisou = true);" }
+]

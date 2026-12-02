@@ -1,0 +1,17 @@
+{
+  "automaticos": [
+    "R1.1 - encostar no escudo tira o escudo do mundo",
+    "R1.2 - sem encostar, o escudo fica no mundo e o dano tira vida",
+    "R2.1 - com a proteção, receberDano devolve 0, a vida não muda e sai o evento \"dano-evitado\"",
+    "R2.2 - a proteção vale para um dano só: o segundo, 1,1 s depois, tira vida",
+    "R3.1 - a proteção ainda vale 4,9 s depois da coleta e já acabou aos 5,1 s",
+    "R3.2 - outro escudo aos 3 s recomeça os 5 s sem acumular: anula o dano dos 6 s, não o dos 7,1 s, e sem dano já acabou aos 8,1 s",
+    "R4.1 - cada partida nova tem um escudo de 16 × 16 px, coletável, em (72, 232)",
+    "R4.2 - a proteção de uma partida não passa para a partida seguinte",
+    "A1 - o escudo pego volta ao mesmo lugar 10 s depois, e não antes",
+    "A2 - o escudo que voltou dá a proteção de novo e, pego de novo, volta outra vez 10 s depois; cada escudo volta 10 s depois da sua própria coleta"
+  ],
+  "visuais": [
+    "V1 - Depois de pego, o escudo volta para o mesmo lugar 10 segundos depois."
+  ]
+}
