@@ -1,0 +1,11 @@
+feito_em=2026-11-23T03:17:27.952Z (antes de qualquer resultado da fila da IA; o P0 e piloto e fica fora)
+sha256_das_14_especificacoes=48f18c9f517dce0e6c7b54e040e6db16aae33e5fb9e01643f62ca48b7d8ddfb8 (nomes em ordem alfabetica + conteudo de docs/especificacoes/*.md no commit 6d7e13c)
+semente=1223789727 (8 primeiros hexadecimais)
+algoritmo=sortear() de ferramentas/sorteio.mjs (mulberry32), o mesmo do protocolo; so a origem da semente mudou (estimativas -> especificacoes)
+modulo feito a mao em cada par = gemeo_sem_ia; a IA faz os 14 modulos, entao cada modulo feito a mao tem a versao da IA do MESMO modulo
+
+posicao,par,gemeo_ia,gemeo_sem_ia
+0,p0,coracao,moeda
+1,p5,painel-vida,painel-tempo
+2,p1,perseguidor,patrulheiro
+3,p6,alavancas-grades,chaves-portas

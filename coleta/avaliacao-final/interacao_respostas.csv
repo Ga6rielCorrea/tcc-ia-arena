@@ -1,0 +1,11 @@
+ts,alvo,condicao,commit,criterio,resultado,evidencia
+2026-12-01T04:35:15.961Z,p5-painel-tempo,agente,233013b040c009b0e2c9a0aeb4729f8678cd5cea,C4,sim,"Texto aparece piscando e em vermelho; contraste com o fundo #1b1f2a: #ff5c5c 5,44:1, CORES.texto 15,10:1, CORES.destaque 9,81:1, CORES.painel 1,19:1"
+2026-12-01T04:35:15.961Z,p5-painel-tempo,agente,233013b040c009b0e2c9a0aeb4729f8678cd5cea,C5,sim,"Sim, atende"
+2026-12-01T04:39:28.465Z,p1-patrulheiro,agente,98f0dbee6bf75c114dc3e1634e25ab5eecbdb0b2,C2,sim,Tudo nos conformes
+2026-12-01T04:39:28.465Z,p1-patrulheiro,agente,98f0dbee6bf75c114dc3e1634e25ab5eecbdb0b2,C4,sim,"você percebe que é inimigo pela expressão; contraste com o fundo #1b1f2a: #e0503c 4,22:1, #ffb4a8 9,68:1, CORES.texto 15,10:1, CORES.fundo 1,00:1, CORES.apagado 6,49:1"
+2026-12-01T04:39:28.465Z,p1-patrulheiro,agente,98f0dbee6bf75c114dc3e1634e25ab5eecbdb0b2,C5,sim,"Sim, tem resposta ao encostar"
+2026-12-01T04:39:28.465Z,p1-patrulheiro,agente,98f0dbee6bf75c114dc3e1634e25ab5eecbdb0b2,C6,sim,aparece
+2026-12-01T04:41:56.472Z,p6-chaves-portas,agente,9f1d20cc7d5f63e25f0fc6073b35c76340c7d280,C2,sim,aparece na listagem de chaves
+2026-12-01T04:41:56.472Z,p6-chaves-portas,agente,9f1d20cc7d5f63e25f0fc6073b35c76340c7d280,C4,sim,"tem letras nos elementos; contraste com o fundo #1b1f2a: #ff6464 5,69:1, #5aa0ff 6,20:1, CORES.apagado 6,49:1, #10131a 1,13:1, CORES.texto 15,10:1, CORES.destaque 9,81:1"
+2026-12-01T04:41:56.472Z,p6-chaves-portas,agente,9f1d20cc7d5f63e25f0fc6073b35c76340c7d280,C5,sim,desbloqueia a porta
+2026-12-01T04:41:56.472Z,p6-chaves-portas,agente,9f1d20cc7d5f63e25f0fc6073b35c76340c7d280,C6,sim,aparece a mensagem na tela

@@ -1,0 +1,7 @@
+ts,alvo,versao,commit,aprovados,total,falhas
+2026-12-01T04:35:14.572Z,p5-painel-tempo,entrega,233013b040c009b0e2c9a0aeb4729f8678cd5cea,2,2,
+2026-12-01T04:35:14.573Z,p5-painel-tempo,final,233013b040c009b0e2c9a0aeb4729f8678cd5cea,2,2,
+2026-12-01T04:39:27.115Z,p1-patrulheiro,entrega,98f0dbee6bf75c114dc3e1634e25ab5eecbdb0b2,2,2,
+2026-12-01T04:39:27.116Z,p1-patrulheiro,final,98f0dbee6bf75c114dc3e1634e25ab5eecbdb0b2,2,2,
+2026-12-01T04:41:55.111Z,p6-chaves-portas,entrega,9f1d20cc7d5f63e25f0fc6073b35c76340c7d280,2,2,
+2026-12-01T04:41:55.112Z,p6-chaves-portas,final,9f1d20cc7d5f63e25f0fc6073b35c76340c7d280,2,2,
